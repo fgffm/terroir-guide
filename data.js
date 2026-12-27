@@ -87,7 +87,7 @@ const TERROIR = {
       style: "Pinot Noir · Chardonnay",
       color: "#a8680f",
       lon: 4.4, lat: 47.4,
-      summary: "The most terroir-obsessed wine region on earth. Only two grapes — Pinot Noir for reds, Chardonnay for whites — yet expressed across hundreds of named lieux-dits. The grand cru / premier cru hierarchy originated here.",
+      summary: "The most terroir-obsessed wine region on earth. Two grapes lead, Pinot Noir for reds and Chardonnay for whites, expressed across hundreds of named lieux-dits. Aligoté, Gamay, Sauvignon Blanc and César play smaller roles. The grand cru / premier cru hierarchy originated here.",
       climate: "Continental with Burgundian nuance. Cold winters, warm summers, but subject to spring frost and harvest hail. The Côte d'Or's east-facing slope catches morning sun and afternoon shade — the ideal aspect for Pinot Noir.",
       soils: "Limestone-marl-clay on the Côte d'Or. Chablis: pure Kimmeridgian limestone (fossilised oyster shells). Mâconnais: limestone. Each village-level appellation has distinct geology.",
       grapes: ["pinot_noir", "chardonnay", "aligote", "gamay"],
