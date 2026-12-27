@@ -1397,10 +1397,146 @@ const SUBREGIONS = {
       similar:[{id:'saint_aubin',why:'tighter and more mineral Chardonnay'},{id:'cotes_du_jura',why:'Chardonnay with a nutty side'}],
       appellations:['macon_villages','pouilly_fuisse']
     }
+  ],
+  bordeaux: [
+    {
+      id:'medoc', name:'Médoc', wines:'Red',
+      tagline:'Firm, long lived Cabernet Sauvignon from the Left Bank.',
+      summary:'The peninsula north west of Bordeaux, between the Atlantic and the Gironde estuary, with about 16% of the Bordeaux vineyard. Cabernet Sauvignon ripens well on its warm gravel and leads most blends, supported by Merlot. Pauillac is the most powerful village, Margaux the most fragrant, Saint-Julien sits between the two, and Saint-Estèphe is firm because of its clay. Most red wines in the 1855 classification come from here.',
+      climate:'Maritime and mild. The estuary softens extremes.',
+      soils:'Deep, well drained gravel, with more clay in Saint-Estèphe.',
+      hectares:'~13,600 ha for the whole peninsula', grandsCrus:'Home of the 1855 classification',
+      grapes:'Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot',
+      villages:'Saint-Estèphe, Pauillac, Saint-Julien, Margaux, Moulis, Listrac',
+      profiles:[
+        {style:'Red', grape:'Cabernet Sauvignon blend', body:4, acidity:4, tannin:5, sweetness:1, oak:4, aromas:'Blackcurrant, cedar, graphite; tobacco and leather with age'}
+      ],
+      choose:'You want a structured red for a roast, or a bottle to keep for many years.',
+      pairings:['rack of lamb','côte de boeuf','venison','aged cheddar'],
+      ageing:'Good wines 10 to 25 years, top estates 40 years or more', price:'€€ to €€€€',
+      similar:[{id:'madiran',why:'equally firm, from Tannat, at a lower price'},{id:'bandol',why:'powerful and age worthy, from Mourvèdre'}],
+      appellations:['saint_estephe','pauillac','saint_julien','margaux']
+    },
+    {
+      id:'graves_leognan', name:'Graves & Pessac-Léognan', wines:'Red and white',
+      tagline:'Fresher reds and the best dry whites of Bordeaux.',
+      summary:'The vineyards south of the city along the Garonne, named after their gravel. Pessac-Léognan, separated from Graves in 1987, is the more prestigious northern part and home to Château Haut-Brion. The reds are often lighter and fresher than in the Médoc, with a smoky note. The dry whites blend Sauvignon Blanc and Sémillon, and the best are aged in oak.',
+      climate:'Maritime. The gravel stores heat by day and returns it at night.',
+      soils:'Gravel and pebbles over limestone, clay and iron rich hardpan.',
+      hectares:'~5,000 ha', grandsCrus:'Own classification of the Graves estates',
+      grapes:'Merlot, Cabernet Sauvignon, Cabernet Franc, Sémillon, Sauvignon Blanc',
+      villages:'Pessac, Léognan, Martillac, Portets, Langon',
+      profiles:[
+        {style:'Red', grape:'Merlot and Cabernet Sauvignon', body:3, acidity:4, tannin:4, sweetness:1, oak:3, aromas:'Red and black fruit, smoke, a hint of pepper'},
+        {style:'White', grape:'Sauvignon Blanc and Sémillon', body:3, acidity:4, tannin:0, sweetness:1, oak:3, aromas:'Citrus, white flowers; richer and toasty when aged in oak'}
+      ],
+      choose:'You want Bordeaux with freshness, or a serious dry white for dinner.',
+      pairings:['duck confit','roast lamb','grilled fish','oysters'],
+      ageing:'Reds 5 to 25 years, whites 3 to 15 years', price:'€€ to €€€',
+      similar:[{id:'meursault',why:'rich, oak aged white from Chardonnay'},{id:'bergerac',why:'same grapes at a lower price'}],
+      appellations:['pessac_leognan','graves']
+    },
+    {
+      id:'right_bank', name:'Right Bank', wines:'Red',
+      tagline:'Round, velvety Merlot from Saint-Émilion, Pomerol and their neighbours.',
+      summary:'The vineyards around Libourne on the right bank of the Dordogne. Merlot leads here, supported by Cabernet Franc, and the wines are rounder and ready earlier than in the Médoc. Pomerol is the richest, Saint-Émilion ranges from firm wines on the limestone plateau to softer ones on lower ground, and Fronsac and Castillon offer a similar style for less money.',
+      climate:'Maritime, a little further from the ocean than the Médoc.',
+      soils:'Limestone plateau, clay and limestone slopes, clay and gravel with iron in Pomerol.',
+      hectares:'~9,300 ha in the four appellations listed here', grandsCrus:'Saint-Émilion has its own classification, Pomerol has none',
+      grapes:'Merlot, Cabernet Franc, Cabernet Sauvignon',
+      villages:'Saint-Émilion, Pomerol, Fronsac, Castillon-la-Bataille',
+      profiles:[
+        {style:'Red', grape:'Merlot and Cabernet Franc', body:4, acidity:3, tannin:3, sweetness:1, oak:4, aromas:'Plum, red berries, violet, cocoa; truffle and leather with age'}
+      ],
+      choose:'You like a full red with soft tannins that is often ready within ten years.',
+      pairings:['duck confit','game','roast beef','truffle'],
+      ageing:'Most wines 5 to 15 years, top estates 30 years', price:'€€ to €€€€',
+      similar:[{id:'pecharmant',why:'structured red from the same grapes, near Bergerac'},{id:'chinon',why:'Cabernet Franc on its own, lighter and fresher'}],
+      appellations:['saint_emilion','pomerol','fronsac','castillon']
+    },
+    {
+      id:'sauternes_barsac', name:'Sauternes & Barsac', wines:'Sweet white',
+      tagline:'Rich sweet wines made with noble rot.',
+      summary:'A small area on the left bank of the Garonne, surrounded by Graves. The cool Ciron river meets the Garonne and brings morning fog, followed by sunny afternoons. These conditions favour noble rot, which concentrates sugar and flavour in Sémillon and Sauvignon Blanc. Château d’Yquem stands alone at the top of the 1855 classification of sweet wines. Barsac is usually lighter and fresher than Sauternes.',
+      climate:'Maritime, with autumn fog in the morning and sun in the afternoon.',
+      soils:'Sandy gravel mixed with silt and clay, well drained.',
+      hectares:'~1,600 ha', grandsCrus:'27 estates classified in 1855',
+      grapes:'Sémillon, Sauvignon Blanc, Sauvignon Gris, Muscadelle',
+      villages:'Sauternes, Barsac, Bommes, Fargues, Preignac',
+      profiles:[
+        {style:'Sweet white', grape:'Sémillon and Sauvignon Blanc', body:5, acidity:4, tannin:0, sweetness:5, oak:4, aromas:'Apricot, honey, candied citrus, pineapple; nuts, fig and caramel with age'}
+      ],
+      choose:'You want a great sweet wine for foie gras, blue cheese or dessert.',
+      pairings:['foie gras','roquefort','roast chicken','fruit tart'],
+      ageing:'5 to 40 years, the greatest far longer', price:'€€ to €€€€',
+      similar:[{id:'monbazillac',why:'same grapes and noble rot, much cheaper'},{id:'quarts_de_chaume',why:'sweet Chenin Blanc with higher acidity'}],
+      appellations:['sauternes','barsac']
+    },
+    {
+      id:'entre_deux_mers_area', name:'Entre-Deux-Mers', wines:'Mostly white',
+      tagline:'Light, crisp whites for every day.',
+      summary:'The wide, hilly land between the Garonne and the Dordogne. The appellation is known for dry whites blended from Sauvignon Blanc, Sémillon and Muscadelle, made to be drunk young. Red wine may also carry the name since 2023. Much of the red from this area is sold as Bordeaux or Bordeaux Supérieur.',
+      climate:'Maritime and temperate.',
+      soils:'Clay and limestone with varying amounts of gravel.',
+      hectares:'~1,800 ha under this appellation', grandsCrus:'No classification',
+      grapes:'Sauvignon Blanc, Sémillon, Muscadelle, Sauvignon Gris, Merlot',
+      villages:'Créon, Targon, Sauveterre-de-Guyenne, Cadillac',
+      profiles:[
+        {style:'White', grape:'Sauvignon Blanc blend', body:2, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Lemon, grapefruit, white flowers'}
+      ],
+      choose:'You want a fresh, inexpensive white for an aperitif or seafood.',
+      pairings:['oysters','grilled fish','salads','goat cheese'],
+      ageing:'1 to 4 years', price:'€',
+      similar:[{id:'sancerre',why:'more intense Sauvignon Blanc'},{id:'muscadet',why:'equally light, with a salty edge'}],
+      appellations:['entre_deux_mers']
+    }
+  ],
+  rhone: [
+    {
+      id:'northern_rhone', name:'Northern Rhône', wines:'Mostly red',
+      tagline:'Peppery Syrah and perfumed whites from steep granite slopes.',
+      summary:'A narrow strip between Vienne and Valence, mostly steep, terraced slopes, with flatter land in Crozes-Hermitage. Syrah is the only red grape. It gives firm, spicy wines, from the generous reds of Crozes-Hermitage to the long lived ones of Hermitage, Côte-Rôtie and Cornas. Whites come from Viognier in Condrieu and Château-Grillet, and from Marsanne and Roussanne elsewhere.',
+      climate:'Between continental and Mediterranean, with a fairly late harvest.',
+      soils:'Mostly granite, with gneiss, clay, sand and some limestone.',
+      hectares:'~4,500 ha', grandsCrus:'8 crus',
+      grapes:'Syrah, Viognier, Marsanne, Roussanne',
+      villages:'Ampuis, Condrieu, Tain-l’Hermitage, Tournon, Cornas, Saint-Péray',
+      profiles:[
+        {style:'Red', grape:'Syrah', body:4, acidity:4, tannin:4, sweetness:1, oak:3, aromas:'Blackberry, black pepper, violet, olive; leather and smoke with age'},
+        {style:'White', grape:'Viognier, or Marsanne and Roussanne', body:4, acidity:2, tannin:0, sweetness:1, oak:3, aromas:'Apricot, honeysuckle, hawthorn, hazelnut'}
+      ],
+      choose:'You like savoury, spicy reds, or a full white with an intense scent.',
+      pairings:['grilled lamb','venison','scallops','mature cheese'],
+      ageing:'Crozes-Hermitage and Saint-Joseph 4 to 15 years, Hermitage 10 to 40 years, Condrieu 3 to 8 years', price:'€€ to €€€€',
+      similar:[{id:'pic_saint_loup',why:'Syrah led and fresh, at a lower price'},{id:'gevrey_chambertin',why:'firm and savoury, from Pinot Noir'}],
+      appellations:['cote_rotie','condrieu','chateau_grillet','saint_joseph','hermitage','crozes_hermitage','cornas','saint_peray']
+    },
+    {
+      id:'southern_rhone', name:'Southern Rhône', wines:'Mostly red',
+      tagline:'Warm, generous Grenache blends with Mediterranean herbs.',
+      summary:'The wide, sunny plains and hills around Orange and Avignon. Grenache leads the blends, supported by Syrah and Mourvèdre. Châteauneuf-du-Pape is the best known name, followed by Gigondas and Vacqueyras. Tavel makes only rosé, fuller and darker than the rosés of Provence, and Beaumes-de-Venise makes red wine as well as its well known sweet fortified Muscat.',
+      climate:'Mediterranean, hot and dry, with the strong Mistral wind.',
+      soils:'Large rolled pebbles, sand, clay and limestone.',
+      hectares:'~11,400 ha of crus', grandsCrus:'10 crus, 7 of them on this site',
+      grapes:'Grenache, Syrah, Mourvèdre, Cinsault, Clairette, Muscat',
+      villages:'Châteauneuf-du-Pape, Gigondas, Vacqueyras, Rasteau, Beaumes-de-Venise, Tavel, Lirac',
+      profiles:[
+        {style:'Red', grape:'Grenache blend', body:5, acidity:2, tannin:3, sweetness:1, oak:2, aromas:'Raspberry, plum, dried herbs, liquorice; leather with age'},
+        {style:'Rosé', grape:'Grenache blend (Tavel)', body:3, acidity:3, tannin:1, sweetness:1, oak:1, aromas:'Red berries, orange peel, spice'},
+        {style:'Sweet fortified', grape:'Muscat (Beaumes-de-Venise)', body:4, acidity:3, tannin:0, sweetness:5, oak:1, aromas:'Fresh grape, orange blossom, apricot'}
+      ],
+      choose:'You want a warm, full red for stews and grilled meat.',
+      pairings:['daube','grilled lamb','wild boar','ratatouille'],
+      ageing:'Most reds 5 to 15 years, top Châteauneuf-du-Pape 25 years, Tavel 2 to 6 years', price:'€€ to €€€',
+      similar:[{id:'terrasses_du_larzac',why:'similar grapes, fresher because of altitude'},{id:'bandol',why:'darker and firmer, from Mourvèdre'}],
+      appellations:['chateauneuf_du_pape','gigondas','vacqueyras','lirac','tavel','rasteau','beaumes_de_venise']
+    }
   ]
 };
 
 // Source line per region (HTML), shown at the foot of each sub region page.
 const SUBREGION_SOURCES = {
-  burgundy: 'Sources: Bourgogne Wine Board (BIVB), INAO, and <a href="https://wine-wiki.com/wine-regions/burgundy/" target="_blank" rel="noopener" style="color:inherit">wine-wiki.com</a> as a supplement, rewritten in our own words.'
+  burgundy: 'Sources: Bourgogne Wine Board (BIVB), INAO, and <a href="https://wine-wiki.com/wine-regions/burgundy/" target="_blank" rel="noopener" style="color:inherit">wine-wiki.com</a> as a supplement, rewritten in our own words.',
+  bordeaux: 'Sources: Bordeaux Wine Council (CIVB), Médoc wine council and wine guides, rewritten in our own words.',
+  rhone: 'Sources: Inter Rhône, INAO and wine guides, rewritten in our own words.'
 };
