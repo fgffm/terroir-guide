@@ -400,6 +400,9 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
 // ═══════════════════════════════════════════════════════════════════
 // REAL FRANCE GEODATA — 96 departments merged into wine regions
 // Source: france-geojson by Grégoire David
+// Rivers: Natural Earth 1:10m
+// Wine regions are departments, with border communes assigned by
+// INAO appellation area
 // ═══════════════════════════════════════════════════════════════════
 // geodata loaded from geo.js
 // REGION CONFIG
@@ -430,15 +433,6 @@ const REGION_LABELS = {
   languedoc:  {lon:2.48,  lat:43.42, l1:'Languedoc',   l2:''},
   sw:         {lon:0.48,  lat:43.90, l1:'South-West',  l2:''},
   jura:       {lon:6.05,  lat:46.62, l1:'Jura &',      l2:'Savoie'},
-};
-
-const RIVERS_LL = {
-  loire:   [[-2.17,47.07],[-1.0,47.25],[0.55,47.45],[1.55,47.30],[2.20,47.18],[2.85,47.55],[3.85,46.78],[4.52,45.62]],
-  rhone:   [[4.52,45.62],[4.72,44.50],[4.85,43.98],[4.82,43.48]],
-  saone:   [[5.12,47.42],[4.82,46.48],[4.52,45.62]],
-  garonne: [[-1.0,44.84],[0.85,44.22],[2.22,43.62]],
-  seine:   [[0.29,50.92],[1.40,49.20],[2.35,48.85],[2.80,48.62]],
-  rhine:   [[7.00,47.59],[7.12,48.96],[7.56,49.44]],
 };
 
 const CITIES_LL = [
@@ -514,9 +508,9 @@ function buildMap() {
     .attr('fill','#3a3226').attr('filter','url(#paper-grain)').attr('pointer-events','none');
 
   // Rivers
-  Object.values(RIVERS_LL).forEach(coords => {
+  RIVERS_GEOJSON.features.forEach(feature => {
     svg.append('path')
-      .datum({type:'LineString', coordinates:coords})
+      .datum(feature)
       .attr('d', geoPath)
       .attr('fill','none').attr('stroke','#7aafc0')
       .attr('stroke-width','1').attr('stroke-linecap','round').attr('opacity','.65');
@@ -576,11 +570,12 @@ function buildMap() {
     appendGrapeMark(svg, lx, ly + markerDy, color, REGION_STYLE_HINT[key] !== 'white');
   });
 
-  // France outer border
+  // Department borders, plus region borders that run inside a department
   svg.append('path')
-    .datum({type:'FeatureCollection', features:FRANCE_GEOJSON.features})
+    .datum({type:'FeatureCollection', features:[...FRANCE_GEOJSON.features, ...REGION_CUTS_GEOJSON.features]})
     .attr('d', geoPath)
-    .attr('fill','none').attr('stroke','#6a5d52').attr('stroke-width','1.3');
+    .attr('fill','none').attr('stroke','#6a5d52').attr('stroke-width','1.3')
+    .attr('pointer-events','none');
 
   // Cities
   CITIES_LL.forEach(c => {
@@ -692,7 +687,7 @@ const APPELLATIONS = {
   chinon:           {name:'Chinon',region:'loire',type:'Red / White / Rosé',desc:"Rabelais called Chinon's wine 'taffeta wines' — silky, perfumed Cabernet Franc on tuffeau and gravelly alluvial soils. Reds range from fresh and crunchy to structured and cellar-worthy depending on site.",stats:{hectares:'2,400 ha',grapes:'Cabernet Franc (red/rosé), Chenin Blanc (white)',ageing:'Village: 3–8 years. Top parcels: 10–20 years'}},
   chablis:          {name:'Chablis',region:'burgundy',type:'White',desc:"The northernmost Burgundy, 100km from the Côte d'Or, on pure Kimmeridgian limestone — the same geological seam as Sancerre. Unoaked Chardonnay with extraordinary saline minerality, green apple, and oyster-shell character. Completely distinct from oaked white Burgundy.",stats:{hectares:'5,400 ha',grapes:'Chardonnay 100%',ageing:'Village: 3–8 years. Premier Cru: 5–15 years. Grand Cru: 8–25+ years'}},
   gevrey_chambertin:{name:'Gevrey-Chambertin',region:'burgundy',type:'Red',desc:"The largest and most famous Côte de Nuits village. Nine grand crus including Le Chambertin — Napoléon's favourite. Wines combine power and structure with aromatic complexity: dark fruit, spice, forest floor.",stats:{hectares:'429 ha',grapes:'Pinot Noir 100%',ageing:'Village: 8–15 years. Grand Cru: 15–30+ years'}},
-  vosne_romanee:    {name:'Vosne-Romanée',region:'burgundy',type:'Red',desc:'The most hallowed village in Burgundy, home to Romanée-Conti. Unique microclimate and Comblanchien limestone produce Pinot Noir of unparalleled complexity. Les Malconsorts, La Grande Rue, Les Suchots are outstanding premier crus.',stats:{hectares:'150 ha',grapes:'Pinot Noir 100%',ageing:'Village: 10–20 years. Grand Cru: 20–50+ years'}},
+  vosne_romanee:    {name:'Vosne-Romanée',region:'burgundy',type:'Red',desc:'The most hallowed village in Burgundy, home to Romanée-Conti. Unique microclimate and Comblanchien limestone produce Pinot Noir of unparalleled complexity. La Grande Rue has been a grand cru since 1992. Les Malconsorts and Les Suchots are outstanding premier crus.',stats:{hectares:'150 ha',grapes:'Pinot Noir 100%',ageing:'Village: 10–20 years. Grand Cru: 20–50+ years'}},
   meursault:        {name:'Meursault',region:'burgundy',type:'White',desc:"White wine capital of the Côte de Beaune. No grand crus but premier crus Perrières, Charmes, and Genevrières produce world-class Chardonnay. The Meursault style: richness, hazelnut, butter, white flower, subtle oak.",stats:{hectares:'416 ha',grapes:'Chardonnay 100%',ageing:'Village: 5–12 years. Premier Cru: 8–20+ years'}},
   morgon:           {name:'Morgon',region:'beaujolais',type:'Red',desc:"Most age-worthy Beaujolais cru, on decomposed schist and gabbro ('rotten rock'). Côte du Py produces wines that 'morgonise' — developing truffle, dark cherry, and earthy complexity over 10–20 years.",stats:{hectares:'1,130 ha',grapes:'Gamay 100%',ageing:'Basic: 3–7 years. Côte du Py: 8–20 years'}},
   moulin_a_vent:    {name:'Moulin-à-Vent',region:'beaujolais',type:'Red',desc:"Beaujolais's most structured cru, named after a windmill. Manganese in the granite inhibits enzymes that give Gamay its banana aroma, producing denser, more tannic wine often compared to village Burgundy.",stats:{hectares:'660 ha',grapes:'Gamay 100%',ageing:'5–15+ years'}},
@@ -797,7 +792,7 @@ const APPELLATIONS = {
   cremant_du_jura: {name:"Cr\u00e9mant du Jura",region:"jura",type:"Sparkling",desc:"Traditional-method sparkling wine from Jura's own grape palette, offering fresh, orchard-fruited character with occasional nutty notes from Savagnin in the blend. A lesser-known but well-made Cr\u00e9mant.",stats:{hectares:"600 ha",grapes:"Chardonnay, Pinot Noir, Savagnin, Poulsard, Trousseau",ageing:"2\u20136 years"}},
   vin_de_savoie: {name:"Vin de Savoie",region:"jura",type:"White / Red / Ros\u00e9",desc:"The main appellation of the Alpine Savoie region, bordering Jura, built on indigenous mountain grapes rarely seen elsewhere. Jacqu\u00e8re gives light, mineral whites; Mondeuse gives peppery, structured reds.",stats:{hectares:"2,000 ha",grapes:"Jacqu\u00e8re, Altesse (white); Mondeuse, Gamay (red)",ageing:"2\u20138 years"}},
   roussette_de_savoie: {name:"Roussette de Savoie",region:"jura",type:"White",desc:"Savoie's more serious white appellation, dedicated to the Altesse grape, capable of real richness and, from top sites, real ageing potential rare among alpine whites.",stats:{hectares:"400 ha",grapes:"Altesse (Roussette) 100%",ageing:"4\u201315 years"}},
-  crepy: {name:"Cr\u00e9py",region:"jura",type:"White",desc:"A small appellation on the shores of Lake Geneva, built on the Chasselas grape shared with nearby Switzerland. Light, delicate, and slightly spritzy, meant for drinking within a year or two of the vintage.",stats:{hectares:"80 ha",grapes:"Chasselas 100%",ageing:"Drink young, within 1\u20132 years"}},
+  crepy: {name:"Cr\u00e9py",region:"jura",type:"White",desc:"Once its own appellation, now a named area within Vin de Savoie, near Lake Geneva, built on the Chasselas grape shared with nearby Switzerland. Light, delicate, and slightly spritzy, meant for drinking within a year or two of the vintage.",stats:{hectares:"80 ha",grapes:"Chasselas (at least 80% of an estate's plantings)",ageing:"Drink young, within 1\u20132 years"}},
   seyssel: {name:"Seyssel",region:"jura",type:"White / Sparkling",desc:"A small appellation on the upper Rh\u00f4ne as it flows through Savoie, known for both a still white built on Altesse and a traditional-method sparkling wine that predates the region's other Cr\u00e9mants.",stats:{hectares:"90 ha",grapes:"Altesse, Molette",ageing:"2\u20138 years"}},
   bugey: {name:"Bugey",region:"jura",type:"White / Red / Ros\u00e9 / Sparkling",desc:"A cluster of vineyards between Savoie and Jura, in the foothills below the Jura mountains, sharing grapes with both neighbours. Produces a full range of styles including a lightly sparkling Cerdon ros\u00e9.",stats:{hectares:"500 ha",grapes:"Jacqu\u00e8re, Chardonnay, Mondeuse, Gamay, Pinot Noir",ageing:"2\u20138 years"}},
 };
@@ -812,7 +807,7 @@ APPELLATIONS.cremant_alsace.leading = ["Domaine Ostertag", "Julien Meyer", "Albe
 APPELLATIONS.vendanges_tardives.leading = ["Zind-Humbrecht", "Weinbach", "Marcel Deiss"]; APPELLATIONS.vendanges_tardives.value = {name:"Domaine Bott-Geyl",note:"less famous than the big names but honest, well-balanced VT"};
 APPELLATIONS.sgn.leading = ["Zind-Humbrecht", "Weinbach", "Domaine Albert Mann"]; APPELLATIONS.sgn.value = {name:"Domaine Albert Mann",note:"SGN cuvées that rival the grandest names at a more accessible price"};
 APPELLATIONS.sancerre.leading = ["François Cotat", "Edmond & Pascal Jolivet", "Vacheron", "Pascal Cotat", "Henri Bourgeois"]; APPELLATIONS.sancerre.value = {name:"Domaine Vacheron",note:"biodynamic estate producing some of the appellation's most terroir-transparent wine without cult pricing"};
-APPELLATIONS.pouilly_fume.leading = ["Didier Dagueneau", "Jean-Claude Chatelain", "Château de Tracy"]; APPELLATIONS.pouilly_fume.value = {name:"Domaine Serge Dagueneau et Filles",note:"no relation to the famous Didier, but excellent flint-driven Sauvignon for far less"};
+APPELLATIONS.pouilly_fume.leading = ["Didier Dagueneau", "Jean-Claude Chatelain", "Château de Tracy"]; APPELLATIONS.pouilly_fume.value = {name:"Domaine Serge Dagueneau et Filles",note:"from the uncle of the famous Didier, excellent flint-driven Sauvignon for far less"};
 APPELLATIONS.vouvray.leading = ["Domaine Huet", "François Pinon", "Champalou"]; APPELLATIONS.vouvray.value = {name:"Domaine François Pinon",note:"biodynamic Vouvray across dry, off-dry, and sweet styles at gentle prices"};
 APPELLATIONS.muscadet.leading = ["Domaine de l'Ecu", "Pépière (Marc Ollivier)", "Jo Landron"]; APPELLATIONS.muscadet.value = {name:"Domaine de la Pépière",note:"consistently excellent sur lie Muscadet that overdelivers for the price"};
 APPELLATIONS.chinon.leading = ["Charles Joguet", "Bernard Baudry", "Château de Coulaine"]; APPELLATIONS.chinon.value = {name:"Domaine Bernard Baudry",note:"textbook Cabernet Franc across a range of price points from village to top parcels"};
@@ -883,7 +878,7 @@ APPELLATIONS.les_baux.leading = ["Domaine de Trévallon", "Mas de la Dame"]; APP
 APPELLATIONS.coteaux_aix.leading = ["Château Vignelaure", "Domaine des Béates"]; APPELLATIONS.coteaux_aix.value = {name:"Domaine des Béates",note:"biodynamic, consistently well-made, and inexpensive"};
 APPELLATIONS.palette.leading = ["Château Simone (the dominant producer)"]; APPELLATIONS.palette.value = {name:"Château Simone",note:"effectively the only serious name in the appellation, and remarkably fair-priced given its rarity and pedigree"};
 APPELLATIONS.coteaux_varois.leading = ["Domaine des Deux Ânes", "Château Miraval"]; APPELLATIONS.coteaux_varois.value = {name:"Domaine des Deux Ânes",note:"cooler-climate freshness at everyday prices"};
-APPELLATIONS.pierrevert.leading = ["Château de l'Aumérade (regional producer)", "Domaine de Régusse"]; APPELLATIONS.pierrevert.value = {name:"Domaine de Régusse",note:"alpine-influenced, fresh, and inexpensive"};
+APPELLATIONS.pierrevert.leading = ["Domaine La Blaque", "Domaine de Régusse"]; APPELLATIONS.pierrevert.value = {name:"Domaine de Régusse",note:"alpine-influenced, fresh, and inexpensive"};
 APPELLATIONS.picpoul_de_pinet.leading = ["Domaine Félines Jourdan", "Château Petit Roubié"]; APPELLATIONS.picpoul_de_pinet.value = {name:"Domaine Félines Jourdan",note:"textbook oyster wine at very low prices"};
 APPELLATIONS.faugeres.leading = ["Domaine Léon Barral", "Château des Estanilles"]; APPELLATIONS.faugeres.value = {name:"Domaine Léon Barral",note:"biodynamic, cult-respected, still priced like everyday Languedoc"};
 APPELLATIONS.saint_chinian.leading = ["Domaine Canet-Valette", "Château Cazal-Viel"]; APPELLATIONS.saint_chinian.value = {name:"Domaine Canet-Valette",note:"serious, schist-driven reds at low prices"};
