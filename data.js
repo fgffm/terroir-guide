@@ -110,9 +110,9 @@ const TERROIR = {
       style: "Gamay",
       color: "#b84870",
       lon: 4.5, lat: 46.1,
-      summary: "South of Burgundy on granite and schist soils. Single grape: Gamay. The ten named Crus — a world away from Nouveau — can age 10–20 years and develop complex truffle and earth notes.",
+      summary: "South of Burgundy on granite and schist soils. Almost all Gamay, with a little Chardonnay for white wine. The ten named Crus — a world away from Nouveau — can age 10–20 years and develop complex truffle and earth notes.",
       climate: "Semi-continental, warmer and drier than Burgundy. Granite soils drain freely, preventing waterlogging. The northern Cru villages sit on more complex geology.",
-      soils: "Granite and schist in the northern Crus (Morgon, Moulin-à-Vent, Fleurie). Clay-granite in the south. Morgon's 'rotten rock' (gabbro) gives the wine its distinctive earthy depth.",
+      soils: "Granite and schist in the northern Crus (Morgon, Moulin-à-Vent, Fleurie). Clay, marl and limestone in the south. Morgon's 'rotten rock' (decomposed schist) gives the wine its distinctive earthy depth.",
       grapes: ["gamay"],
       appellations: ["beaujolais_aoc", "beaujolais_villages", "morgon", "moulin_a_vent", "fleurie", "brouilly", "cote_de_brouilly", "chiroubles", "regnie", "chenas", "julienas", "saint_amour"],
       pairings: ["charcuterie", "roast chicken", "grilled salmon", "bresse poultry", "pizza", "cheeseburger", "mushrooms"],
@@ -179,7 +179,7 @@ const TERROIR = {
       lon: 6.0, lat: 43.7,
       summary: "France's oldest wine region — Greek settlers planted vines near Marseille around 600 BC. Produces 40% of all French rosé. Hot, dry Mediterranean climate moderated by the Mistral.",
       climate: "True Mediterranean: hot dry summers, mild winters, strong Mistral wind from the north. The Mistral desiccates grapes, reducing disease pressure and concentrating flavours. Over 3,000 hours of sunshine per year.",
-      soils: "Calcareous limestone (Bandol, Cassis), schist and gneiss (Les Baux), clay-limestone (Coteaux d'Aix), crystalline schist (Palette). Diversity drives Provence's range of styles.",
+      soils: "Limestone (Bandol, Cassis, Palette, Les Baux), clay-limestone (Coteaux d'Aix), schist and crystalline rock (Maures hills in the Var). Diversity drives Provence's range of styles.",
       grapes: ["grenache", "cinsault", "mourvedre", "tibouren", "vermentino", "ugni_blanc", "clairette"],
       appellations: ["cotes_de_provence", "bandol", "cassis", "les_baux", "coteaux_aix", "palette", "coteaux_varois", "pierrevert"],
       pairings: ["bouillabaisse", "grilled fish", "ratatouille", "salade niçoise", "lamb", "charcuterie", "anchoïade", "tapenade"],
@@ -201,7 +201,7 @@ const TERROIR = {
       lon: 2.5, lat: 43.3,
       summary: "France's largest wine region by volume — a vast Mediterranean arc from the Rhône delta to the Spanish border. The most diverse region: Syrah, Grenache, Mourvèdre, Carignan, Picpoul. Quality rising sharply.",
       climate: "Mediterranean, hot and dry. Garrigue — scrubland of rosemary, thyme, lavender — imparts herbal notes to wines. Inland areas (Pic Saint-Loup, Terrasses du Larzac) are cooler, adding freshness.",
-      soils: "Schist (Faugères, Roussillon), limestone (La Clape, Pic Saint-Loup), clay-limestone (Minervois), sand (coastal Picpoul). The Terrasses du Larzac is notable for its calcaire lacustre (lacustrine limestone).",
+      soils: "Schist (Faugères, Roussillon), limestone (La Clape, Pic Saint-Loup), clay-limestone (Minervois, coastal Picpoul). The Terrasses du Larzac is notable for its calcaire lacustre (lacustrine limestone).",
       grapes: ["grenache", "syrah", "mourvedre", "carignan", "cinsault", "picpoul", "roussanne", "viognier", "muscat"],
       appellations: ["picpoul_de_pinet", "faugeres", "saint_chinian", "corbieres", "minervois", "la_clape", "fitou", "pic_saint_loup", "terrasses_du_larzac", "banyuls", "rivesaltes", "maury"],
       pairings: ["oysters", "grilled merguez", "tapas", "aioli", "brandade", "chocolate", "magret de canard"],
@@ -625,7 +625,7 @@ const TERROIR = {
       global_presence: "Beaujolais (France), Loire Valley (Touraine, Anjou), Switzerland (Valais), Savoie",
       regional_expression: {
         "Beaujolais Nouveau": "Carbonic maceration, light, fruity, cherry. Drink within months.",
-        "Morgon": "Most serious Cru. Schist and gabbro. Earth, kirsch, truffle. Ages 10–20 years.",
+        "Morgon": "Most serious Cru. Granite, blue stone and decomposed schist. Earth, kirsch, truffle. Ages 10–20 years.",
         "Moulin-à-Vent": "Manganese in soil. Most Burgundian Cru. Dark fruit, structure.",
         "Fleurie": "Most feminine Cru. Roses, raspberry, silky.",
         "Loire (Touraine Gamay)": "Fresh, lighter. Good for summer drinking."
@@ -1748,6 +1748,259 @@ const SUBREGIONS = {
       similar:[{id:'entre_deux_mers',why:'lighter Sauvignon Blanc blend at a lower price'},{id:'chablis',why:'similar soil, from Chardonnay'}],
       appellations:['sancerre','pouilly_fume']
     }
+  ],
+  beaujolais: [
+    {
+      id:'beaujolais_structured_crus', name:'Structured crus', wines:'Red',
+      tagline:'The firm, age worthy side of Gamay.',
+      summary:'Five of the ten crus, all from Gamay, with more depth and tannin than the others: Morgon, Moulin-à-Vent, Chénas, Juliénas and Côte de Brouilly. Moulin-à-Vent is the most powerful, Morgon is fleshy with a note of kirsch, Juliénas is spicy. With age they can come close to red Burgundy, for less money. The split into structured and fragrant crus is ours, based on typical style.',
+      climate:'Temperate, with continental, oceanic and Mediterranean influences.',
+      soils:'Granite, weathered blue stone, schist, with manganese in Moulin-à-Vent.',
+      hectares:'~2,750 ha', grandsCrus:'5 of the 10 crus',
+      grapes:'Gamay',
+      villages:'Villié-Morgon, Romanèche-Thorins, Chénas, Juliénas, Odenas',
+      profiles:[
+        {style:'Red', grape:'Gamay', body:3, acidity:4, tannin:3, sweetness:1, oak:2, aromas:'Cherry, kirsch, plum, violet, spice; earth and undergrowth with age'}
+      ],
+      choose:'You want a red with substance that still tastes fresh, or an affordable bottle to keep.',
+      pairings:['roast chicken','duck','coq au vin','mushrooms'],
+      ageing:'3 to 10 years, the best 15 to 20 years', price:'€ to €€',
+      similar:[{id:'mercurey',why:'structured Pinot Noir from nearby Burgundy'},{id:'crozes_hermitage',why:'fresh Syrah with more pepper'}],
+      appellations:['morgon','moulin_a_vent','chenas','julienas','cote_de_brouilly']
+    },
+    {
+      id:'beaujolais_fragrant_crus', name:'Fragrant crus', wines:'Red',
+      tagline:'Light, floral Gamay with soft tannins.',
+      summary:'The other five crus: Fleurie, Chiroubles, Brouilly, Régnié and Saint-Amour. They put scent and fruit before power. Fleurie is floral and silky, Chiroubles has the highest vineyards and the lightest wines, and Brouilly is the largest cru and very fruity. All are pleasant young and can be served slightly cool.',
+      climate:'Temperate, fresher in the high vineyards of Chiroubles.',
+      soils:'Mostly pink granite and sand, with clay and limestone in places.',
+      hectares:'~2,940 ha', grandsCrus:'5 of the 10 crus',
+      grapes:'Gamay',
+      villages:'Fleurie, Chiroubles, Régnié-Durette, Saint-Lager, Saint-Amour-Bellevue',
+      profiles:[
+        {style:'Red', grape:'Gamay', body:2, acidity:4, tannin:2, sweetness:1, oak:1, aromas:'Violet, iris, raspberry, strawberry, red cherry'}
+      ],
+      choose:'You want a light, scented red for a relaxed meal, also in summer.',
+      pairings:['charcuterie','roast poultry','salmon','soft cheese'],
+      ageing:'1 to 6 years, the best Fleurie up to 8 years', price:'€ to €€',
+      similar:[{id:'volnay',why:'scented and fine, from Pinot Noir'},{id:'bourgueil',why:'fresh red with a little more tannin'}],
+      appellations:['fleurie','chiroubles','brouilly','regnie','saint_amour']
+    },
+    {
+      id:'beaujolais_villages_hills', name:'Beaujolais-Villages hills', wines:'Mostly red',
+      tagline:'Juicy Gamay from granite hills, a step above basic Beaujolais.',
+      summary:'The hills around and between the crus, in the northern and central part of the region. The soils are mostly granite and the slopes are steep. The wines have more fruit and structure than plain Beaujolais and cost less than the crus. A little white wine is made from Chardonnay.',
+      climate:'Temperate, sheltered from the west by hills.',
+      soils:'Granite and other old rocks, very little limestone.',
+      hectares:'~2,900 ha', grandsCrus:'None',
+      grapes:'Gamay, Chardonnay',
+      villages:'Beaujeu, Lantignié, Quincié-en-Beaujolais, Vaux-en-Beaujolais',
+      profiles:[
+        {style:'Red', grape:'Gamay', body:2, acidity:4, tannin:2, sweetness:1, oak:1, aromas:'Strawberry, blackcurrant, red cherry'}
+      ],
+      choose:'You want an honest, inexpensive red for a weekday dinner.',
+      pairings:['charcuterie','pizza','roast chicken','burgers'],
+      ageing:'1 to 5 years', price:'€',
+      similar:[{id:'chinon',why:'fresh red with more herbs and tannin'},{id:'marcillac',why:'light and peppery, from Fer Servadou'}],
+      appellations:['beaujolais_villages']
+    },
+    {
+      id:'southern_beaujolais', name:'Southern Beaujolais', wines:'Mostly red',
+      tagline:'Easy, fruity wines to drink young, also home of Beaujolais Nouveau.',
+      summary:'The gentler hills between Villefranche-sur-Saône and Lyon, known for their golden stone villages. Most wine sold simply as Beaujolais comes from here, including Beaujolais Nouveau, released on the third Thursday of November. The soils contain more clay and limestone than in the north, which also suits Chardonnay for a small amount of white.',
+      climate:'Temperate and a little warmer than the northern hills.',
+      soils:'Clay, marl and limestone, with some sandstone.',
+      hectares:'~3,500 ha', grandsCrus:'None',
+      grapes:'Gamay, Chardonnay',
+      villages:'Le Bois-d’Oingt, Liergues, Bully, Theizé',
+      profiles:[
+        {style:'Red', grape:'Gamay', body:1, acidity:4, tannin:1, sweetness:1, oak:1, aromas:'Raspberry, redcurrant, banana in Nouveau'},
+        {style:'White', grape:'Chardonnay', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Citrus, pear, white flowers'}
+      ],
+      choose:'You want a simple, cheerful wine to share and open now.',
+      pairings:['cold cuts','salads','quiche','pizza'],
+      ageing:'1 to 3 years', price:'€',
+      similar:[{id:'macon_villages',why:'simple Chardonnay from the next region north'},{id:'cotes_de_provence',why:'another easy choice for summer, as rosé'}],
+      appellations:['beaujolais_aoc']
+    }
+  ],
+  provence: [
+    {
+      id:'provence_coast', name:'Provence Coast', wines:'Red, rosé and white',
+      tagline:'Powerful Bandol reds and the seafood whites of Cassis.',
+      summary:'Two small appellations by the sea between Marseille and Toulon. Bandol is known for its red wine, made from at least half Mourvèdre and aged in wood for at least 18 months. It is the most age worthy wine of Provence. By volume, though, about 70% of Bandol is rosé, fuller than most in Provence. Cassis is different: about 80% of its wine is dry white.',
+      climate:'Mediterranean, very sunny, cooled by the sea.',
+      soils:'Thin, stony soils on limestone, sandstone and marl.',
+      hectares:'~1,800 ha', grandsCrus:'None',
+      grapes:'Mourvèdre, Grenache, Cinsault, Clairette, Marsanne, Ugni Blanc',
+      villages:'Bandol, La Cadière-d’Azur, Le Castellet, Sanary-sur-Mer, Cassis',
+      profiles:[
+        {style:'Red', grape:'Mourvèdre led blend (Bandol)', body:5, acidity:3, tannin:4, sweetness:1, oak:3, aromas:'Blackberry, dried herbs, liquorice, pepper; leather and earth with age'},
+        {style:'Rosé', grape:'Mourvèdre, Grenache and Cinsault (Bandol)', body:3, acidity:3, tannin:1, sweetness:1, oak:1, aromas:'Peach, red berries, orange, herbs'},
+        {style:'White', grape:'Marsanne and Clairette (Cassis)', body:3, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Citrus, white flowers, fennel, a salty note'}
+      ],
+      choose:'You want a powerful red to keep, or a dry white for fish soup.',
+      pairings:['bouillabaisse','grilled lamb','daube','sea bass'],
+      ageing:'Bandol red 8 to 20 years, Bandol rosé 1 to 5 years, Cassis 2 to 6 years', price:'€€ to €€€',
+      similar:[{id:'chateauneuf_du_pape',why:'equally powerful, from Grenache'},{id:'chateau_grillet',why:'rare white from the Rhône, richer and much more expensive'}],
+      appellations:['bandol','cassis']
+    },
+    {
+      id:'provence_var', name:'Var', wines:'Mostly rosé',
+      tagline:'The heartland of pale, dry rosé.',
+      summary:'The largest wine area of Provence, from the coast at Saint-Tropez to the hills around Brignoles. Côtes de Provence also reaches west towards Aix. About nine bottles in ten are pale, dry rosé from Grenache, Cinsault and Syrah. Coteaux Varois, between 350 and 500 metres, is cooler and gives fresher wines. Named areas such as Sainte-Victoire and La Londe stand for more character.',
+      climate:'Mediterranean and windy, cooler in the hills.',
+      soils:'Limestone in the north and west, schist and other crystalline rock in the south and east.',
+      hectares:'~23,200 ha', grandsCrus:'No grands crus, but a list of estates classified in 1955',
+      grapes:'Grenache, Cinsault, Syrah, Mourvèdre, Tibouren, Rolle',
+      villages:'La Londe-les-Maures, Pierrefeu-du-Var, Gassin, Les Arcs, Correns, Brignoles',
+      profiles:[
+        {style:'Rosé', grape:'Grenache and Cinsault blend', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Peach, melon, citrus, redcurrant'},
+        {style:'Red', grape:'Syrah, Grenache and Mourvèdre', body:4, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Dark berries, dried herbs, pepper'},
+        {style:'White', grape:'Rolle (Vermentino)', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Pear, citrus, fennel, white flowers'}
+      ],
+      choose:'You want a dry, fresh rosé for an aperitif or a summer meal.',
+      pairings:['salade niçoise','grilled fish','tapenade','ratatouille'],
+      ageing:'Rosé and white 1 to 3 years, reds 3 to 10 years', price:'€ to €€',
+      similar:[{id:'tavel',why:'dry rosé with more colour and body'},{id:'irouleguy',why:'mountain rosé and red with more grip'}],
+      appellations:['cotes_de_provence','coteaux_varois']
+    },
+    {
+      id:'aix_alpilles', name:'Aix & Alpilles', wines:'Rosé, red and white',
+      tagline:'Western Provence, with structured reds from Les Baux and the rarity Palette.',
+      summary:'The vineyards around Aix-en-Provence and the rocky Alpilles. Coteaux d’Aix makes mostly rosé, often with some Cabernet Sauvignon in the blend. In Les Baux about half of the wine is red, firm and full of herbs. Palette is tiny, about 50 hectares, and makes long lived reds and whites from many old grape varieties.',
+      climate:'Mediterranean, dry and exposed to the Mistral wind.',
+      soils:'Stony clay and limestone, with limestone scree in the Alpilles and at Palette.',
+      hectares:'~4,300 ha', grandsCrus:'None',
+      grapes:'Grenache, Syrah, Cinsault, Cabernet Sauvignon, Mourvèdre, Clairette, Rolle',
+      villages:'Aix-en-Provence, Les Baux-de-Provence, Saint-Rémy-de-Provence, Meyreuil, Lambesc',
+      profiles:[
+        {style:'Rosé', grape:'Grenache led blend', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Red berries, citrus, white flowers'},
+        {style:'Red', grape:'Grenache, Syrah and Cabernet Sauvignon', body:4, acidity:3, tannin:4, sweetness:1, oak:2, aromas:'Blackberry, thyme, black olive, spice'},
+        {style:'White', grape:'Clairette led blend (Palette)', body:4, acidity:3, tannin:0, sweetness:1, oak:3, aromas:'Honey, pine, citrus, dried flowers'}
+      ],
+      choose:'You want a red with Mediterranean herbs for lamb, or an unusual bottle from Palette.',
+      pairings:['leg of lamb','aubergine','grilled vegetables','goat cheese'],
+      ageing:'Rosé 1 to 3 years, Les Baux red 4 to 10 years, Palette 5 to 15 years', price:'€ to €€€',
+      similar:[{id:'gigondas',why:'fuller red with similar herbs'},{id:'pic_saint_loup',why:'fresher red led by Syrah'}],
+      appellations:['coteaux_aix','palette','les_baux']
+    },
+    {
+      id:'haute_provence', name:'Haute Provence', wines:'Rosé, red and white',
+      tagline:'Fresh, light wines from the foothills of the Alps.',
+      summary:'Pierrevert, around Manosque, is the northernmost appellation of Provence. The vines grow at about 450 metres on average and the nights are cool. The wines are fresher and lighter than those near the coast. About half is rosé, the rest red and white. Production is small and mostly sold in the area.',
+      climate:'Between Mediterranean and alpine, sunny days and cool nights.',
+      soils:'Clay and limestone, with pebbles of the Valensole plateau.',
+      hectares:'~270 ha', grandsCrus:'None',
+      grapes:'Grenache, Syrah, Cinsault, Rolle',
+      villages:'Pierrevert, Manosque, Quinson',
+      profiles:[
+        {style:'Rosé', grape:'Grenache, Syrah and Cinsault', body:2, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Strawberry, citrus, a hint of herbs'},
+        {style:'Red', grape:'Syrah and Grenache', body:3, acidity:4, tannin:3, sweetness:1, oak:1, aromas:'Red berries, pepper, thyme'}
+      ],
+      choose:'You want a fresh Provence wine for little money.',
+      pairings:['grilled lamb','omelette with truffle','goat cheese','vegetable tart'],
+      ageing:'Rosé 1 to 2 years, reds 2 to 6 years', price:'€',
+      similar:[{id:'coteaux_varois',why:'also from altitude, with more choice'},{id:'vin_de_savoie',why:'light and fresh wines from the Alps'}],
+      appellations:['pierrevert']
+    }
+  ],
+  languedoc: [
+    {
+      id:'languedoc_coast', name:'Languedoc Coast', wines:'White and red',
+      tagline:'Crisp Picpoul for oysters and salty wines from La Clape.',
+      summary:'Two appellations beside the Mediterranean. Picpoul de Pinet lies next to the Thau lagoon and its oyster farms and makes only dry white from the Piquepoul (or Picpoul) grape. La Clape is a limestone hill near Narbonne that was once an island. About 84% of its wine is red, but its whites from Bourboulenc are the speciality, full and slightly salty.',
+      climate:'Mediterranean, sunny and windy, cooled by the sea.',
+      soils:'Clay and limestone near the lagoon, hard limestone at La Clape.',
+      hectares:'~2,250 ha', grandsCrus:'None',
+      grapes:'Piquepoul Blanc, Bourboulenc, Grenache, Syrah, Mourvèdre',
+      villages:'Pinet, Mèze, Pomerols, Narbonne, Fleury, Gruissan',
+      profiles:[
+        {style:'White', grape:'Piquepoul Blanc', body:2, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Lemon, green apple, white flowers, sea salt'},
+        {style:'White', grape:'Bourboulenc blend (La Clape)', body:3, acidity:3, tannin:0, sweetness:1, oak:2, aromas:'Citrus, fennel, honey, sea salt'},
+        {style:'Red', grape:'Mourvèdre, Syrah and Grenache (La Clape)', body:4, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Black fruit, rosemary, olive'}
+      ],
+      choose:'You want an inexpensive dry white for shellfish.',
+      pairings:['oysters','mussels','grilled fish','brandade'],
+      ageing:'Picpoul 1 to 3 years, La Clape 4 to 10 years', price:'€',
+      similar:[{id:'muscadet',why:'even lighter, also a little salty'},{id:'cassis',why:'coastal white with more body'}],
+      appellations:['picpoul_de_pinet','la_clape']
+    },
+    {
+      id:'montpellier_hills', name:'Montpellier Hills', wines:'Mostly red',
+      tagline:'Fresh, refined reds from higher ground.',
+      summary:'The hills north and west of Montpellier, at the foot of the Cévennes and the Larzac plateau. Nights are cool, so the reds keep freshness and definition. Pic Saint-Loup is led by Syrah and also makes about 10% rosé. Terrasses du Larzac makes only red, always as a blend, and has many small estates. Both are among the best regarded names of the Languedoc.',
+      climate:'Mediterranean with cool nights and more rain than the coast.',
+      soils:'Limestone, clay and pebbles, with some schist.',
+      hectares:'~2,200 ha', grandsCrus:'None',
+      grapes:'Syrah, Grenache, Mourvèdre, Carignan, Cinsault',
+      villages:'Saint-Mathieu-de-Tréviers, Valflaunès, Aniane, Montpeyroux, Jonquières',
+      profiles:[
+        {style:'Red', grape:'Syrah and Grenache blend', body:4, acidity:4, tannin:3, sweetness:1, oak:2, aromas:'Blackberry, violet, black pepper, thyme and rosemary'}
+      ],
+      choose:'You like the northern Rhône but want to spend less.',
+      pairings:['grilled lamb','beef stew','duck breast','hard cheese'],
+      ageing:'3 to 10 years, top Larzac wines 15 years', price:'€ to €€',
+      similar:[{id:'saint_joseph',why:'Syrah on its own, more pepper'},{id:'vacqueyras',why:'warmer and fuller, from Grenache'}],
+      appellations:['pic_saint_loup','terrasses_du_larzac']
+    },
+    {
+      id:'languedoc_foothills', name:'Northern Foothills', wines:'Mostly red',
+      tagline:'Spicy, herbal reds from schist and limestone slopes.',
+      summary:'Slopes at the foot of the mountains north of Béziers and Carcassonne. Faugères lies entirely on schist and gives supple, fragrant reds. Saint-Chinian, the largest of the three, has schist in the north and clay and limestone in the south. Minervois ranges from soft everyday wine to the serious reds of La Livinière.',
+      climate:'Mediterranean, with some Atlantic influence in the west.',
+      soils:'Schist in Faugères and northern Saint-Chinian, limestone, clay and pebble terraces elsewhere.',
+      hectares:'~7,500 ha', grandsCrus:'No grands crus, but higher ranked areas such as La Livinière',
+      grapes:'Syrah, Grenache, Carignan, Mourvèdre, Cinsault',
+      villages:'Faugères, Saint-Chinian, Roquebrun, Berlou, Minerve, La Livinière',
+      profiles:[
+        {style:'Red', grape:'Syrah, Grenache and Carignan', body:4, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Red and black berries, garrigue herbs, pepper, liquorice'},
+        {style:'Rosé', grape:'Grenache, Cinsault and Syrah', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Strawberry, citrus, herbs'}
+      ],
+      choose:'You want a full, spicy red with good value.',
+      pairings:['cassoulet','grilled sausages','lamb stew','ratatouille'],
+      ageing:'3 to 10 years', price:'€ to €€',
+      similar:[{id:'lirac',why:'similar blend from the southern Rhône'},{id:'cotes_de_provence',why:'similar grapes, mostly as rosé'}],
+      appellations:['faugeres','saint_chinian','minervois']
+    },
+    {
+      id:'corbieres_fitou_area', name:'Corbières & Fitou', wines:'Mostly red',
+      tagline:'Robust southern reds led by Carignan and Grenache.',
+      summary:'The rugged hills between Carcassonne, Narbonne and Perpignan. Corbières is one of the largest appellations of the Languedoc, with many different sites, and Boutenac is its best known area for Carignan. Fitou makes only red wine, in two separate parts, one by the sea and one in the hills. The wines are warm and direct, and the best have become much more refined.',
+      climate:'Mediterranean, hot, dry and very windy.',
+      soils:'Stony clay and limestone, schist, sandstone and pebble terraces.',
+      hectares:'~9,400 ha', grandsCrus:'No grands crus, but Corbières-Boutenac is a higher ranked area',
+      grapes:'Carignan, Grenache, Syrah, Mourvèdre',
+      villages:'Lézignan-Corbières, Boutenac, Lagrasse, Fitou, Tuchan, Leucate',
+      profiles:[
+        {style:'Red', grape:'Carignan and Grenache blend', body:4, acidity:3, tannin:4, sweetness:1, oak:2, aromas:'Dark berries, dried herbs, pepper, leather'}
+      ],
+      choose:'You want a hearty red for the barbecue or a winter stew.',
+      pairings:['grilled meat','cassoulet','wild boar','hard cheese'],
+      ageing:'3 to 12 years', price:'€',
+      similar:[{id:'cahors',why:'dark and firm, from Malbec'},{id:'rasteau',why:'rounder and riper, from Grenache'}],
+      appellations:['corbieres','fitou']
+    },
+    {
+      id:'roussillon', name:'Roussillon', wines:'Sweet fortified and dry red',
+      tagline:'Fortified Grenache for chocolate and blue cheese.',
+      summary:'The southernmost vineyards of mainland France, between the Pyrenees, the sea and Spain. The three names here are vins doux naturels: alcohol is added during fermentation, so natural grape sugar remains. Banyuls and Maury come mostly from Grenache on schist. Young versions taste of black fruit, those aged with air taste of nuts, coffee and dried fruit. The region also makes many dry wines, for example Maury Sec and Collioure.',
+      climate:'Mediterranean, among the sunniest and windiest of France.',
+      soils:'Schist in Banyuls and Maury, clay, limestone and pebbles in the plain.',
+      hectares:'~1,900 ha for the three wines listed here', grandsCrus:'Banyuls Grand Cru, with longer ageing',
+      grapes:'Grenache Noir, Grenache Gris, Grenache Blanc, Macabeu, Muscat',
+      villages:'Banyuls-sur-Mer, Collioure, Port-Vendres, Maury, Tautavel, Rivesaltes',
+      profiles:[
+        {style:'Young fortified red', grape:'Grenache Noir', body:5, acidity:3, tannin:3, sweetness:5, oak:1, aromas:'Blackberry, cherry, plum, herbs'},
+        {style:'Aged fortified', grape:'Grenache', body:5, acidity:3, tannin:1, sweetness:5, oak:4, aromas:'Walnut, fig, prune, coffee, cocoa, orange peel'},
+        {style:'Dry red', grape:'Grenache led blend (Maury Sec, Collioure)', body:5, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Ripe black fruit, dried herbs, spice'}
+      ],
+      choose:'You want a wine for chocolate dessert, or an alternative to port.',
+      pairings:['chocolate cake','roquefort','dried fruit','foie gras'],
+      ageing:'Young fortified 2 to 10 years, aged fortified 10 to 40 years, dry red 3 to 10 years', price:'€ to €€€',
+      similar:[{id:'beaumes_de_venise',why:'lighter fortified wine from Muscat'},{id:'macvin',why:'sweet fortified wine from the Jura'}],
+      appellations:['banyuls','rivesaltes','maury']
+    }
   ]
 };
 
@@ -1758,5 +2011,8 @@ const SUBREGION_SOURCES = {
   rhone: 'Sources: Inter Rhône, INAO and wine guides, rewritten in our own words.',
   champagne: 'Sources: Comité Champagne, Union des Maisons de Champagne and wine guides, rewritten in our own words.',
   alsace: 'Sources: INAO, the regional agriculture office (DRAAF Grand Est) and wine guides, rewritten in our own words.',
-  loire: 'Sources: InterLoire, Centre Loire wine council (BIVC), INAO, the regional agriculture office (DRAAF) and wine guides, rewritten in our own words.'
+  loire: 'Sources: InterLoire, Centre Loire wine council (BIVC), INAO, the regional agriculture office (DRAAF) and wine guides, rewritten in our own words.',
+  beaujolais: 'Sources: Inter Beaujolais, 2024 harvest declarations and wine guides, rewritten in our own words.',
+  provence: 'Sources: Vins de Provence wine council (CIVP), 2024 harvest declarations and wine guides, rewritten in our own words.',
+  languedoc: 'Sources: Languedoc wine council (CIVL), Roussillon wine council (CIVR), 2024 harvest declarations and wine guides, rewritten in our own words.'
 };
