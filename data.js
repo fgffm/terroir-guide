@@ -1296,3 +1296,111 @@ const QUIZ_SPARKLING_PRODUCER = {
   "classic:toasty":  "bereche",
   "classic:fresh":   "pierre_peters"
 };
+
+// ── Sub regions ─────────────────────────────────────────────────────────────
+// profiles use one scale for all of France, 1 (low) to 5 (high); tannin 0 = none.
+// Scores, ageing and price levels are editorial judgement, not official data.
+const PROFILE_AXES = { body:'Body', acidity:'Acidity', tannin:'Tannin', sweetness:'Sweetness', oak:'Oak' };
+
+const SUBREGIONS = {
+  burgundy: [
+    {
+      id:'chablis_auxerrois', name:'Chablis & Grand Auxerrois', wines:'Mostly white',
+      tagline:'Lean, citrus driven whites and a few fresh reds from the cool north.',
+      summary:'The northern outpost of Burgundy, around the town of Chablis and nearby Auxerre. Chardonnay dominates and is usually made without noticeable oak. Irancy adds reds from Pinot Noir, sometimes with a little of the rare local grape César, and Saint-Bris is the one Burgundy village known for Sauvignon Blanc. The Châtillonnais, further east on the border with Champagne, works almost entirely for sparkling Crémant de Bourgogne.',
+      climate:'Cool continental, with a real risk of spring frost.',
+      soils:'Kimmeridgian marl and limestone, in places rich in small fossilised oysters.',
+      hectares:'~7,900 ha', grandsCrus:'1 grand cru, Chablis Grand Cru, with 7 climats',
+      grapes:'Chardonnay, Pinot Noir, Sauvignon Blanc, César',
+      villages:'Chablis, Irancy, Saint-Bris, Vézelay',
+      profiles:[
+        {style:'White', grape:'Chardonnay', body:2, acidity:5, tannin:0, sweetness:1, oak:1, aromas:'Lime zest, green apple, pear, a salty oyster shell note'},
+        {style:'Red', grape:'Pinot Noir (Irancy)', body:2, acidity:4, tannin:3, sweetness:1, oak:2, aromas:'Sour cherry, violet, a touch of pepper'}
+      ],
+      choose:'You like crisp, dry white wine and want freshness ahead of richness.',
+      pairings:['oysters','grilled fish','goat cheese','charcuterie'],
+      ageing:'Village Chablis 3 to 8 years, Grand Cru 8 to 25 years', price:'€€',
+      similar:[{id:'sancerre',why:'equally crisp, with Sauvignon Blanc aromas'},{id:'muscadet',why:'lighter and salty, at a lower price'}],
+      appellations:['chablis','chablis_grand_cru']
+    },
+    {
+      id:'cote_de_nuits', name:'Côte de Nuits', wines:'Mostly red',
+      tagline:'The firmest and longest lived Pinot Noir in Burgundy.',
+      summary:'A strip of hillside about 20 km long running south from Dijon, in places only 200 metres wide. It holds 24 of the 33 grands crus of Burgundy and is planted almost entirely with Pinot Noir. The style changes from village to village: Gevrey-Chambertin and Nuits-Saint-Georges are firm, Chambolle-Musigny is the most delicate. White wine is rare. The higher Hautes Côtes behind the slope give lighter wines at lower prices.',
+      climate:'Cool continental. East facing slopes catch the morning sun.',
+      soils:'Limestone and marl that change every few metres.',
+      hectares:'~2,700 ha', grandsCrus:'24 grands crus',
+      grapes:'Pinot Noir, a little Chardonnay',
+      villages:'Marsannay, Fixin, Gevrey-Chambertin, Morey-Saint-Denis, Chambolle-Musigny, Vougeot, Vosne-Romanée, Nuits-Saint-Georges',
+      profiles:[
+        {style:'Red', grape:'Pinot Noir', body:3, acidity:4, tannin:3, sweetness:1, oak:4, aromas:'Red and black cherry, raspberry, liquorice; mushroom and game with age'}
+      ],
+      choose:'You want a serious red with perfume and structure, and you can wait for it.',
+      pairings:['boeuf bourguignon','roast duck','mushrooms','époisses'],
+      ageing:'Village wines 6 to 20 years, grands crus 15 to 50 years', price:'€€€ to €€€€',
+      similar:[{id:'moulin_a_vent',why:'structured Gamay at a much lower price'},{id:'morgon',why:'earthy with age, also Gamay'}],
+      appellations:['gevrey_chambertin','chambolle_musigny','vosne_romanee','nuits_saint_georges']
+    },
+    {
+      id:'cote_de_beaune', name:'Côte de Beaune', wines:'White and red',
+      tagline:'Rich, oak aged Chardonnay and softer Pinot Noir.',
+      summary:'The southern half of the Côte d’Or, around the town of Beaune. Seven of its eight grands crus are known above all for white wine, and Meursault, Puligny-Montrachet and Chassagne-Montrachet set the standard for Chardonnay aged in oak. The reds are usually softer than in the Côte de Nuits, with Pommard as the firm exception and Volnay as the most fragrant.',
+      climate:'Cool continental. East and south east facing slopes.',
+      soils:'Marl, limestone and clay. Soils rich in marl are often given to Chardonnay.',
+      hectares:'~4,800 ha', grandsCrus:'8 grands crus',
+      grapes:'Chardonnay, Pinot Noir',
+      villages:'Aloxe-Corton, Savigny-lès-Beaune, Beaune, Pommard, Volnay, Meursault, Puligny-Montrachet, Chassagne-Montrachet, Saint-Aubin, Santenay',
+      profiles:[
+        {style:'White', grape:'Chardonnay', body:4, acidity:4, tannin:0, sweetness:1, oak:4, aromas:'Ripe lemon, golden apple, hazelnut, butter, toasted almond'},
+        {style:'Red', grape:'Pinot Noir', body:3, acidity:4, tannin:2, sweetness:1, oak:3, aromas:'Red cherry, raspberry, tobacco; game with age'}
+      ],
+      choose:'You want a rich white for a special meal, or a gentler red Burgundy.',
+      pairings:['lobster','roast chicken','veal','mushrooms in cream'],
+      ageing:'Village whites 5 to 12 years, village reds 6 to 15 years', price:'€€€',
+      similar:[{id:'pessac_leognan',why:'oak aged white from Sauvignon Blanc and Sémillon'},{id:'cotes_du_jura',why:'Chardonnay with a nutty side'}],
+      appellations:['meursault','puligny_montrachet','chassagne_montrachet','pommard','volnay','saint_aubin']
+    },
+    {
+      id:'cote_chalonnaise', name:'Côte Chalonnaise', wines:'White and red',
+      tagline:'Five villages with good value in both colours.',
+      summary:'About 25 km long and 7 km wide, between the Côte de Beaune and the Mâconnais. Mercurey and Givry are best known for red wine, Rully makes both colours, Montagny is white, and Bouzeron is the one village appellation reserved for the Aligoté grape. There are no grands crus. The area is also regarded as a birthplace of Crémant de Bourgogne.',
+      climate:'Continental, slightly cooler than its position suggests.',
+      soils:'Limestone mixed with clay or gravel, similar to the Côte de Beaune.',
+      hectares:'~2,200 ha', grandsCrus:'None',
+      grapes:'Pinot Noir, Chardonnay, Aligoté',
+      villages:'Bouzeron, Rully, Mercurey, Givry, Montagny',
+      profiles:[
+        {style:'White', grape:'Chardonnay', body:3, acidity:4, tannin:0, sweetness:1, oak:2, aromas:'White flowers, citrus, honey'},
+        {style:'Red', grape:'Pinot Noir', body:2, acidity:4, tannin:2, sweetness:1, oak:2, aromas:'Red berries, sour cherry, damson, earth'}
+      ],
+      choose:'You want real village Burgundy without the prices of the Côte d’Or.',
+      pairings:['coq au vin','roast chicken','charcuterie','mushrooms'],
+      ageing:'2 to 8 years', price:'€€',
+      similar:[{id:'saint_aubin',why:'taut Chardonnay with more depth'},{id:'fleurie',why:'light, fragrant red from Gamay'}],
+      appellations:[]
+    },
+    {
+      id:'maconnais', name:'Mâconnais', wines:'Mostly white',
+      tagline:'Round, ripe Chardonnay for everyday drinking.',
+      summary:'The southern end of Burgundy, a band of vines about 35 km long between Sennecey-le-Grand and Saint-Vérand. Chardonnay makes up about 80% of the plantings, and Gamay is the main red grape. Most wines are made to be drunk young, while Pouilly-Fuissé, below the rocks of Solutré and Vergisson, gives fuller wines and has had its own premiers crus since 2020.',
+      climate:'The warmest part of Burgundy, which gives riper fruit.',
+      soils:'Limestone and clay.',
+      hectares:'~6,100 ha', grandsCrus:'None',
+      grapes:'Chardonnay, Gamay, Pinot Noir',
+      villages:'Mâcon, Pouilly-Fuissé, Pouilly-Loché, Pouilly-Vinzelles, Saint-Véran, Viré-Clessé',
+      profiles:[
+        {style:'White', grape:'Chardonnay', body:3, acidity:3, tannin:0, sweetness:1, oak:2, aromas:'Yellow apple, white peach, citrus; melon in warm years'}
+      ],
+      choose:'You want an easy, generous white that is ready to drink now.',
+      pairings:['roast chicken','cured pork','river fish','soft cheese'],
+      ageing:'Mâcon-Villages 1 to 4 years, Pouilly-Fuissé 3 to 10 years', price:'€ to €€',
+      similar:[{id:'saint_aubin',why:'tighter and more mineral Chardonnay'},{id:'cotes_du_jura',why:'Chardonnay with a nutty side'}],
+      appellations:['macon_villages','pouilly_fuisse']
+    }
+  ]
+};
+
+// Source line per region (HTML), shown at the foot of each sub region page.
+const SUBREGION_SOURCES = {
+  burgundy: 'Sources: Bourgogne Wine Board (BIVB), INAO, and <a href="https://wine-wiki.com/wine-regions/burgundy/" target="_blank" rel="noopener" style="color:inherit">wine-wiki.com</a> as a supplement, rewritten in our own words.'
+};
