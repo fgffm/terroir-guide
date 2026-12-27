@@ -91,7 +91,7 @@ const TERROIR = {
       climate: "Continental with Burgundian nuance. Cold winters, warm summers, but subject to spring frost and harvest hail. The Côte d'Or's east-facing slope catches morning sun and afternoon shade — the ideal aspect for Pinot Noir.",
       soils: "Limestone-marl-clay on the Côte d'Or. Chablis: pure Kimmeridgian limestone (fossilised oyster shells). Mâconnais: limestone. Each village-level appellation has distinct geology.",
       grapes: ["pinot_noir", "chardonnay", "aligote", "gamay"],
-      appellations: ["chablis", "chablis_grand_cru", "gevrey_chambertin", "chambolle_musigny", "vosne_romanee", "nuits_saint_georges", "meursault", "puligny_montrachet", "chassagne_montrachet", "pommard", "volnay", "saint_aubin", "macon_villages", "pouilly_fuisse"],
+      appellations: ["chablis", "chablis_grand_cru", "gevrey_chambertin", "chambolle_musigny", "vosne_romanee", "nuits_saint_georges", "meursault", "puligny_montrachet", "chassagne_montrachet", "pommard", "volnay", "saint_aubin", "bouzeron", "rully", "mercurey", "givry", "montagny", "macon_villages", "pouilly_fuisse"],
       pairings: ["boeuf bourguignon", "coq au vin", "roast duck", "lobster", "époisses", "oysters", "mushrooms", "truffle", "veal"],
       vintages: {
         "2023": { rating: 94, notes: "Elegant and fresh. Outstanding Chablis. Drink 2026–2040." },
@@ -1375,9 +1375,9 @@ const SUBREGIONS = {
       ],
       choose:'You want real village Burgundy without the prices of the Côte d’Or.',
       pairings:['coq au vin','roast chicken','charcuterie','mushrooms'],
-      ageing:'2 to 8 years', price:'€€',
+      ageing:'Village wines 2 to 8 years, best premiers crus up to 15', price:'€€',
       similar:[{id:'saint_aubin',why:'taut Chardonnay with more depth'},{id:'fleurie',why:'light, fragrant red from Gamay'}],
-      appellations:[]
+      appellations:['bouzeron','rully','mercurey','givry','montagny']
     },
     {
       id:'maconnais', name:'Mâconnais', wines:'Mostly white',
