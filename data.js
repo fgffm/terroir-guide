@@ -476,6 +476,250 @@ const TERROIR = {
         { name: "Cuvée de l'Enfant Terrible", grapes: ["Chardonnay 100%"], notes: "Ouillé style. Hazelnut, white flowers, profound mineral depth.", drinking: "2026–2042", price: "€40–60" },
         { name: "Julien en Billat (Poulsard)", grapes: ["Poulsard 100%"], notes: "Raspberry, earth, crushed stone. The definitive Poulsard.", drinking: "2024–2035", price: "€35–50" }
       ]
+    },
+
+    // sources = what the facts were checked against; unverified = what rests on reputation or our judgement (both optional)
+
+    josmeyer: {
+      id: "josmeyer",
+      name: "Domaine Josmeyer",
+      region: "alsace",
+      village: "Wintzenheim",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1854,
+      winemaker: "Isabelle Meyer (cellar) and Céline Meyer (vineyards)",
+      bio: "Aloyse Meyer founded this family house in 1854, and his descendants Céline and Isabelle now run it as the fifth generation. The 90 plots lie around Wintzenheim, Turckheim and Wettolsheim and include two grands crus: Hengst on limestone marl and Brand on granite. The whole vineyard has been farmed organically and biodynamically since 2000 and certified since 2004. The house is known for dry, precise wines.",
+      hectares: 24.4,
+      price_tier: "€€",
+      wines: [
+        { name: "Riesling Le Dragon", grapes: ["Riesling 100%"], notes: "Rocky minerality, aromatic herbs, citrus zest and a strong saline finish. From a warm limestone site.", drinking: "Now–2039", price: "€32 (2024 vintage)" },
+        { name: "Riesling Grand Cru Hengst", grapes: ["Riesling 100%"], notes: "Dry grand cru from limestone marl, with a marked saline character.", drinking: "2026–2041", price: "€48 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "Domaine Josmeyer", url: "https://domaine-josmeyer.com/en/pages/notre-vignoble" },
+        { name: "iDealwine", url: "https://www.idealwine.net/domaine-josmeyer-meilleur-grande-tradition-alsacienne" }
+      ],
+      unverified: "the drinking window of the Hengst"
+    },
+
+    ostertag: {
+      id: "ostertag",
+      name: "Domaine Ostertag",
+      region: "alsace",
+      village: "Epfig",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1966,
+      winemaker: "Arthur Ostertag",
+      bio: "Adolphe Ostertag started in 1966 with a few small parcels, mainly on the Fronholz. His son André took over in 1980 and moved the estate to organic farming in 1997, then to biodynamics. Arthur, the third generation, joined in 2015 and has led it since 2018. About 15 hectares are split into roughly a hundred plots, and Riesling fills nearly half of them. The Pinot varieties are vinified in Burgundy barrels, with new oak avoided.",
+      hectares: 15,
+      price_tier: "€€",
+      wines: [
+        { name: "Riesling Les Jardins", grapes: ["Riesling 100%"], notes: "The entry Riesling, in the dry, taut and pure style of the house.", drinking: "Now–2031", price: "€23 (2023 vintage)" },
+        { name: "Riesling Grand Cru Muenchberg", grapes: ["Riesling 100%"], notes: "Light and crisp with candied notes and a fine saline finish. From volcanic ash over pink sandstone.", drinking: "2026–2046", price: "€60 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/domaine-ostertag-quand-lart-et-le-vin-cohabitent-en-alsace/" },
+        { name: "Commune of Epfig", url: "https://www.epfig.fr/company/domaine-ostertag/" },
+        { name: "Le Gros Caviste", url: "https://legroscaviste.com/brand/1283-ostertag-domaine" }
+      ],
+      unverified: "the drinking window of Les Jardins"
+    },
+
+    bott_geyl: {
+      id: "bott_geyl",
+      name: "Domaine Bott-Geyl",
+      region: "alsace",
+      village: "Beblenheim",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1795,
+      winemaker: "Jean-Christophe Bott",
+      bio: "The family traces its winemaking to 1795, and the estate itself grew from the union of two wine families. Jean-Christophe Bott and his wife Valérie have run it since 1993. They moved to organic farming in 2000 and to biodynamics in 2002. The 18 hectares include six grands crus, among them Sonnenglanz, Schlossberg and Schoenenbourg. Grapes are picked by hand and fermented slowly with native yeasts.",
+      hectares: 18,
+      price_tier: "€€",
+      wines: [
+        { name: "Riesling Les Eléments", grapes: ["Riesling 100%"], notes: "Dry, mineral and pure, with fine acidity over citrus and flowers.", drinking: "Now–2030", price: "€17 (2023 vintage)" },
+        { name: "Gewurztraminer Grand Cru Sonnenglanz", grapes: ["Gewurztraminer 100%"], notes: "Medium sweet, complex and intense: pomelo, pineapple and flowers.", drinking: "Now–2035", price: "€32 (2017 vintage)" }
+      ],
+      sources: [
+        { name: "Domaine Bott-Geyl", url: "https://www.bott-geyl.com/domaine-bott-geyl-2.html" },
+        { name: "iDealwine", url: "https://www.idealwine.net/zoom-sur-un-domaine-bott-geyl-lexcellence-dans-la-discretion/" },
+        { name: "Caves Direct", url: "https://www.caves-direct.com/domaine-bott-geyl/22043-gewurztraminer-sonnenglanz-domaine-bott-geyl.html" }
+      ],
+      unverified: "the drinking windows"
+    },
+
+    jean_paul_schmitt: {
+      id: "jean_paul_schmitt",
+      name: "Domaine Jean-Paul Schmitt",
+      region: "alsace",
+      village: "Scherwiller",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1983,
+      winemaker: "Jean-Paul Schmitt",
+      bio: "A small estate, listed since 1983, whose vines sit in one piece on the Rittersberg, a hot, dry slope of granite sand below the ruined castle of Ortenbourg. Jean-Paul Schmitt has farmed organically since 2009 and has been certified by Demeter for biodynamics since the 2015 harvest. Yields are kept low, around 38 hectolitres per hectare, and the wines ferment with wild yeasts. The Réserve Personnelle bottlings come from older vines. Only older vintages were found on sale in December 2026, so ask the estate for current prices.",
+      hectares: 8.5,
+      price_tier: "€€",
+      wines: [
+        { name: "Riesling Rittersberg Réserve Personnelle", grapes: ["Riesling 100%"], notes: "Dry and rich: delicate flowers, fruit and minerals, with fine acidity and a very long finish.", drinking: "About 10 years from harvest, so these vintages are at or past their peak", price: "€23.50 (2013 to 2015 vintages)" },
+        { name: "Pinot Noir Rittersberg Grande Réserve", grapes: ["Pinot Noir 100%"], notes: "The top red from the granite slope. The estate suggests it with roast lamb.", drinking: "No window published", price: "€35 (2012 vintage)" }
+      ],
+      sources: [
+        { name: "Domaine Jean-Paul Schmitt", url: "https://www.vins-schmitt.com/en/" },
+        { name: "Alsace Wine Route", url: "https://www.routedesvins.alsace/sit/222004222-earl-domaine-jean-paul-schmitt/" },
+        { name: "wein.plus", url: "https://wineguide.wein.plus/domaine-jean-paul-schmitt" },
+        { name: "Cour du Vin", url: "https://www.courduvin.nl/domaine-jean-paul-schmitt-riesling-rittersberg-res.html" }
+      ]
+    },
+
+    weinbach: {
+      id: "weinbach",
+      name: "Domaine Weinbach",
+      region: "alsace",
+      village: "Kaysersberg",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1898,
+      winemaker: "Théo Faller",
+      bio: "Monks planted the walled Clos des Capucins in 1612, and the Faller family has owned the estate since 1898. Colette Faller and her daughters Laurence and Catherine led it for decades. Catherine has run it with her sons Eddy and Théo since 2016. The estate is the largest owner on the granite Schlossberg grand cru. Biodynamic farming began on a third of the vines in 1998 and covered all of them by 2005.",
+      hectares: 38,
+      price_tier: "€€€",
+      wines: [
+        { name: "Riesling Cuvée Théo", grapes: ["Riesling 100%"], notes: "White flowers over citrus, ripe fruit and fresh acidity. Aged 10 months in old oak casks.", drinking: "Now–2032", price: "€31 (2022 vintage)" },
+        { name: "Riesling Grand Cru Schlossberg", grapes: ["Riesling 100%"], notes: "White fruit, beeswax and minerality with a floral finish. From steep, shallow granite soils.", drinking: "2030–2038", price: "€70 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/une-matinee-au-domaine-weinbach/" },
+        { name: "Wine Scholar Guild", url: "https://www.winescholarguild.com/producer-guide/france/alsace/6-domaine-weinbach" },
+        { name: "Mundovin", url: "https://mundovin.com/fr/alsace/46359-riesling-schlossberg-2023-grand-cru-domaine-weinbach" },
+        { name: "Walter Wine", url: "https://walter-wine.com/weinbach/1589-domaine-weinbach-theo-2022-riesling-.html" }
+      ]
+    },
+
+    aiguilhe: {
+      id: "aiguilhe",
+      name: "Château d'Aiguilhe",
+      region: "bordeaux",
+      village: "Saint-Philippe-d'Aiguille, Castillon",
+      type: "Château",
+      farming: "HVE environmental label",
+      founded: "13th century",
+      winemaker: "Vignobles Comtes von Neipperg",
+      bio: "The estate began as a fortified farm in the 13th century. During the Hundred Years' War it stood on the frontier between French and English lands. Stephan von Neipperg bought the estate in late 1998. Vines cover 90 of its 140 hectares, on a limestone plateau with a thin layer of clay. The red ages 15 to 18 months in barrels, up to half of them new. A dry white from Sauvignon Blanc has been made since 2015. The estate holds HVE, the French label for high environmental value.",
+      hectares: 90,
+      price_tier: "€€",
+      wines: [
+        { name: "Château d'Aiguilhe", grapes: ["Merlot 90%", "Cabernet Franc 10% (2020 vintage)"], notes: "Blackcurrant, cherry and violet, with a fresh, saline finish and fine tannins.", drinking: "Now–2038", price: "€22–25 (2020 vintage)" },
+        { name: "Seigneurs d'Aiguilhe", grapes: ["Merlot 90%", "Cabernet Franc 10% (2020 vintage)"], notes: "The second wine. Fresh red fruit and crushed stone, supple and round.", drinking: "Now–2028", price: "€15.50 (2020 vintage)" }
+      ],
+      sources: [
+        { name: "Vignobles Comtes von Neipperg", url: "https://www.neipperg.com/en/discover/chateau-d-aiguilhe.html" },
+        { name: "Saint-Émilion Tourism", url: "https://www.saint-emilion-tourisme.com/en/viticole/fiche/1346" },
+        { name: "Millésima", url: "https://www.millesima.fr/chateau-d-aiguilhe-2020.html" },
+        { name: "Château Internet", url: "https://www.chateauinternet.com/les-vins/producteur-chateau-d-aiguilhe/" }
+      ]
+    },
+
+    la_dauphine: {
+      id: "la_dauphine",
+      name: "Château de La Dauphine",
+      region: "bordeaux",
+      village: "Fronsac",
+      type: "Château",
+      farming: "Organic",
+      founded: 1750,
+      winemaker: "Fanny Gizardin (vineyard manager)",
+      bio: "The château was built in 1750 on slopes above a bend of the Dordogne. The Halley family renovated it from 2001, and the Labrune family has owned it since December 2015. The vineyard is about 70% Merlot and 30% Cabernet Franc on limestone, clay slopes and sandy foothills. Organic certification came with the 2015 vintage. The wine ages 12 months, with about 30% new oak.",
+      hectares: 66,
+      price_tier: "€€",
+      wines: [
+        { name: "Château de La Dauphine", grapes: ["Merlot 90%", "Cabernet Franc 10% (2020 vintage)"], notes: "Red and black fruit with light spice.", drinking: "Now–2035", price: "€20–25 (2020 vintage)" },
+        { name: "Delphis de La Dauphine", grapes: ["Merlot 100%"], notes: "The second wine. Black fruit and freshness, made for early drinking.", drinking: "Now–2029", price: "€11 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Château de La Dauphine", url: "https://www.chateau-dauphine.com/un-terroir-sublime/" },
+        { name: "The Wine Cellar Insider", url: "https://www.thewinecellarinsider.com/bordeaux-wine-producer-profiles/bordeaux/satellite-appellations/la-dauphine/" },
+        { name: "Château Internet", url: "https://www.chateauinternet.com/chateau-de-la-dauphine-2020" }
+      ],
+      unverified: "the drinking window of the Delphis"
+    },
+
+    clos_jaugueyron: {
+      id: "clos_jaugueyron",
+      name: "Clos du Jaugueyron",
+      region: "bordeaux",
+      village: "Arsac, Médoc",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1993,
+      winemaker: "Michel Théron and Stéphanie Destruhaut",
+      bio: "Michel Théron and Stéphanie Destruhaut started this small estate in 1993 with rented vines. It now covers about 8 hectares in Haut-Médoc and Margaux, on gravel and sand. Conversion to biodynamics began in 2008. All grapes are picked by hand, ferment in cement vats with native yeasts and age in oak with little sulphur. About 35,000 bottles a year make it a rarity among Médoc châteaux.",
+      hectares: 8,
+      price_tier: "€€€",
+      wines: [
+        { name: "Haut-Médoc", grapes: ["Cabernet Sauvignon 60%", "Merlot 30%", "Petit Verdot 5%", "Cabernet Franc 5%"], notes: "Pure and finely built, in a natural style.", drinking: "Now–2033", price: "€27–30 (2020 vintage)" },
+        { name: "Margaux", grapes: ["Cabernet Sauvignon 65%", "Rest of the blend not stated"], notes: "Dense and spicy but slender in build, with real complexity.", drinking: "2026–2034", price: "€62 (2019), €69 (2020)" }
+      ],
+      sources: [
+        { name: "Médoc wine council", url: "https://www.medoc-bordeaux.com/en/medoc-chateaux/clos-du-jaugueyron-2/" },
+        { name: "RAW WINE", url: "https://www.rawwine.com/profile/clos-du-jaugueyron/about" },
+        { name: "The Wine Cellar Insider", url: "https://thewinecellarinsider.com/bordeaux-wine-producer-profiles/bordeaux/haut-medoc-lesser-appellations/clos-du-jaugueyron-haut-medoc-margaux-bordeaux-wine" },
+        { name: "Maison Dubecq", url: "https://www.dubecq.com/fr/catalogue/7902-clos-du-jaugueyron-haut-medoc-2020-la-bouteille-75cl.html" }
+      ]
+    },
+
+    falfas: {
+      id: "falfas",
+      name: "Château Falfas",
+      region: "bordeaux",
+      village: "Bayon-sur-Gironde, Côtes de Bourg",
+      type: "Château",
+      farming: "Biodynamic",
+      founded: 1612,
+      winemaker: "Véronique Cochran",
+      bio: "A Louis XIII château built in 1612 and named after Gaillard de Falfas, a president of the Parlement of Guyenne, a regional high court. John and Véronique Cochran bought it in 1988 and farmed all of it biodynamically from 1989, among the first in Bordeaux to do so. Véronique is the daughter of François Bouchet, a pioneer of biodynamics in France, and leads the estate today. The vines grow on clay and limestone slopes above the Gironde.",
+      hectares: 20,
+      price_tier: "€€",
+      wines: [
+        { name: "Château Falfas", grapes: ["Merlot 55%", "Cabernet Sauvignon 30%", "Cabernet Franc 10%", "Malbec 5%"], notes: "Fruit and oak on the nose, a supple start and a solid structure. Benefits from a few years in bottle.", drinking: "Now–2032", price: "€18–19 (2019 and 2020 vintages)" },
+        { name: "Le Chevalier", grapes: ["Cabernet Sauvignon 65%", "Merlot 30%", "Cabernet Franc 5%"], notes: "The top wine, aged in new oak. Toast, vanilla and red berries with powerful tannins.", drinking: "Now–2034", price: "€43 (2019 vintage)" }
+      ],
+      sources: [
+        { name: "Côtes de Bourg growers", url: "https://www.cotes-de-bourg.com/chateaux/chateau-falfas/?lang=en" },
+        { name: "Biodyvin", url: "https://www.biodyvin.com/fr/nos-adherents/58-chateau-falfas.html" },
+        { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/producteurs/9091/ch-falfas/" },
+        { name: "Vignerons de Nature", url: "https://www.vignerons-de-nature.com/en/bordeaux/chateau-falfas/le-chevalier" },
+        { name: "Lebendige Weine", url: "https://www.lebendigeweine.de/en/weingut/chateau-falfas/" }
+      ],
+      unverified: "the drinking window of the main wine"
+    },
+
+    thieuley: {
+      id: "thieuley",
+      name: "Château Thieuley",
+      region: "bordeaux",
+      village: "La Sauve, Entre-Deux-Mers",
+      type: "Château",
+      farming: "Terra Vitis and HVE labels",
+      founded: 1950,
+      winemaker: "Marie and Sylvie Courselle",
+      bio: "André Courselle bought the property in 1950, when it was more farm than vineyard. His son Francis expanded it from 1972 and became known for white wine, with skin contact and a barrel aged white from 1986. Francis's daughters Marie and Sylvie, both oenologists, now run it. They grow 13 grape varieties, including disease resistant ones planted in 2016, and use no chemical fertilisers. Terra Vitis and HVE are French labels for sustainable farming.",
+      hectares: 65,
+      price_tier: "€",
+      wines: [
+        { name: "Château Thieuley Blanc", grapes: ["Sémillon 45%", "Sauvignon Blanc 40%", "Sauvignon Gris 15%"], notes: "Citrus, exotic fruit and white flowers. Fleshy and balanced, aged in tank.", drinking: "Now–2029", price: "€9 (2025 vintage)" },
+        { name: "Cuvée Francis Courselle Blanc", grapes: ["Sauvignon 50%", "Sémillon 50%"], notes: "Rose and lychee with a fine, lasting texture. Aged 9 months in barrel.", drinking: "Within 5 years of harvest, so look for a younger vintage", price: "€8–11 (2020 vintage)" },
+        { name: "Château Thieuley Rouge", grapes: ["Blend not stated"], notes: "Crisp red fruit, above all cherry, with a concentrated palate.", drinking: "Now–2029", price: "€10 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Château Thieuley", url: "https://www.thieuley.com/en/family-story/" },
+        { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/les-vins/ch-thieuley-2022-2025/202581901/" },
+        { name: "Vinothèque de Bordeaux", url: "https://vinotheque-bordeaux.com/bordeaux/15194-124846-chateau-thieuley.html" }
+      ],
+      unverified: "the drinking window of Château Thieuley Blanc"
     }
   },
 

@@ -1465,7 +1465,12 @@ function renderProducer(p) {
     });
     h+=`</div>`;
   }
-  h+=`<div class="tip-box" style="border-left-color:${rc};margin-top:1.2rem">Prices are indicative retail (Paris/online, 2024–25). Drinking windows assume 12–14°C, 70% humidity storage.</div>`;
+  const priceNote=p.sources?.length?'Prices are shop offers including tax, seen in December 2026 for the vintage shown.':'Prices are indicative retail (Paris/online, 2024–25).';
+  h+=`<div class="tip-box" style="border-left-color:${rc};margin-top:1.2rem">${priceNote} Drinking windows assume 12–14°C, 70% humidity storage.</div>`;
+  if (p.sources?.length) {
+    const links=p.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" style="color:inherit">${s.name}</a>`).join(', ');
+    h+=`<p class="sub-foot">Sources: ${links}, rewritten in our own words. Checked December 2026.${p.unverified?` Our own judgement or general reputation only: ${p.unverified}.`:''}</p>`;
+  }
   h+=cellarNoteBoxHtml('producer', p.id, rc);
   return h;
 }
@@ -1867,7 +1872,7 @@ function renderQuiz() {
             <span class="cellar-card-type">${r.score} of ${r.total} match</span>
           </div>
           <p class="cellar-card-note">${region.summary}</p>
-          <p class="cellar-card-note" style="margin-top:4px">${app ? `Start with <strong>${app.name}</strong>` : ''}${app && prod ? ', from a producer like ' : ''}${prod ? `<strong>${prod.name}</strong>` : ''}</p>
+          <p class="cellar-card-note" style="margin-top:4px">${app ? `Start with <strong>${app.name}</strong>` : ''}${app && prod ? '. A producer to know in the region is ' : ''}${prod ? `<strong>${prod.name}</strong>` : ''}${app && prod ? '.' : ''}</p>
         </div>`;
       });
     }
