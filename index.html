@@ -223,6 +223,15 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .pair-res-name{font-family:var(--serif);font-size:13px;font-weight:700}
 .pair-res-region{font-size:11px;color:var(--ink3);margin:1px 0 4px;font-style:italic}
 .pair-res-note{font-size:12px;color:var(--ink2);line-height:1.6}
+.pf-scale{max-width:360px;margin-bottom:8px}
+.pf-row{display:flex;align-items:center;gap:9px;padding:2px 0;font-size:11.5px;color:var(--ink2)}
+.pf-lbl{width:68px;flex-shrink:0}
+.pf-steps{display:flex;gap:3px;flex:1;min-width:0}
+.pf-step{flex:1;height:8px;border-radius:2px;background:var(--paper3)}
+.pf-val{width:40px;flex-shrink:0;font-size:11px;color:var(--ink3)}
+.sub-text{font-size:13px;color:var(--ink2);line-height:1.7}
+.sub-link{cursor:pointer;text-decoration:underline}
+.sub-foot{font-size:11px;color:var(--ink3);line-height:1.65;margin-top:.9rem}
 .tip-box{background:var(--white);border:1px solid var(--line);border-left:3px solid;border-radius:0 var(--r-md) var(--r-md) 0;padding:9px 13px;font-size:12px;color:var(--ink2);line-height:1.65;margin-top:.9rem}
 .cal-intro{font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:1.4rem;max-width:560px}
 .cal-scroll{overflow-x:auto}
@@ -361,6 +370,7 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
     </div>
 
     <div class="view" id="view-region"></div>
+    <div class="view" id="view-subregion"></div>
     <div class="view" id="view-appellation"></div>
     <div class="view" id="view-producer"></div>
     <div class="view" id="view-grape"></div>
@@ -969,6 +979,12 @@ function updateBreadcrumb() {
       const cls = last?'bc-item current':'bc-item';
       const oc  = last?'':` onclick="selectRegion('${item.id}',false)"`;
       html += `<span class="${cls}"${oc}><span class="bc-dot" style="background:${r.color}"></span>${r.name}</span>`;
+    } else if (item.type==='subregion') {
+      const f=findSubregion(item.id);
+      if (!f) return;
+      const cls=last?'bc-item current':'bc-item';
+      const oc=last?'':` onclick="selectSubregion('${item.id}')"`;
+      html+=`<span class="${cls}"${oc}>${f.sub.name}</span>`;
     } else if (item.type==='appellation') {
       const a=APPELLATIONS[item.id];
       if (!a) return;
@@ -1012,6 +1028,7 @@ function selectRegion(key, resetStack=true) {
   if (!r) return;
   currentRegion = key;
   if (resetStack) navStack=[{type:'region',id:key}];
+  else navStack=navStack.filter(n=>n.type!=='subregion'); // back on the region page
 
   setMapActive(key);
 
@@ -1052,6 +1069,8 @@ function renderRegion(r) {
     });
     h+=`</div>`;
   }
+
+  if (SUBREGIONS[r.id]?.length) h+=subregionOverviewHtml(r);
 
   if (r.appellations?.length) {
     h+=`<p class="sec-lbl">Appellations <span style="font-size:10px;font-weight:400;color:var(--ink4);letter-spacing:0;text-transform:none">— click for detail</span></p><div class="app-grid">`;
@@ -1095,12 +1114,124 @@ function renderRegion(r) {
   return h;
 }
 
+// ── Sub regions ──────────────────────────────────────────────────────────────
+const SUBREGION_NOTE = 'Scale from 1 (low) to 5 (high), the same for all of France. Scores, ageing and price levels are our own judgement, not official data.';
+const SUBREGION_PRICE_KEY = '€ under 20 EUR, €€ 20 to 40, €€€ 40 to 80, €€€€ over 80 per bottle, village level, indicative';
+
+function findSubregion(id) {
+  for (const [region, subs] of Object.entries(SUBREGIONS)) {
+    const sub = subs.find(s=>s.id===id);
+    if (sub) return {region, sub};
+  }
+  return null;
+}
+
+function subregionOf(appId) {
+  return Object.values(SUBREGIONS).flat().find(s=>s.appellations.includes(appId)) || null;
+}
+
+function profileBarsHtml(p, color) {
+  let h=`<div class="pf-scale">`;
+  Object.entries(PROFILE_AXES).forEach(([key,label])=>{
+    const v=p[key];
+    const txt=v?`${v} of 5`:'None';
+    let steps='';
+    for (let i=1;i<=5;i++) steps+=`<span class="pf-step"${i<=v?` style="background:${color}"`:''}></span>`;
+    h+=`<div class="pf-row" role="img" aria-label="${label} ${txt}"><span class="pf-lbl">${label}</span><span class="pf-steps">${steps}</span><span class="pf-val">${txt}</span></div>`;
+  });
+  return h+`</div>`;
+}
+
+// Region page block: one card per sub region, then the profile comparison table
+function subregionOverviewHtml(r) {
+  const subs=SUBREGIONS[r.id];
+  let h=`<p class="sec-lbl">Sub regions</p><div class="prod-cards">`;
+  subs.forEach(s=>{
+    h+=`<div class="prod-card" onclick="selectSubregion('${s.id}')"><div class="prod-card-body"><div class="prod-card-name">${s.name}</div><div class="prod-card-meta">${s.wines} · ${s.price}</div><div class="prod-card-meta">${s.tagline}</div></div><div class="prod-arrow">›</div></div>`;
+  });
+  h+=`</div><p class="sec-lbl">Compare wine profiles</p><div class="cal-scroll"><table class="vtable"><thead><tr><th>Sub region</th>`;
+  Object.values(PROFILE_AXES).forEach(label=>h+=`<th>${label}</th>`);
+  h+=`</tr></thead><tbody>`;
+  subs.forEach(s=>s.profiles.forEach(p=>{
+    h+=`<tr><td><span class="sub-link" style="color:${r.color}" onclick="selectSubregion('${s.id}')">${s.name}</span><br>${p.style}</td>`;
+    Object.keys(PROFILE_AXES).forEach(key=>h+=`<td>${p[key]||'–'}</td>`);
+    h+=`</tr>`;
+  }));
+  h+=`</tbody></table></div><div class="tip-box" style="border-left-color:${r.color}">${SUBREGION_NOTE}</div>`;
+  return h;
+}
+
+function selectSubregion(id) {
+  const f=findSubregion(id);
+  if (!f) return;
+  selectRegion(f.region);
+  navStack=[{type:'region',id:f.region},{type:'subregion',id}];
+  document.getElementById('view-subregion').innerHTML = renderSubregion(f.sub, f.region);
+  showView('subregion');
+  // On phones outside the zoom view the whole page scrolls, so bring the panel top into view
+  if (isMobile() && !mobileZoomed) document.getElementById('right-panel').scrollIntoView();
+}
+
+function renderSubregion(s, regionKey) {
+  const r=TERROIR.regions[regionKey];
+  const rc=r.color;
+  let h=`<div class="app-head"><div class="app-name">${s.name}</div><div class="app-region-lbl">${r.name} · ${s.wines}</div>
+    <div class="app-stats">
+      <span class="app-stat">▭ ${s.hectares}</span>
+      <span class="app-stat">${s.grandsCrus==='None'?'No grands crus':s.grandsCrus}</span>
+      <span class="app-stat">⌛ ${s.ageing}</span>
+      <span class="app-stat">Price ${s.price}</span>
+    </div>
+    <p class="app-desc">${s.summary}</p>
+    <div class="info-grid">
+      <div class="ic"><div class="ic-lbl">Climate</div><div class="ic-val">${s.climate}</div></div>
+      <div class="ic"><div class="ic-lbl">Soils</div><div class="ic-val">${s.soils}</div></div>
+    </div>
+  </div>`;
+  h+=`<p class="sec-lbl">Grapes</p><p class="sub-text">${s.grapes}</p>`;
+  h+=`<p class="sec-lbl">Villages</p><p class="sub-text">${s.villages}</p>`;
+
+  h+=`<p class="sec-lbl">Wine profile</p><div class="wine-cards">`;
+  s.profiles.forEach(p=>{
+    h+=`<div class="wine-card"><div class="wc-name">${p.style}</div><div class="wc-grapes">${p.grape}</div>${profileBarsHtml(p, rc)}<div class="wc-notes"><strong>Aromas:</strong> ${p.aromas}</div></div>`;
+  });
+  h+=`</div>`;
+
+  h+=`<p class="sec-lbl">Choose it when</p><p class="sub-text">${s.choose}</p>`;
+
+  h+=`<p class="sec-lbl">Food pairings</p><div class="pair-chips">`;
+  s.pairings.forEach(p=>h+=`<span class="pair-chip"><span class="pair-dot" style="background:${rc}"></span>${p}</span>`);
+  h+=`</div>`;
+
+  const apps=s.appellations.filter(id=>APPELLATIONS[id]);
+  if (apps.length) {
+    h+=`<p class="sec-lbl">Appellations</p><div class="app-grid">`;
+    apps.forEach(id=>h+=`<span class="app-tag" style="background:${rc}16;color:${rc};border-color:${rc}40" onclick="selectAppellation('${id}')">${APPELLATIONS[id].name}</span>`);
+    h+=`</div>`;
+  }
+
+  const similar=s.similar.filter(x=>APPELLATIONS[x.id]);
+  if (similar.length) {
+    h+=`<p class="sec-lbl">Similar wines to try</p><div class="prod-cards">`;
+    similar.forEach(x=>h+=`<div class="prod-card" onclick="selectAppellation('${x.id}')"><div class="prod-card-body"><div class="prod-card-name">${APPELLATIONS[x.id].name}</div><div class="prod-card-meta">${x.why}</div></div><div class="prod-arrow">›</div></div>`);
+    h+=`</div>`;
+  }
+
+  h+=`<div class="tip-box" style="border-left-color:${rc}">Return to <span style="cursor:pointer;text-decoration:underline;color:${rc}" onclick="selectRegion('${regionKey}',false)">${r.name}</span> to compare all sub regions.</div>`;
+  h+=`<div class="tip-box" style="border-left-color:${rc}">${SUBREGION_NOTE}</div>`;
+  h+=`<p class="sub-foot">Price key: ${SUBREGION_PRICE_KEY}.</p>`;
+  if (SUBREGION_SOURCES[regionKey]) h+=`<p class="sub-foot">${SUBREGION_SOURCES[regionKey]}</p>`;
+  return h;
+}
+
 // ── Appellation ───────────────────────────────────────────────────────────────
 function selectAppellation(id, pushStack=true) {
   const a=APPELLATIONS[id];
   if (!a) return;
   if (pushStack) {
     if (!navStack.find(n=>n.type==='region'&&n.id===a.region)) navStack=[{type:'region',id:a.region}];
+    // Drop a sub region the appellation does not belong to (e.g. from "Similar wines")
+    navStack=navStack.filter(n=>n.type!=='subregion'||n.id===subregionOf(id)?.id);
     navStack.push({type:'appellation',id});
   }
   document.getElementById('view-appellation').innerHTML = renderAppellation(a, id);
@@ -1111,7 +1242,9 @@ function renderAppellation(a, id) {
   const r=TERROIR.regions[a.region];
   const rc=r?.color||'#888';
   const prods=Object.values(TERROIR.producers).filter(p=>p.region===a.region).slice(0,4);
-  let h=`<div class="app-head"><div class="app-name">${a.name}</div><div class="app-region-lbl">${r?.name||a.region} · ${a.type}</div>
+  const sub=subregionOf(id);
+  const subLink=sub?` · <span class="sub-link" style="color:${rc}" onclick="selectSubregion('${sub.id}')">${sub.name}</span>`:'';
+  let h=`<div class="app-head"><div class="app-name">${a.name}</div><div class="app-region-lbl">${r?.name||a.region}${subLink} · ${a.type}</div>
     <div class="app-stats">`;
   if (a.stats?.hectares) h+=`<span class="app-stat">▭ ${a.stats.hectares}</span>`;
   if (a.stats?.grapes)   h+=`<span class="app-stat">● ${a.stats.grapes}</span>`;
@@ -1144,6 +1277,8 @@ function selectProducer(id) {
   const p=TERROIR.producers[id];
   if (!p) return;
   if (!navStack.find(n=>n.type==='region'&&n.id===p.region)) navStack=[{type:'region',id:p.region}];
+  // Without an appellation in the trail (e.g. opened from search), drop a sub region that may not apply
+  if (!navStack.some(n=>n.type==='appellation')) navStack=navStack.filter(n=>n.type!=='subregion');
   navStack.push({type:'producer',id});
   document.getElementById('view-producer').innerHTML = renderProducer(p);
   showView('producer');
@@ -1614,11 +1749,13 @@ function runSearch(qRaw) {
   }
 
   const regions = Object.values(TERROIR.regions).filter(r => r.name.toLowerCase().includes(q)).slice(0,6);
+  const subregions = Object.entries(SUBREGIONS).flatMap(([region, subs]) => subs.map(sub => ({region, sub})))
+    .filter(({sub}) => [sub.name, sub.villages, sub.grapes].some(t => t.toLowerCase().includes(q))).slice(0,6);
   const appellations = Object.values(APPELLATIONS).filter(a => a.name.toLowerCase().includes(q)).slice(0,8);
   const producers = Object.values(TERROIR.producers).filter(p => p.name.toLowerCase().includes(q) || p.village?.toLowerCase().includes(q)).slice(0,8);
   const grapes = Object.values(TERROIR.grapes).filter(g => g.name.toLowerCase().includes(q)).slice(0,6);
 
-  const total = regions.length + appellations.length + producers.length + grapes.length;
+  const total = regions.length + subregions.length + appellations.length + producers.length + grapes.length;
   if (!total) { results.innerHTML = `<div class="sr-empty">No matches for "${qRaw}".</div>`; return; }
 
   let h = '';
@@ -1627,6 +1764,12 @@ function runSearch(qRaw) {
     regions.forEach(r => h += `<div class="sr-item" onclick="closeSearch();selectRegion('${r.id}');switchTab('map')">
       <span class="sr-dot" style="background:${r.color}"></span>
       <span class="sr-name">${r.name}</span></div>`);
+  }
+  if (subregions.length) {
+    h += `<div class="sr-group-lbl">Sub regions</div>`;
+    subregions.forEach(({region, sub}) => { const r=TERROIR.regions[region]; h += `<div class="sr-item" onclick="closeSearch();selectSubregion('${sub.id}')">
+      <span class="sr-dot" style="background:${r?.color||'#888'}"></span>
+      <span><span class="sr-name">${sub.name}</span> <span class="sr-meta">— ${r?.name||region}</span></span></div>`; });
   }
   if (appellations.length) {
     h += `<div class="sr-group-lbl">Appellations</div>`;
