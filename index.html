@@ -459,7 +459,7 @@ const REGION_LABELS = {
   loire:      {lon:0.55,  lat:47.18, l1:'Loire',       l2:'Valley'},
   burgundy:   {lon:4.55,  lat:47.12, l1:'Burgundy',    l2:''},
   beaujolais: {lon:4.55,  lat:46.08, l1:'Beaujolais',  l2:''},
-  bordeaux:   {lon:-0.38, lat:44.90, l1:'Bordeaux',    l2:''},
+  bordeaux:   {lon:-0.45, lat:44.55, l1:'Bordeaux',   l2:''},
   rhone:      {lon:4.88,  lat:44.42, l1:'Rh\u00f4ne', l2:''},
   provence:   {lon:5.98,  lat:43.70, l1:'Provence',    l2:''},
   languedoc:  {lon:2.48,  lat:43.42, l1:'Languedoc',   l2:''},
@@ -552,8 +552,7 @@ function buildMap() {
   REGION_GEOJSON.features.forEach(feat => {
     const key = feat.properties.key;
     const color = REGION_COLORS[key];
-    const label = REGION_LABELS[key];
-    if (!color || !label) return;
+    if (!color) return;
 
     const g = svg.append('g')
       .attr('id','rgn-'+key)
@@ -578,28 +577,6 @@ function buildMap() {
         mapTt.style.top  = (event.clientY - rc.top  - 32) + 'px';
      })
      .on('mouseleave', () => { mapTt.style.opacity = '0'; });
-
-    // Region label — hand-lettered
-    const [lx, ly] = projection([label.lon, label.lat]);
-    const t = svg.append('text')
-      .attr('x', lx).attr('y', ly)
-      .attr('text-anchor','middle').attr('dominant-baseline','central')
-      .attr('font-family',"'Caveat',cursive").attr('font-size','17')
-      .attr('font-weight','700')
-      .attr('fill','#fff').attr('pointer-events','none')
-      .style('paint-order','stroke').style('stroke','rgba(0,0,0,.32)')
-      .style('stroke-width','3px').style('stroke-linejoin','round');
-
-    if (label.l2) {
-      t.append('tspan').attr('x',lx).attr('dy','-0.5em').text(label.l1);
-      t.append('tspan').attr('x',lx).attr('dy','1.05em').text(label.l2);
-    } else {
-      t.text(label.l1);
-    }
-
-    // Grape cluster mark beside the label
-    const markerDy = label.l2 ? 16 : 11;
-    appendGrapeMark(svg, lx, ly + markerDy, color, REGION_STYLE_HINT[key] !== 'white');
   });
 
   // Department borders, plus region borders that run inside a department
@@ -623,21 +600,48 @@ function buildMap() {
     t.text(c.n);
   });
 
+  // Region names go on last, so no region, border or city name covers them
+  Object.entries(REGION_LABELS).forEach(([key, label]) => {
+    // Region label — hand-lettered
+    const [lx, ly] = projection([label.lon, label.lat]);
+    const t = svg.append('text')
+      .attr('x', lx).attr('y', ly)
+      .attr('text-anchor','middle').attr('dominant-baseline','central')
+      .attr('font-family',"'Caveat',cursive").attr('font-size','17')
+      .attr('font-weight','700')
+      .attr('fill','#fff').attr('pointer-events','none')
+      .style('paint-order','stroke').style('stroke','rgba(0,0,0,.32)')
+      .style('stroke-width','3px').style('stroke-linejoin','round');
+
+    if (label.l2) {
+      t.append('tspan').attr('x',lx).attr('dy','-0.5em').text(label.l1);
+      t.append('tspan').attr('x',lx).attr('dy','1.05em').text(label.l2);
+    } else {
+      t.text(label.l1);
+    }
+
+    // Grape cluster mark beside the label
+    const markerDy = label.l2 ? 25 : 11;
+    appendGrapeMark(svg, lx, ly + markerDy, REGION_COLORS[key], REGION_STYLE_HINT[key] !== 'white');
+  });
+
   // Compass
   svg.append('text').attr('x',22).attr('y',28)
     .attr('font-family',"'Lato',sans-serif").attr('font-size','10')
     .attr('font-weight','700').attr('fill','#7a6d62').attr('text-anchor','middle').text('N');
   svg.append('polygon').attr('points','22,31 18.5,40 22,38 25.5,40').attr('fill','#7a6d62');
 
-  // Scale bar
+  // Scale bar — four segments of 50 km, length taken from the projection (Earth radius 6371 km)
+  const kmPerUnit = d3.geoDistance(projection.invert([0,295]), projection.invert([100,295])) * 6371 / 100;
+  const seg = 50 / kmPerUnit;
   const sg = svg.append('g').attr('transform','translate(16,552)');
-  [[0,'#8a7d72'],[28,'#fdf9f4'],[56,'#8a7d72'],[84,'#fdf9f4']].forEach(([ox,fill]) => {
-    sg.append('rect').attr('x',ox).attr('y',0).attr('width',28).attr('height',3.5)
+  [[0,'#8a7d72'],[seg,'#fdf9f4'],[2*seg,'#8a7d72'],[3*seg,'#fdf9f4']].forEach(([ox,fill]) => {
+    sg.append('rect').attr('x',ox).attr('y',0).attr('width',seg).attr('height',3.5)
       .attr('fill',fill).attr('stroke','#8a7d72').attr('stroke-width','.4');
   });
-  sg.append('text').attr('x',56).attr('y',-3)
+  sg.append('text').attr('x',2*seg).attr('y',-3)
     .attr('font-family',"'Lato',sans-serif").attr('font-size','7')
-    .attr('fill','#8a7d72').attr('text-anchor','middle').text('~200 km');
+    .attr('fill','#8a7d72').attr('text-anchor','middle').text('200 km');
 
   mapLoading.classList.add('hidden');
 }
@@ -730,11 +734,11 @@ const APPELLATIONS = {
   cote_rotie:       {name:'Côte-Rôtie',region:'rhone',type:'Red',desc:"The 'Roasted Slope' — brutally steep granite terraces above Ampuis. Côte Blonde (sandy, feminine) and Côte Brune (iron-rich, tannic). Up to 20% Viognier may be co-fermented with Syrah for haunting floral perfume.",stats:{hectares:'~340 ha',grapes:'Syrah (80–100%), Viognier (up to 20%)',ageing:'8–15 years minimum. Great vintages: 20–40+ years'}},
   hermitage:        {name:'Hermitage',region:'rhone',type:'Red / White',desc:'The iconic hill above Tain-l\'Hermitage — 136 hectares producing arguably France\'s most age-worthy red and one of its greatest whites. Les Bessards granite gives the most tannic, structured red; Le Méal the most floral.',stats:{hectares:'136 ha total',grapes:'Syrah (red), Marsanne + Roussanne (white)',ageing:'Red: 10–20 years min. Great cuvées: 30–50+ years'}},
   chateauneuf_du_pape:{name:'Châteauneuf-du-Pape',region:'rhone',type:'Red / White',desc:"Most famous southern Rhône appellation, surrounding the Avignon popes' summer residence ruins. Famous galets roulés store heat and radiate it at night. Up to 18 grape varieties permitted; Grenache dominates.",stats:{hectares:'3,200 ha',grapes:'Up to 18 varieties. Grenache dominant.',ageing:'5–10 years. Top estates: 15–25+ years'}},
-  bandol:           {name:'Bandol',region:'provence',type:'Red / Rosé / White',desc:"Provence's most serious appellation in a natural limestone amphitheatre above the coast. Red (minimum 50% Mourvèdre, 18 months in wood) is one of France's most gastronomically food-friendly wines: meaty, herbal, age-worthy.",stats:{hectares:'~1,600 ha',grapes:'Red: Mourvèdre dominant. Rosé: Mourvèdre, Grenache, Cinsault',ageing:'Red: 8–15+ years. Rosé: 1–5 years'}},
+  bandol:           {name:'Bandol',region:'provence',type:'Red / Rosé / White',desc:"Provence's most serious appellation in a natural limestone amphitheatre above the coast. Red (minimum 50% Mourvèdre, 18 months in wood) is one of France's most gastronomically food-friendly wines: meaty, herbal, age-worthy.",stats:{hectares:'~1,600 ha',grapes:'Red: Mourvèdre dominant. Rosé: Mourvèdre, Grenache, Cinsault',ageing:'Red: 8–20 years. Rosé: 1–5 years'}},
   pic_saint_loup:   {name:'Pic Saint-Loup',region:'languedoc',type:'Red / Rosé',desc:'Most respected Languedoc appellation, north of Montpellier in the Cévennes foothills. The dramatic limestone peak and Hortus cliff create a cooler microclimate than the coastal plain — fresher, more mineral wines.',stats:{hectares:'~1,500 ha',grapes:'Syrah, Grenache, Mourvèdre (red)',ageing:'3–10 years'}},
   terrasses_du_larzac:{name:'Terrasses du Larzac',region:'languedoc',type:'Red',desc:"Most exciting new appellation in France (recognised 2014), on garrigue plateaux north of the Hérault valley. Altitude up to 400m, calcaire lacustre soils, and Carignan vines over 100 years old produce some of southern France's most complex reds.",stats:{hectares:'~690 ha',grapes:'Grenache, Syrah, Mourvèdre, Carignan, Cinsault',ageing:'5–15 years'}},
-  cahors:           {name:'Cahors',region:'sw',type:'Red',desc:"Malbec's ancestral home — completely different from Argentine Malbec. On Kimmeridgian limestone causses above the Lot river, Cahors Malbec is earthier, more tannic, darker. The 'black wine' was famous across medieval Europe.",stats:{hectares:'~3,000 ha',grapes:'Malbec (Côt) minimum 70%, Merlot, Tannat',ageing:'5–10 years. Top estates: 15–25 years'}},
-  jurançon:         {name:'Jurançon',region:'sw',type:'White (dry + sweet)',desc:'In the Pyrenean foothills south of Pau, on steep slopes of clay and pebbles. Petit Manseng shrivels on the vine (passerillage) rather than through botrytis, concentrating extraordinary tropical richness with piercing acidity. The sweet moelleux rivals Sauternes.',stats:{hectares:'~1,370 ha',grapes:'Petit Manseng, Gros Manseng, Courbu',ageing:'Sec: 3–8 years. Moelleux: 10–30+ years'}},
+  cahors:           {name:'Cahors',region:'sw',type:'Red',desc:"Malbec's ancestral home — completely different from Argentine Malbec. On Kimmeridgian limestone causses above the Lot river, Cahors Malbec is earthier, more tannic, darker. The 'black wine' was famous across medieval Europe.",stats:{hectares:'~3,000 ha',grapes:'Malbec (Côt) minimum 70%, Merlot, Tannat',ageing:'5–15 years. Top estates: up to 25 years'}},
+  jurançon:         {name:'Jurançon',region:'sw',type:'White (dry + sweet)',desc:'In the Pyrenean foothills south of Pau, on steep slopes of clay and pebbles. Petit Manseng shrivels on the vine (passerillage) rather than through botrytis, concentrating extraordinary tropical richness with piercing acidity. The sweet moelleux rivals Sauternes.',stats:{hectares:'~1,370 ha',grapes:'Petit Manseng, Gros Manseng, Courbu',ageing:'Sec: 3–8 years. Moelleux: 5–30 years'}},
   chateau_chalon:   {name:'Château-Chalon',region:'jura',type:'Vin Jaune',desc:"Most prestigious Jura appellation, producing only Vin Jaune from Savagnin — aged minimum 6 years 3 months under flor yeast in 62cl clavelins. The entry committee can reject the entire vintage. One of France's most unique and long-lived wines.",stats:{hectares:'~50 ha',grapes:'Savagnin 100%',ageing:'10–50+ years after release'}}
 ,
   ratafia: {name:"Ratafia de Champagne",region:"champagne",type:"Fortified",desc:"A little-known Champagne house tradition, not an AOC but a regional specialty: unfermented or barely fermented grape must fortified with marc de Champagne brandy. Sweet, grapey, and usually kept for family and cellar-door visitors rather than export.",stats:{hectares:"\u2014",grapes:"Pinot Noir, Chardonnay, Pinot Meunier",ageing:"Best young, 1\u20133 years"}},
@@ -764,7 +768,7 @@ const APPELLATIONS = {
   givry: {name:"Givry",region:"burgundy",type:"Red / White",desc:"A village known above all for red wine, with medium body, red berry fruit, an earthy side and fine, silky tannins. Lighter in style than Mercurey and usually a little cheaper. A small amount of floral white is made as well.",stats:{hectares:"~270 ha",grapes:"Pinot Noir, Chardonnay",ageing:"3 to 10 years"}},
   montagny: {name:"Montagny",region:"burgundy",type:"White",desc:"The southern end of the Côte Chalonnaise and a white wine appellation only, spread over four communes around Buxy. Chardonnay on limestone gives acacia, honeysuckle and white fruit, with hazelnut and a light toast in the premiers crus. A large share comes from the cooperative in Buxy, which keeps prices modest.",stats:{hectares:"~310 ha",grapes:"Chardonnay 100%",ageing:"2 to 6 years. Best premiers crus: 10 years"}},
   beaujolais_aoc: {name:"Beaujolais AOC",region:"beaujolais",type:"Red / White / Ros\u00e9",desc:"The base appellation of the region, mostly light, juicy, carbonic-maceration Gamay meant for early drinking, including the famous Beaujolais Nouveau released each November. Simple pleasure wine at its best.",stats:{hectares:"~3,500 ha",grapes:"Gamay (red, rosé), Chardonnay (white)",ageing:"Drink young, within 1\u20133 years"}},
-  beaujolais_villages: {name:"Beaujolais-Villages",region:"beaujolais",type:"Red / White / Ros\u00e9",desc:"A step up from base Beaujolais, from 38 communes in the hillier northern part of the region with better exposure and granite soils. More structure and fruit concentration than the base AOC, still made for relatively early drinking.",stats:{hectares:"~2,900 ha",grapes:"Gamay (red, ros\u00e9), Chardonnay (white)",ageing:"2\u20135 years"}},
+  beaujolais_villages: {name:"Beaujolais-Villages",region:"beaujolais",type:"Red / White / Ros\u00e9",desc:"A step up from base Beaujolais, from 38 communes in the hillier northern part of the region with better exposure and granite soils. More structure and fruit concentration than the base AOC, still made for relatively early drinking.",stats:{hectares:"~2,900 ha",grapes:"Gamay (red, ros\u00e9), Chardonnay (white)",ageing:"1\u20135 years"}},
   fleurie: {name:"Fleurie",region:"beaujolais",type:"Red",desc:"Often called the 'queen of Beaujolais' for its perfumed, floral elegance, grown on pink granite soils. The most fragrant and approachable of the ten crus, though top sites like La Madone can still reward a few years of ageing.",stats:{hectares:"~770 ha",grapes:"Gamay 100%",ageing:"3\u20138 years"}},
   brouilly: {name:"Brouilly",region:"beaujolais",type:"Red",desc:"The largest and southernmost Beaujolais cru, circling Mont Brouilly on a mix of granite and schist. Wines are typically the fruitiest and most immediately drinkable of the ten crus, light on tannin.",stats:{hectares:"~1,200 ha",grapes:"Gamay 100%",ageing:"2\u20136 years"}},
   cote_de_brouilly: {name:"C\u00f4te de Brouilly",region:"beaujolais",type:"Red",desc:"A smaller, steeper cru on the volcanic slopes of Mont Brouilly itself, distinct from the surrounding Brouilly appellation. Blue-volcanic soil gives more structure and minerality than its larger neighbour.",stats:{hectares:"~310 ha",grapes:"Gamay 100%",ageing:"3\u20138 years"}},
@@ -801,7 +805,7 @@ const APPELLATIONS = {
   coteaux_aix: {name:"Coteaux d'Aix-en-Provence",region:"provence",type:"Red / Ros\u00e9 / White",desc:"A broad appellation around Aix-en-Provence, overlapping historically with Bordeaux-style plantings of Cabernet Sauvignon alongside the usual Proven\u00e7al blend. Mostly ros\u00e9, in a similar pale, dry style to C\u00f4tes de Provence.",stats:{hectares:"~4,000 ha",grapes:"Grenache, Cinsault, Syrah, Cabernet Sauvignon",ageing:"1\u20134 years"}},
   palette: {name:"Palette",region:"provence",type:"Red / White / Ros\u00e9",desc:"One of France's smallest and most idiosyncratic appellations, almost entirely controlled by a handful of estates near Aix, permitting an unusually wide range of traditional grape varieties rarely seen elsewhere.",stats:{hectares:"~50 ha",grapes:"Over 40 permitted varieties, red and white",ageing:"5\u201315 years"}},
   coteaux_varois: {name:"Coteaux Varois en Provence",region:"provence",type:"Ros\u00e9 / Red / White",desc:"A cooler, higher-altitude appellation in the Var hinterland, inland from the coastal C\u00f4tes de Provence. The altitude gives fresher, more structured ros\u00e9 than the warmer coastal zones.",stats:{hectares:"~2,900 ha",grapes:"Grenache, Cinsault, Syrah, Mourv\u00e8dre",ageing:"1\u20134 years"}},
-  pierrevert: {name:"Pierrevert",region:"provence",type:"Red / Ros\u00e9 / White",desc:"Provence's northernmost and most alpine appellation, in the foothills of the Alps near Manosque. Higher elevation and cooler nights give fresher, lighter wines than the rest of Provence.",stats:{hectares:"~270 ha",grapes:"Grenache, Syrah, Cinsault",ageing:"2\u20136 years"}},
+  pierrevert: {name:"Pierrevert",region:"provence",type:"Red / Ros\u00e9 / White",desc:"Provence's northernmost and most alpine appellation, in the foothills of the Alps near Manosque. Higher elevation and cooler nights give fresher, lighter wines than the rest of Provence.",stats:{hectares:"~270 ha",grapes:"Grenache, Syrah, Cinsault",ageing:"Ros\u00e9: 1\u20132 years. Reds: 2\u20136 years"}},
   picpoul_de_pinet: {name:"Picpoul de Pinet",region:"languedoc",type:"White",desc:"A coastal appellation near the Bassin de Thau oyster beds, built entirely on the Picpoul grape, whose name means 'lip-stinger' for its bracing acidity. The natural partner to the local oysters, and one of the Languedoc's best value whites.",stats:{hectares:"~1,450 ha",grapes:"Picpoul Blanc 100%",ageing:"Drink young, within 1\u20133 years"}},
   faugeres: {name:"Faug\u00e8res",region:"languedoc",type:"Red / Ros\u00e9 / White",desc:"A schist-soil enclave in the Languedoc hills, giving reds with more finesse and mineral lift than the surrounding limestone appellations. Old-vine Carignan and Grenache on schist are the appellation's calling card.",stats:{hectares:"~1,800 ha",grapes:"Syrah, Grenache, Mourv\u00e8dre, Carignan",ageing:"4\u201310 years"}},
   saint_chinian: {name:"Saint-Chinian",region:"languedoc",type:"Red / Ros\u00e9 / White",desc:"Split between schist soils in the north and limestone-clay in the south, giving two distinct expressions under one appellation, the schist side generally finer, the limestone side richer and rounder.",stats:{hectares:"~3,000 ha",grapes:"Syrah, Grenache, Mourv\u00e8dre, Carignan",ageing:"4\u201310 years"}},
@@ -809,18 +813,18 @@ const APPELLATIONS = {
   minervois: {name:"Minervois",region:"languedoc",type:"Red / Ros\u00e9 / White",desc:"North of Corbi\u00e8res on similar rugged terrain, historically its rival for bulk production, now producing increasingly serious reds from garrigue-covered hillsides. La Livini\u00e8re is its most respected sub-zone.",stats:{hectares:"~2,700 ha",grapes:"Syrah, Grenache, Mourv\u00e8dre, Carignan",ageing:"4\u201310 years"}},
   la_clape: {name:"La Clape",region:"languedoc",type:"Red / White / Ros\u00e9",desc:"A limestone massif near Narbonne, an island until the coastline silted up, giving a distinctly maritime microclimate within the Languedoc. Known especially for structured whites built on Bourboulenc.",stats:{hectares:"~800 ha",grapes:"Grenache, Syrah, Mourv\u00e8dre (red); Bourboulenc (white)",ageing:"4\u201310 years"}},
   fitou: {name:"Fitou",region:"languedoc",type:"Red",desc:"The Languedoc's oldest AOC, granted in 1948, split across two separate zones, one coastal and sandy, one inland and schist. Historically robust and rustic, though quality has climbed considerably since the 1990s.",stats:{hectares:"~1,850 ha",grapes:"Carignan, Grenache, Syrah, Mourv\u00e8dre",ageing:"5\u201312 years"}},
-  banyuls: {name:"Banyuls",region:"languedoc",type:"Sweet fortified",desc:"A Vin Doux Naturel from steep terraced schist vineyards on the Mediterranean coast near the Spanish border, France's answer to Port. Grenache is fortified mid-fermentation, then aged oxidatively for a nutty, dried-fruit character.",stats:{hectares:"~600 ha",grapes:"Grenache Noir dominant",ageing:"10\u201340+ years"}},
-  rivesaltes: {name:"Rivesaltes",region:"languedoc",type:"Sweet fortified",desc:"A large Vin Doux Naturel appellation covering much of Roussillon, made in styles ranging from young and fruity (Rivesaltes) to long-aged and oxidative (Rancio). Grenache-based, with Muscat also permitted.",stats:{hectares:"~1,100 ha",grapes:"Grenache, Muscat, Macabeu",ageing:"5\u201330+ years depending on style"}},
-  maury: {name:"Maury",region:"languedoc",type:"Sweet fortified",desc:"A Vin Doux Naturel appellation on dark schist in Roussillon, similar in style to Banyuls but generally considered slightly richer and more powerful. Some Maury is now also made as a dry red under a separate designation.",stats:{hectares:"~190 ha (sweet wine)",grapes:"Grenache Noir dominant",ageing:"10\u201340+ years"}},
-  madiran: {name:"Madiran",region:"sw",type:"Red",desc:"The Tannat grape's fortress, producing some of France's most tannic and structured reds outside Bordeaux. Historically needed decades to soften, though micro-oxygenation techniques pioneered here have made younger examples more approachable.",stats:{hectares:"~960 ha",grapes:"Tannat minimum 60%, Cabernet Franc, Cabernet Sauvignon",ageing:"8\u201320+ years"}},
-  bergerac: {name:"Bergerac",region:"sw",type:"Red / White / Ros\u00e9",desc:"Immediately east of Bordeaux and sharing its grape varieties, on cheaper land and at friendlier prices. A reliable source of Bordeaux-style claret and dry white without the Bordeaux name premium.",stats:{hectares:"~4,900 ha",grapes:"Merlot, Cabernet Franc, Cabernet Sauvignon (red); Sauvignon Blanc, S\u00e9millon (white)",ageing:"3\u201310 years"}},
-  pecharmant: {name:"P\u00e9charmant",region:"sw",type:"Red",desc:"Bergerac's most serious red appellation, on iron-rich clay-gravel slopes north-east of the town. Structured, Cabernet-leaning reds that can rival mid-tier Bordeaux at a fraction of the price.",stats:{hectares:"~450 ha",grapes:"Merlot, Cabernet Franc, Cabernet Sauvignon",ageing:"6\u201315 years"}},
-  monbazillac: {name:"Monbazillac",region:"sw",type:"Sweet white",desc:"Bergerac's answer to Sauternes, on mostly north-facing slopes above the Dordogne where autumn mists encourage noble rot. Historically Protestant-owned and long undervalued relative to its quality, still one of France's better sweet wine bargains.",stats:{hectares:"~2,300 ha",grapes:"S\u00e9millon dominant, Sauvignon Blanc, Muscadelle",ageing:"10\u201330+ years"}},
+  banyuls: {name:"Banyuls",region:"languedoc",type:"Sweet fortified",desc:"A Vin Doux Naturel from steep terraced schist vineyards on the Mediterranean coast near the Spanish border, France's answer to Port. Grenache is fortified mid-fermentation, then aged oxidatively for a nutty, dried-fruit character.",stats:{hectares:"~600 ha",grapes:"Grenache Noir dominant",ageing:"Young styles: 2\u201310 years. Aged styles: 10\u201340 years"}},
+  rivesaltes: {name:"Rivesaltes",region:"languedoc",type:"Sweet fortified",desc:"A large Vin Doux Naturel appellation covering much of Roussillon, made in styles ranging from young and fruity (Rivesaltes) to long-aged and oxidative (Rancio). Grenache-based, with Muscat also permitted.",stats:{hectares:"~1,100 ha",grapes:"Grenache, Muscat, Macabeu",ageing:"Young styles: 2\u201310 years. Aged styles: 10\u201340 years"}},
+  maury: {name:"Maury",region:"languedoc",type:"Sweet fortified",desc:"A Vin Doux Naturel appellation on dark schist in Roussillon, similar in style to Banyuls but generally considered slightly richer and more powerful. Some Maury is now also made as a dry red under a separate designation.",stats:{hectares:"~190 ha (sweet wine)",grapes:"Grenache Noir dominant",ageing:"Young styles: 2\u201310 years. Aged styles: 10\u201340 years"}},
+  madiran: {name:"Madiran",region:"sw",type:"Red",desc:"The Tannat grape's fortress, producing some of France's most tannic and structured reds outside Bordeaux. Historically needed decades to soften, though micro-oxygenation techniques pioneered here have made younger examples more approachable.",stats:{hectares:"~960 ha",grapes:"Tannat minimum 60%, Cabernet Franc, Cabernet Sauvignon",ageing:"5\u201320 years"}},
+  bergerac: {name:"Bergerac",region:"sw",type:"Red / White / Ros\u00e9",desc:"Immediately east of Bordeaux and sharing its grape varieties, on cheaper land and at friendlier prices. A reliable source of Bordeaux-style claret and dry white without the Bordeaux name premium.",stats:{hectares:"~4,900 ha",grapes:"Merlot, Cabernet Franc, Cabernet Sauvignon (red); Sauvignon Blanc, S\u00e9millon (white)",ageing:"2\u20138 years"}},
+  pecharmant: {name:"P\u00e9charmant",region:"sw",type:"Red",desc:"Bergerac's most serious red appellation, on iron-rich clay-gravel slopes north-east of the town. Structured, Cabernet-leaning reds that can rival mid-tier Bordeaux at a fraction of the price.",stats:{hectares:"~450 ha",grapes:"Merlot, Cabernet Franc, Cabernet Sauvignon",ageing:"4\u201315 years"}},
+  monbazillac: {name:"Monbazillac",region:"sw",type:"Sweet white",desc:"Bergerac's answer to Sauternes, on mostly north-facing slopes above the Dordogne where autumn mists encourage noble rot. Historically Protestant-owned and long undervalued relative to its quality, still one of France's better sweet wine bargains.",stats:{hectares:"~2,300 ha",grapes:"S\u00e9millon dominant, Sauvignon Blanc, Muscadelle",ageing:"3\u201330 years"}},
   irouleguy: {name:"Iroul\u00e9guy",region:"sw",type:"Red / Ros\u00e9 / White",desc:"France's only Basque Country appellation, on steep terraced slopes in the Pyrenean foothills. Small and little known outside the region, built on Tannat alongside the Cabernets, with a rustic, mountain character.",stats:{hectares:"~260 ha",grapes:"Tannat, Cabernet Franc, Cabernet Sauvignon (red, ros\u00e9); Petit Manseng, Gros Manseng, Courbu (white)",ageing:"4\u201310 years"}},
-  gaillac: {name:"Gaillac",region:"sw",type:"Red / White / Ros\u00e9 / Sparkling",desc:"One of France's oldest wine regions, predating Bordeaux, built on a distinctive palette of indigenous grapes rarely found elsewhere. Produces everything from light Perl\u00e9 whites to a traditional-method sparkling made before Champagne existed.",stats:{hectares:"~2,300 ha",grapes:"Duras, Braucol, Syrah, Len de l'El, Mauzac",ageing:"2\u20138 years"}},
+  gaillac: {name:"Gaillac",region:"sw",type:"Red / White / Ros\u00e9 / Sparkling",desc:"One of France's oldest wine regions, predating Bordeaux, built on a distinctive palette of indigenous grapes rarely found elsewhere. Produces everything from light Perl\u00e9 whites to a traditional-method sparkling made before Champagne existed.",stats:{hectares:"~2,300 ha",grapes:"Duras, Braucol, Syrah, Len de l'El, Mauzac",ageing:"1\u20136 years. Best reds: up to 10 years"}},
   fronton: {name:"Fronton",region:"sw",type:"Red / Ros\u00e9",desc:"North of Toulouse, built around the little-known N\u00e9grette grape, which gives distinctively perfumed, violet-scented reds unlike anything else in the south-west. Mostly consumed locally rather than exported.",stats:{hectares:"~700 ha",grapes:"N\u00e9grette at least half, Syrah, Cabernet Franc, Gamay",ageing:"2\u20136 years"}},
-  marcillac: {name:"Marcillac",region:"sw",type:"Red",desc:"A small, high-altitude appellation in the Aveyron, on red sandstone soil locally called rougier. Built almost entirely on Fer Servadou, giving peppery, iron-edged reds traditionally paired with the region's charcuterie.",stats:{hectares:"~220 ha",grapes:"Fer Servadou (Mansois) minimum 90%",ageing:"3\u20138 years"}},
-  pacherenc: {name:"Pacherenc du Vic-Bilh",region:"sw",type:"White (dry + sweet)",desc:"Madiran's white counterpart, grown on the same land under a separate name, in both dry and late-harvest sweet styles from indigenous Gros and Petit Manseng. The sweet style is a lesser-known rival to Juran\u00e7on.",stats:{hectares:"~280 ha",grapes:"Gros Manseng, Petit Manseng, Courbu",ageing:"Dry: 2\u20136 years. Sweet: 8\u201320 years"}},
+  marcillac: {name:"Marcillac",region:"sw",type:"Red",desc:"A small, high-altitude appellation in the Aveyron, on red sandstone soil locally called rougier. Built almost entirely on Fer Servadou, giving peppery, iron-edged reds traditionally paired with the region's charcuterie.",stats:{hectares:"~220 ha",grapes:"Fer Servadou (Mansois) minimum 90%",ageing:"2\u20136 years"}},
+  pacherenc: {name:"Pacherenc du Vic-Bilh",region:"sw",type:"White (dry + sweet)",desc:"Madiran's white counterpart, grown on the same land under a separate name, in both dry and late-harvest sweet styles from indigenous Gros and Petit Manseng. The sweet style is a lesser-known rival to Juran\u00e7on.",stats:{hectares:"~280 ha",grapes:"Gros Manseng, Petit Manseng, Courbu",ageing:"Dry: 2\u20136 years. Sweet: 5\u201320 years"}},
   arbois: {name:"Arbois",region:"jura",type:"Red / White / Ros\u00e9 / Vin Jaune",desc:"The Jura's largest and oldest appellation, Louis Pasteur's home village, producing the full range of Jura styles under one name: fresh whites and reds alongside oxidative Vin Jaune from the same growers.",stats:{hectares:"~780 ha",grapes:"Chardonnay, Savagnin (white); Poulsard, Trousseau, Pinot Noir (red)",ageing:"3\u201315 years depending on style"}},
   cotes_du_jura: {name:"C\u00f4tes du Jura",region:"jura",type:"Red / White / Ros\u00e9 / Vin Jaune",desc:"The broadest Jura appellation, covering scattered vineyards across the whole region outside the more specific named zones. Stylistically similar to Arbois, offering the same range of oxidative and non-oxidative wines.",stats:{hectares:"~670 ha",grapes:"Chardonnay, Savagnin, Poulsard, Trousseau",ageing:"3\u201315 years depending on style"}},
   letoile: {name:"L'\u00c9toile",region:"jura",type:"White / Vin Jaune",desc:"A tiny, white-only appellation named either for the star-shaped fossils found in its marl soils or the five hills that surround it. Known for both fresh Chardonnay and its own Vin Jaune, plus a small amount of sparkling wine.",stats:{hectares:"~80 ha",grapes:"Chardonnay, Savagnin",ageing:"5\u201320 years depending on style"}},
@@ -828,11 +832,11 @@ const APPELLATIONS = {
   vin_de_paille: {name:"Vin de Paille",region:"jura",type:"Sweet white",desc:"Jura's straw wine, made by drying grapes on straw mats or racks for at least six weeks before pressing, concentrating sugar dramatically. Rich, nutty, and intensely sweet, traditionally reserved for special occasions.",stats:{hectares:"Included within parent appellations",grapes:"Chardonnay, Savagnin, Poulsard",ageing:"10\u201330+ years"}},
   macvin: {name:"Macvin du Jura",region:"jura",type:"Fortified",desc:"A Vin de Liqueur made by fortifying grape must with Marc du Jura brandy before fermentation completes, retaining natural grape sweetness. Served chilled as an aperitif, a Jura tradition going back centuries.",stats:{hectares:"Included within parent appellations",grapes:"Chardonnay, Savagnin, Poulsard, Trousseau",ageing:"Best within 5\u201310 years"}},
   cremant_du_jura: {name:"Cr\u00e9mant du Jura",region:"jura",type:"Sparkling",desc:"Traditional-method sparkling wine from Jura's own grape palette, offering fresh, orchard-fruited character with occasional nutty notes from Savagnin in the blend. A lesser-known but well-made Cr\u00e9mant.",stats:{hectares:"~430 ha",grapes:"Chardonnay, Pinot Noir, Savagnin, Poulsard, Trousseau",ageing:"2\u20136 years"}},
-  vin_de_savoie: {name:"Vin de Savoie",region:"jura",type:"White / Red / Ros\u00e9",desc:"The main appellation of the Alpine Savoie region, bordering Jura, built on indigenous mountain grapes rarely seen elsewhere. Jacqu\u00e8re gives light, mineral whites; Mondeuse gives peppery, structured reds.",stats:{hectares:"~2,000 ha (all Savoie)",grapes:"Jacqu\u00e8re, Altesse, Roussanne (white); Mondeuse, Gamay (red)",ageing:"2\u20138 years"}},
-  roussette_de_savoie: {name:"Roussette de Savoie",region:"jura",type:"White",desc:"Savoie's more serious white appellation, dedicated to the Altesse grape, capable of real richness and, from top sites, real ageing potential rare among alpine whites.",stats:{hectares:"Part of the ~2,000 ha of Savoie",grapes:"Altesse (Roussette) 100%",ageing:"4\u201315 years"}},
+  vin_de_savoie: {name:"Vin de Savoie",region:"jura",type:"White / Red / Ros\u00e9",desc:"The main appellation of the Alpine Savoie region, bordering Jura, built on indigenous mountain grapes rarely seen elsewhere. Jacqu\u00e8re gives light, mineral whites; Mondeuse gives peppery, structured reds.",stats:{hectares:"~2,000 ha (all Savoie)",grapes:"Jacqu\u00e8re, Altesse, Roussanne (white); Mondeuse, Gamay (red)",ageing:"Jacqu\u00e8re: 1\u20132 years. Mondeuse: 3\u201310 years"}},
+  roussette_de_savoie: {name:"Roussette de Savoie",region:"jura",type:"White",desc:"Savoie's more serious white appellation, dedicated to the Altesse grape, capable of real richness and, from top sites, real ageing potential rare among alpine whites.",stats:{hectares:"Part of the ~2,000 ha of Savoie",grapes:"Altesse (Roussette) 100%",ageing:"3\u201310 years"}},
   crepy: {name:"Cr\u00e9py",region:"jura",type:"White",desc:"Once its own appellation, now a named area within Vin de Savoie, near Lake Geneva, built on the Chasselas grape shared with nearby Switzerland. Light, delicate, and slightly spritzy, meant for drinking within a year or two of the vintage.",stats:{hectares:"80 ha",grapes:"Chasselas (at least 80% of an estate's plantings)",ageing:"Drink young, within 1\u20132 years"}},
   seyssel: {name:"Seyssel",region:"jura",type:"White / Sparkling",desc:"A small appellation on the upper Rh\u00f4ne as it flows through Savoie, known for both a still white built on Altesse and a traditional-method sparkling wine that predates the region's other Cr\u00e9mants.",stats:{hectares:"90 ha",grapes:"Altesse, Molette",ageing:"2\u20138 years"}},
-  bugey: {name:"Bugey",region:"jura",type:"White / Red / Ros\u00e9 / Sparkling",desc:"A cluster of vineyards between Savoie and Jura, in the foothills below the Jura mountains, sharing grapes with both neighbours. Produces a full range of styles including Cerdon, a lightly sweet sparkling ros\u00e9.",stats:{hectares:"~410 ha",grapes:"Gamay, Poulsard, Pinot Noir, Mondeuse (red, ros\u00e9); Chardonnay, Altesse, Jacqu\u00e8re (white)",ageing:"2\u20138 years"}},
+  bugey: {name:"Bugey",region:"jura",type:"White / Red / Ros\u00e9 / Sparkling",desc:"A cluster of vineyards between Savoie and Jura, in the foothills below the Jura mountains, sharing grapes with both neighbours. Produces a full range of styles including Cerdon, a lightly sweet sparkling ros\u00e9.",stats:{hectares:"~410 ha",grapes:"Gamay, Poulsard, Pinot Noir, Mondeuse (red, ros\u00e9); Chardonnay, Altesse, Jacqu\u00e8re (white)",ageing:"Cerdon: 1\u20132 years. Whites: 1\u20134 years. Best reds: 5\u201310 years"}},
 };
 
 // Leading producers and value picks, researched pass
@@ -992,7 +996,7 @@ function switchTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+tab)?.classList.add('active');
-  if (tab==='map')      { if (currentRegion) selectRegion(currentRegion,false); else goHome(); scrollPageTop(); }
+  if (tab==='map')      { if (currentRegion) selectRegion(currentRegion); else goHome(); scrollPageTop(); }
   else if (tab==='find')     { navStack=[]; renderFindView(); showView('find'); }
   else if (tab==='calendar') { navStack=[]; showView('calendar'); }
   else if (tab==='pairings') { navStack=[]; showView('pairings'); }
@@ -1029,7 +1033,7 @@ function updateBreadcrumb() {
       const r=TERROIR.regions[item.id];
       if (!r) return;
       const cls = last?'bc-item current':'bc-item';
-      const oc  = last?'':` onclick="selectRegion('${item.id}',false)"`;
+      const oc  = last?'':` onclick="selectRegion('${item.id}')"`;
       html += `<span class="${cls}"${oc}><span class="bc-dot" style="background:${r.color}"></span>${r.name}</span>`;
     } else if (item.type==='subregion') {
       const f=findSubregion(item.id);
@@ -1091,11 +1095,10 @@ function activateRegion(key) {
   currentTab='map';
 }
 
-function selectRegion(key, resetStack=true) {
+function selectRegion(key) {
   const r = TERROIR.regions[key];
   if (!r) return;
-  if (resetStack) navStack=[{type:'region',id:key}];
-  else navStack=navStack.filter(n=>n.type!=='subregion'); // back on the region page
+  navStack=[{type:'region',id:key}]; // a region page is always the first entry
 
   activateRegion(key);
   document.getElementById('view-region').innerHTML = renderRegion(r);
@@ -1276,7 +1279,7 @@ function renderSubregion(s, regionKey) {
     h+=`</div>`;
   }
 
-  h+=`<div class="tip-box" style="border-left-color:${rc}">Return to <span style="cursor:pointer;text-decoration:underline;color:${rc}" onclick="selectRegion('${regionKey}',false)">${r.name}</span> to compare all sub regions.</div>`;
+  h+=`<div class="tip-box" style="border-left-color:${rc}">Return to <span style="cursor:pointer;text-decoration:underline;color:${rc}" onclick="selectRegion('${regionKey}')">${r.name}</span> to compare all sub regions.</div>`;
   h+=`<div class="tip-box" style="border-left-color:${rc}">${SUBREGION_NOTE}</div>`;
   h+=`<p class="sub-foot">Price key: ${SUBREGION_PRICE_KEY}.</p>`;
   if (SUBREGION_SOURCES[regionKey]) h+=`<p class="sub-foot">${SUBREGION_SOURCES[regionKey]}</p>`;
@@ -1390,6 +1393,9 @@ function selectAppellation(id, pushStack=true) {
     // Drop a sub region the appellation does not belong to (e.g. from "Similar wines")
     navStack=navStack.filter(n=>n.type!=='subregion'||n.id===subregionOf(id)?.id||findSubregion(n.id)?.sub.shared?.includes(id));
     navStack.push({type:'appellation',id});
+  } else {
+    // Back from a producer or grape: drop the entries after this appellation
+    navStack=navStack.slice(0, navStack.findIndex(n=>n.type==='appellation'&&n.id===id)+1);
   }
   if (currentRegion!==a.region || currentTab!=='map') activateRegion(a.region);
   document.getElementById('view-appellation').innerHTML = renderAppellation(a, id);
@@ -1418,7 +1424,7 @@ function renderAppellation(a, id) {
     });
     h+=`</div>`;
   }
-  h+=`<div class="tip-box" style="border-left-color:${rc}">Return to <span style="cursor:pointer;text-decoration:underline;color:${rc}" onclick="selectRegion('${a.region}',false)">${r?.name||'the region'}</span> to see all appellations and producers.</div>`;
+  h+=`<div class="tip-box" style="border-left-color:${rc}">Return to <span style="cursor:pointer;text-decoration:underline;color:${rc}" onclick="selectRegion('${a.region}')">${r?.name||'the region'}</span> to see all appellations and producers.</div>`;
   if (a.leading?.length) {
     h+=`<p class="sec-lbl">Leading names</p><div class="app-grid">`;
     a.leading.forEach(n=>h+=`<span class="app-tag" style="background:${rc}16;color:${rc};border-color:${rc}40;cursor:default">${n}</span>`);
@@ -1861,7 +1867,7 @@ function renderQuiz() {
         const app = appId ? APPELLATIONS[appId] : null;
         const prodId = region.producers && region.producers[0];
         const prod = prodId ? TERROIR.producers[prodId] : null;
-        h += `<div class="cellar-card" onclick="exitQuiz();selectRegion('${r.key}',true)">
+        h += `<div class="cellar-card" onclick="exitQuiz();selectRegion('${r.key}')">
           <div class="cellar-card-top">
             <span class="cellar-card-name">${region.name}</span>
             <span class="cellar-card-type">${r.score} of ${r.total} match</span>
