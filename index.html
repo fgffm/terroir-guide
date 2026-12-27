@@ -31,11 +31,12 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .logo-main{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .logo-dot{color:var(--red)}.logo-tld{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--ink3)}
 .logo-sub{font-size:10px;color:var(--ink4);letter-spacing:.1em;text-transform:uppercase;padding-left:.6rem;border-left:1px solid var(--line)}
-.header-nav{display:flex;gap:3px;flex-shrink:0}
-.nav-tab{font-family:var(--sans);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:20px;border:1px solid transparent;cursor:pointer;background:transparent;color:var(--ink3);transition:all .15s;white-space:nowrap}
+.header-nav{display:flex;gap:3px;flex-shrink:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:auto;min-height:28px}
+.header-nav::-webkit-scrollbar{display:none}
+.nav-tab{font-family:var(--sans);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:20px;border:1px solid transparent;cursor:pointer;background:transparent;color:var(--ink3);transition:all .15s;white-space:nowrap;flex-shrink:0}
 .nav-tab:hover{color:var(--ink);background:var(--paper2)}
 .nav-tab.active{color:var(--white);background:var(--ink);border-color:var(--ink)}
-.search-btn{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink3);cursor:pointer;transition:all .15s;margin-left:4px;flex-shrink:0}
+.search-btn{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink3);cursor:pointer;transition:all .15s;margin-left:calc(7px - 1rem);flex-shrink:0}
 .search-btn:hover{color:var(--ink);border-color:var(--line2);background:var(--paper2)}
 
 /* ── Search overlay ── */
@@ -46,7 +47,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 #search-input{flex:1;border:none;outline:none;font-family:var(--sans);font-size:14.5px;background:transparent;color:var(--ink)}
 #search-close{cursor:pointer;color:var(--ink3);font-size:20px;line-height:1;background:none;border:none;padding:2px 4px}
 #search-close:hover{color:var(--ink)}
-#search-results{overflow-y:auto;padding:6px 0}
+#search-results{overflow-y:auto;overscroll-behavior:contain;padding:6px 0}
 .sr-group-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);padding:10px 16px 4px}
 .sr-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer}
 .sr-item:hover{background:var(--paper2)}
@@ -254,14 +255,17 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 /* ── Mobile ── */
 @media(max-width:768px){
   html,body{overflow:auto}
-  #app{grid-template-columns:1fr;grid-template-rows:auto;overflow:visible;height:auto}
+  #app{grid-template-columns:1fr;grid-template-rows:auto;overflow:visible;height:auto;flex:none}
   #map-panel{height:100vw;max-height:480px;border-right:none;border-bottom:1px solid var(--line)}
   #right-panel{overflow-y:auto;min-height:50vh}
-  #site-header{padding:.6rem 1rem}
+  #site-header{padding:.6rem 1rem;gap:.6rem}
   .logo-sub{display:none}
-  .header-nav{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .header-nav::-webkit-scrollbar{display:none}
-  .nav-tab{font-size:10px;padding:4px 8px;flex-shrink:0}
+  .search-btn{width:36px;height:36px;margin-left:0}
+  #search-overlay{padding-top:12px}
+  #search-box{max-height:60vh}
+  #search-input{font-size:16px;min-width:0}
+  #search-close{padding:12px 14px;margin:-10px -12px -10px 0}
+  .nav-tab{font-size:10px;padding:4px 8px}
   .view{padding:1.4rem 1.2rem 2rem}
   .info-grid{grid-template-columns:1fr}
   .pair-hero,.pair-results{padding:1.2rem}
@@ -332,10 +336,10 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
     <button class="nav-tab"        id="tab-grapes"   onclick="switchTab('grapes')">Grapes</button>
     <button class="nav-tab"        id="tab-vocabulary" onclick="switchTab('vocabulary')">Vocabulary</button>
     <button class="nav-tab"        id="tab-cellar"   onclick="switchTab('cellar')">My Cellar</button>
-    <button class="search-btn" id="search-open-btn" onclick="openSearch()" aria-label="Search">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-    </button>
   </nav>
+  <button class="search-btn" id="search-open-btn" onclick="openSearch()" aria-label="Search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
+  </button>
 </header>
 
 <div id="search-overlay" onclick="if(event.target===this)closeSearch()">
@@ -951,12 +955,24 @@ function showView(id) {
   updateBreadcrumb();
 }
 
+// On phones the body is the scrolling element, so reset it as well as the window
+function scrollPageTop() {
+  window.scrollTo(0,0);
+  document.body.scrollTop = 0;
+}
+
+// On phones outside the zoom view the whole page scrolls, so bring the panel top into view.
+// Tests the body class, not mobileZoomed: a map tap calls selectRegion before that variable is set.
+function revealPanel() {
+  if (isMobile() && !document.body.classList.contains('mobile-zoomed')) document.getElementById('right-panel').scrollIntoView();
+}
+
 function switchTab(tab) {
   if (mobileZoomed && tab !== 'map') closeMobileDetail();
   currentTab = tab;
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+tab)?.classList.add('active');
-  if (tab==='map')      { if (currentRegion) selectRegion(currentRegion,false); else goHome(); }
+  if (tab==='map')      { if (currentRegion) selectRegion(currentRegion,false); else goHome(); scrollPageTop(); }
   else if (tab==='calendar') { navStack=[]; showView('calendar'); }
   else if (tab==='pairings') { navStack=[]; showView('pairings'); }
   else if (tab==='grapes')   { navStack=[]; showView('grapes-index'); }
@@ -973,6 +989,7 @@ function goHome() {
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-welcome').classList.add('active');
   document.getElementById('right-panel').scrollTop=0;
+  scrollPageTop();
 }
 
 function updateBreadcrumb() {
@@ -1033,13 +1050,11 @@ function pulseMap(key) {
 }
 
 // ── Region ───────────────────────────────────────────────────────────────────
-function selectRegion(key, resetStack=true) {
+// Marks a region as current on the map, in the pills and in the nav tabs
+function activateRegion(key) {
   const r = TERROIR.regions[key];
   if (!r) return;
   currentRegion = key;
-  if (resetStack) navStack=[{type:'region',id:key}];
-  else navStack=navStack.filter(n=>n.type!=='subregion'); // back on the region page
-
   setMapActive(key);
 
   document.querySelectorAll('.rn-pill').forEach(p=>{p.classList.remove('active');p.style.background='';p.style.borderColor='';p.style.color='';});
@@ -1049,9 +1064,18 @@ function selectRegion(key, resetStack=true) {
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-map')?.classList.add('active');
   currentTab='map';
+}
 
+function selectRegion(key, resetStack=true) {
+  const r = TERROIR.regions[key];
+  if (!r) return;
+  if (resetStack) navStack=[{type:'region',id:key}];
+  else navStack=navStack.filter(n=>n.type!=='subregion'); // back on the region page
+
+  activateRegion(key);
   document.getElementById('view-region').innerHTML = renderRegion(r);
   showView('region');
+  revealPanel();
 }
 
 function renderRegion(r) {
@@ -1178,8 +1202,7 @@ function selectSubregion(id) {
   navStack=[{type:'region',id:f.region},{type:'subregion',id}];
   document.getElementById('view-subregion').innerHTML = renderSubregion(f.sub, f.region);
   showView('subregion');
-  // On phones outside the zoom view the whole page scrolls, so bring the panel top into view
-  if (isMobile() && !mobileZoomed) document.getElementById('right-panel').scrollIntoView();
+  revealPanel();
 }
 
 function renderSubregion(s, regionKey) {
@@ -1245,8 +1268,10 @@ function selectAppellation(id, pushStack=true) {
     navStack=navStack.filter(n=>n.type!=='subregion'||n.id===subregionOf(id)?.id||findSubregion(n.id)?.sub.shared?.includes(id));
     navStack.push({type:'appellation',id});
   }
+  if (currentRegion!==a.region || currentTab!=='map') activateRegion(a.region);
   document.getElementById('view-appellation').innerHTML = renderAppellation(a, id);
   showView('appellation');
+  revealPanel();
 }
 
 function renderAppellation(a, id) {
@@ -1291,8 +1316,10 @@ function selectProducer(id) {
   // Without an appellation in the trail (e.g. opened from search), drop a sub region that may not apply
   if (!navStack.some(n=>n.type==='appellation')) navStack=navStack.filter(n=>n.type!=='subregion');
   navStack.push({type:'producer',id});
+  if (currentRegion!==p.region || currentTab!=='map') activateRegion(p.region);
   document.getElementById('view-producer').innerHTML = renderProducer(p);
   showView('producer');
+  revealPanel();
 }
 
 function renderProducer(p) {
@@ -1327,6 +1354,7 @@ function selectGrape(id) {
   if (!navStack.find(n=>n.type==='grape'&&n.id===id)) navStack.push({type:'grape',id});
   document.getElementById('view-grape').innerHTML = renderGrape(g);
   showView('grape');
+  revealPanel();
 }
 
 function renderGrape(g) {
@@ -1401,7 +1429,7 @@ function renderGrape(g) {
   const tbody=document.createElement('tbody');
   Object.values(TERROIR.regions).forEach(r=>{
     const tr=document.createElement('tr');
-    let cells=`<td onclick="selectRegion('${r.id}');switchTab('map')">${r.name}</td>`;
+    let cells=`<td onclick="selectRegion('${r.id}')">${r.name}</td>`;
     years.forEach(y=>{
       const v=r.vintages?.[y];
       if (v){const c=scoreStyle(v.rating);cells+=`<td title="${v.notes}"><div class="cal-score" style="background:${c.bg};color:${c.tx}">${v.rating}</div></td>`;}
@@ -1431,7 +1459,7 @@ function runPairing(){
   let h=`<p style="font-family:var(--serif);font-size:1.05rem;font-style:italic;color:var(--ink2);margin-bottom:.9rem">Wines to match <em>${match.dish}</em></p><div class="pair-res-cards">`;
   match.wines.forEach(w=>{
     const rd=TERROIR.regions[w.region];const rc=rd?.color||'#888';const rn=rd?.name||w.region;
-    h+=`<div class="pair-res-card" onclick="selectRegion('${w.region}');switchTab('map')">
+    h+=`<div class="pair-res-card" onclick="selectRegion('${w.region}')">
       <div class="pair-res-sw" style="background:${rc}"></div>
       <div class="pair-res-body"><div class="pair-res-name">${w.appellation||rn}</div><div class="pair-res-region">${rn}</div><div class="pair-res-note">${w.note}</div></div>
       <div style="font-size:17px;color:var(--ink4);margin-top:2px">›</div>
@@ -1509,11 +1537,11 @@ function renderCellarView() {
     if (e.type === 'producer') {
       const p = TERROIR.producers[e.id];
       name = p?.name || e.id; typeLabel = 'Producer';
-      onClick = `selectProducer('${e.id}');switchTab('map')`;
+      onClick = `selectProducer('${e.id}')`;
     } else if (e.type === 'appellation') {
       const a = APPELLATIONS[e.id];
       name = a?.name || e.id; typeLabel = 'Appellation';
-      onClick = `selectAppellation('${e.id}');switchTab('map')`;
+      onClick = `selectAppellation('${e.id}')`;
     }
     h += `<div class="cellar-card" onclick="${onClick}">
       <span class="cellar-card-del" onclick="event.stopPropagation();deleteCellarNote('${e.type}','${e.id}')">Remove</span>
@@ -1691,7 +1719,7 @@ function renderQuiz() {
     const prodId = QUIZ_SPARKLING_PRODUCER[key] || 'chartogne_taillet';
     const region = TERROIR.regions.champagne;
     const prod = TERROIR.producers[prodId];
-    h += `<div class="cellar-card" onclick="exitQuiz();selectProducer('${prodId}');switchTab('map')">
+    h += `<div class="cellar-card" onclick="exitQuiz();selectProducer('${prodId}')">
       <div class="cellar-card-top"><span class="cellar-card-name">${region.name}</span><span class="cellar-card-type">Sparkling</span></div>
       <p class="cellar-card-note">${region.summary}</p>
       <p class="cellar-card-note" style="margin-top:4px">Look for <strong>${prod.name}</strong>${prod.village ? `, ${prod.village}` : ''}.</p>
@@ -1710,7 +1738,7 @@ function renderQuiz() {
         const app = appId ? APPELLATIONS[appId] : null;
         const prodId = region.producers && region.producers[0];
         const prod = prodId ? TERROIR.producers[prodId] : null;
-        h += `<div class="cellar-card" onclick="exitQuiz();selectRegion('${r.key}',true);switchTab('map')">
+        h += `<div class="cellar-card" onclick="exitQuiz();selectRegion('${r.key}',true)">
           <div class="cellar-card-top">
             <span class="cellar-card-name">${region.name}</span>
             <span class="cellar-card-type">${r.score} of ${r.total} match</span>
@@ -1736,7 +1764,7 @@ function openSearch() {
   const input = document.getElementById('search-input');
   input.value = '';
   runSearch('');
-  setTimeout(()=>input.focus(), 30);
+  input.focus(); // no setTimeout: iPhones only open the keyboard inside the tap
 }
 
 function closeSearch() {
@@ -1751,20 +1779,25 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Comparable form of a name: lower case, no accents, hyphens and apostrophes as spaces
+function searchKey(s) {
+  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s\-'‘’]+/g,' ');
+}
+
 function runSearch(qRaw) {
-  const q = qRaw.trim().toLowerCase();
+  const q = searchKey(qRaw).trim();
   const results = document.getElementById('search-results');
   if (!q) {
     results.innerHTML = `<div class="sr-hint">Search by name — try a region, an appellation like "Pauillac", a producer, or a grape like "Chenin".<br><br>Tip: press <strong>/</strong> anytime to search.</div>`;
     return;
   }
 
-  const regions = Object.values(TERROIR.regions).filter(r => r.name.toLowerCase().includes(q)).slice(0,6);
+  const regions = Object.values(TERROIR.regions).filter(r => searchKey(r.name).includes(q)).slice(0,6);
   const subregions = Object.entries(SUBREGIONS).flatMap(([region, subs]) => subs.map(sub => ({region, sub})))
-    .filter(({sub}) => [sub.name, sub.villages, sub.grapes].some(t => t.toLowerCase().includes(q)));
-  const appellations = Object.values(APPELLATIONS).filter(a => a.name.toLowerCase().includes(q)).slice(0,8);
-  const producers = Object.values(TERROIR.producers).filter(p => p.name.toLowerCase().includes(q) || p.village?.toLowerCase().includes(q)).slice(0,8);
-  const grapes = Object.values(TERROIR.grapes).filter(g => g.name.toLowerCase().includes(q)).slice(0,6);
+    .filter(({sub}) => [sub.name, sub.villages, sub.grapes].some(t => searchKey(t).includes(q)));
+  const appellations = Object.values(APPELLATIONS).filter(a => searchKey(a.name).includes(q)).slice(0,8);
+  const producers = Object.values(TERROIR.producers).filter(p => searchKey(p.name).includes(q) || searchKey(p.village).includes(q)).slice(0,8);
+  const grapes = Object.values(TERROIR.grapes).filter(g => searchKey(g.name).includes(q)).slice(0,6);
 
   const total = regions.length + subregions.length + appellations.length + producers.length + grapes.length;
   if (!total) { results.innerHTML = `<div class="sr-empty">No matches for "${qRaw}".</div>`; return; }
@@ -1772,7 +1805,7 @@ function runSearch(qRaw) {
   let h = '';
   if (regions.length) {
     h += `<div class="sr-group-lbl">Regions</div>`;
-    regions.forEach(r => h += `<div class="sr-item" onclick="closeSearch();selectRegion('${r.id}');switchTab('map')">
+    regions.forEach(r => h += `<div class="sr-item" onclick="closeSearch();selectRegion('${r.id}')">
       <span class="sr-dot" style="background:${r.color}"></span>
       <span class="sr-name">${r.name}</span></div>`);
   }
@@ -1784,19 +1817,19 @@ function runSearch(qRaw) {
   }
   if (appellations.length) {
     h += `<div class="sr-group-lbl">Appellations</div>`;
-    appellations.forEach(a => { const r=TERROIR.regions[a.region]; h += `<div class="sr-item" onclick="closeSearch();selectAppellation('${Object.keys(APPELLATIONS).find(k=>APPELLATIONS[k]===a)}')">
+    appellations.forEach(a => { const r=TERROIR.regions[a.region]; h += `<div class="sr-item" onclick="closeSearch();navStack=[];selectAppellation('${Object.keys(APPELLATIONS).find(k=>APPELLATIONS[k]===a)}')">
       <span class="sr-dot" style="background:${r?.color||'#888'}"></span>
       <span><span class="sr-name">${a.name}</span> <span class="sr-meta">— ${r?.name||a.region}</span></span></div>`; });
   }
   if (producers.length) {
     h += `<div class="sr-group-lbl">Producers</div>`;
-    producers.forEach(p => { const r=TERROIR.regions[p.region]; h += `<div class="sr-item" onclick="closeSearch();selectProducer('${p.id}')">
+    producers.forEach(p => { const r=TERROIR.regions[p.region]; h += `<div class="sr-item" onclick="closeSearch();navStack=[];selectProducer('${p.id}')">
       <span class="sr-dot" style="background:${r?.color||'#888'}"></span>
       <span><span class="sr-name">${p.name}</span> <span class="sr-meta">— ${p.village||r?.name||''}</span></span></div>`; });
   }
   if (grapes.length) {
     h += `<div class="sr-group-lbl">Grapes</div>`;
-    grapes.forEach(g => h += `<div class="sr-item" onclick="closeSearch();selectGrape('${g.id}')">
+    grapes.forEach(g => h += `<div class="sr-item" onclick="closeSearch();navStack=[];selectGrape('${g.id}')">
       <span class="sr-dot" style="background:${g.color==='white'?'#d8c878':'#8b2020'}"></span>
       <span class="sr-name">${g.name}</span></div>`);
   }
