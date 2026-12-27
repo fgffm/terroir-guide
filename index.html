@@ -38,6 +38,8 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .nav-tab.active{color:var(--white);background:var(--ink);border-color:var(--ink)}
 .search-btn{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink3);cursor:pointer;transition:all .15s;margin-left:calc(7px - 1rem);flex-shrink:0}
 .search-btn:hover{color:var(--ink);border-color:var(--line2);background:var(--paper2)}
+/* Narrow desktops: drop the tagline so all tabs fit without scrolling */
+@media(max-width:1120px){.logo-sub{display:none}}
 
 /* ── Search overlay ── */
 #search-overlay{position:fixed;inset:0;background:rgba(28,24,20,.45);z-index:200;display:none;align-items:flex-start;justify-content:center;padding-top:10vh}
@@ -215,6 +217,12 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .pair-suggs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .sugg-pill{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--line);background:var(--paper2);color:var(--ink3);cursor:pointer;transition:all .12s}
 .sugg-pill:hover{border-color:var(--line2);color:var(--ink);background:var(--white)}
+.find-row{display:grid;grid-template-columns:82px 1fr;align-items:baseline}
+.find-row+.find-row{margin-top:6px}
+.find-row .sec-lbl,.find-row .pair-suggs{margin:0}
+.find-chip{font-family:var(--sans)}
+.find-chip.active,.find-chip.active:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+#find-count{margin:1.3rem 0 .5rem}
 .pair-results{padding:1.2rem 2rem;flex:1;overflow-y:auto}
 .pair-res-cards{display:flex;flex-direction:column;gap:7px}
 .pair-res-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:border-color .14s}
@@ -259,7 +267,6 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
   #map-panel{height:100vw;max-height:480px;border-right:none;border-bottom:1px solid var(--line)}
   #right-panel{overflow-y:auto;min-height:50vh}
   #site-header{padding:.6rem 1rem;gap:.6rem}
-  .logo-sub{display:none}
   .search-btn{width:36px;height:36px;margin-left:0}
   #search-overlay{padding-top:12px}
   #search-box{max-height:60vh}
@@ -269,6 +276,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
   .view{padding:1.4rem 1.2rem 2rem}
   .info-grid{grid-template-columns:1fr}
   .pair-hero,.pair-results{padding:1.2rem}
+  .find-chip{min-height:36px;padding:3px 8px}
   #region-nav{padding:.5rem 1rem}
   .rg-name{font-size:1.5rem}
   .welcome-heading{font-size:2rem}
@@ -331,6 +339,7 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
   </a>
   <nav class="header-nav">
     <button class="nav-tab active" id="tab-map"      onclick="switchTab('map')">Map</button>
+    <button class="nav-tab"        id="tab-find"     onclick="switchTab('find')">Find a wine</button>
     <button class="nav-tab"        id="tab-calendar" onclick="switchTab('calendar')">Vintages</button>
     <button class="nav-tab"        id="tab-pairings" onclick="switchTab('pairings')">Pairings</button>
     <button class="nav-tab"        id="tab-grapes"   onclick="switchTab('grapes')">Grapes</button>
@@ -368,7 +377,7 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
     <div class="view active" id="view-welcome">
       <p class="welcome-hint">Explore</p>
       <h1 class="welcome-heading">The wines<br>of France</h1>
-      <p class="welcome-sub">Click any region on the map to explore appellations, producers, tasting notes, and vintages. Use Grapes for varietal profiles, Vintages for the cross-region calendar, or Pairings to match a dish.</p>
+      <p class="welcome-sub">Click any region on the map to explore appellations, producers, tasting notes, and vintages. Use Find a wine to choose by taste. Use Grapes for varietal profiles, Vintages for the cross-region calendar, or Pairings to match a dish.</p>
       <div class="vine-div">&#10022;</div>
       <p class="welcome-hint">&#8592; Click a region to begin</p>
     </div>
@@ -381,6 +390,15 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
     <div class="view" id="view-grapes-index"></div>
     <div class="view" id="view-cellar"></div>
     <div class="view" id="view-vocabulary"></div>
+
+    <div class="view" id="view-find">
+      <p class="welcome-hint" style="margin-bottom:.3rem">Find a wine</p>
+      <h1 class="welcome-heading" style="font-size:1.9rem;margin-bottom:.6rem">Choose by taste</h1>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:1.1rem">Pick what you like. Each result opens the sub region that makes it.</p>
+      <div id="find-rows"></div>
+      <p id="find-count" aria-live="polite"></p>
+      <div id="find-results"></div>
+    </div>
 
     <div class="view" id="view-calendar">
       <p class="sec-lbl">Cross-region vintage guide</p>
@@ -680,13 +698,14 @@ function zoomMapToRegion(key, onDone) {
     .on('end', onDone);
 }
 
-function closeMobileDetail() {
+// onDone (optional) runs once the map is back at full size and the page scrolls again
+function closeMobileDetail(onDone) {
   document.body.classList.remove('detail-visible');
   setTimeout(() => {
     d3.select(mapSvg)
       .transition().duration(480).ease(d3.easeCubicInOut)
       .attr('viewBox', BASE_VIEWBOX)
-      .on('end', () => { document.body.classList.remove('mobile-zoomed'); mobileZoomed = false; });
+      .on('end', () => { document.body.classList.remove('mobile-zoomed'); mobileZoomed = false; if (onDone) onDone(); });
   }, 320);
 }
 
@@ -968,19 +987,25 @@ function revealPanel() {
 }
 
 function switchTab(tab) {
-  if (mobileZoomed && tab !== 'map') closeMobileDetail();
+  // The visitor may tap Map while the zoom is closing, so check the tab again before revealing
+  if (mobileZoomed && tab !== 'map') closeMobileDetail(() => { if (currentTab !== 'map') revealPanel(); });
   currentTab = tab;
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+tab)?.classList.add('active');
   if (tab==='map')      { if (currentRegion) selectRegion(currentRegion,false); else goHome(); scrollPageTop(); }
+  else if (tab==='find')     { navStack=[]; renderFindView(); showView('find'); }
   else if (tab==='calendar') { navStack=[]; showView('calendar'); }
   else if (tab==='pairings') { navStack=[]; showView('pairings'); }
   else if (tab==='grapes')   { navStack=[]; showView('grapes-index'); }
   else if (tab==='vocabulary') { navStack=[]; renderVocabularyView(); showView('vocabulary'); }
   else if (tab==='cellar')   { navStack=[]; renderCellarView(); showView('cellar'); }
+  if (tab!=='map') revealPanel(); // does nothing while the zoom is still closing
 }
 
 function goHome() {
+  currentTab='map';
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-map')?.classList.add('active');
   if (mobileZoomed) closeMobileDetail();
   navStack=[]; currentRegion=null;
   d3.selectAll('.wine-region').classed('active',false);
@@ -1256,6 +1281,104 @@ function renderSubregion(s, regionKey) {
   h+=`<p class="sub-foot">Price key: ${SUBREGION_PRICE_KEY}.</p>`;
   if (SUBREGION_SOURCES[regionKey]) h+=`<p class="sub-foot">${SUBREGION_SOURCES[regionKey]}</p>`;
   return h;
+}
+
+// ── Find a wine (filter by wine profile) ─────────────────────────────────────
+// Option: [label, lowest, highest]. Price levels count the € signs. show(wine) hides a row for some wine types.
+const FIND_ROWS = [
+  { key:'wine',      label:'Wine',    options:[['Red'],['White'],['Rosé'],['Sparkling'],['Sweet']] },
+  { key:'body',      label:'Body',    options:[['Light',1,2],['Medium',3,3],['Full',4,5]] },
+  { key:'acidity',   label:'Acidity', options:[['Soft',1,2],['Medium',3,3],['High',4,5]] },
+  { key:'tannin',    label:'Tannin',  options:[['Soft',0,2],['Medium',3,3],['Firm',4,5]], show:wine=>!wine||wine==='Red' },
+  { key:'sweetness', label:'Sweetness', options:[['Dry',1,1],['Off dry',2,3],['Sweet',4,5]], show:wine=>wine!=='Sweet' },
+  { key:'oak',       label:'Oak',     options:[['Little or none',1,2],['Some',3,3],['Marked',4,5]] },
+  { key:'price',     label:'Price', options:[['Under 20 EUR',1,1],['20 to 40 EUR',2,2],['40 to 80 EUR',3,3],['Over 80 EUR',4,4]] }
+];
+let findChoices = {}; // row key → index of the chosen option
+
+function findChosen(row) { return row.options[findChoices[row.key]]; }
+
+function findRowsShown() {
+  const wine = findChosen(FIND_ROWS[0])?.[0];
+  return FIND_ROWS.filter(row => !row.show || row.show(wine));
+}
+
+function wineTypeOf(p) {
+  const style = p.style.toLowerCase();
+  if (style.includes('sparkling')) return 'Sparkling';
+  if (style.includes('rosé')) return 'Rosé';
+  if (p.sweetness >= 4) return 'Sweet';
+  return p.tannin > 0 ? 'Red' : 'White';
+}
+
+// Points (or price levels) by which a profile lies outside the choices, 0 = fits them all
+function findDistance(sub, p) {
+  return FIND_ROWS.slice(1).reduce((sum, row) => {
+    const choice = findChosen(row);
+    if (!choice) return sum;
+    const [, min, max] = choice;
+    const levels = row.key==='price' ? sub.price.split(' to ').map(s=>s.length) : [p[row.key]];
+    return sum + Math.max(min-levels[levels.length-1], levels[0]-max, 0);
+  }, 0);
+}
+
+function toggleFindChoice(key, i) {
+  if (findChoices[key] === i) delete findChoices[key];
+  else findChoices[key] = i;
+  const shown = findRowsShown().map(row => row.key);
+  Object.keys(findChoices).forEach(k => { if (!shown.includes(k)) delete findChoices[k]; });
+  renderFindView();
+  document.getElementById(`find-${key}-${i}`)?.focus({preventScroll:true});
+}
+
+function clearFindChoices() {
+  findChoices = {};
+  renderFindView();
+}
+
+function findCardHtml({region, sub, p}) {
+  const scores = Object.entries(PROFILE_AXES).filter(([key]) => p[key]).map(([key,label]) => `${label} ${p[key]}`).join(' · ');
+  return `<div class="prod-card" onclick="selectSubregion('${sub.id}')"><div class="pair-res-sw" style="background:${REGION_COLORS[region]}"></div><div class="prod-card-body"><div class="prod-card-name">${sub.name}</div><div class="prod-card-meta">${TERROIR.regions[region].name} · ${p.style} · ${p.grape}</div><div class="prod-card-meta">${sub.price} · ${scores}</div><div class="prod-card-meta">${p.aromas}</div></div><div class="prod-arrow">›</div></div>`;
+}
+
+function renderFindView() {
+  const anyChosen = Object.keys(findChoices).length > 0;
+  let h = '';
+  findRowsShown().forEach(row => {
+    h += `<div class="find-row"><p class="sec-lbl">${row.label}</p><div class="pair-suggs" role="group" aria-label="${row.label}">`;
+    row.options.forEach(([label], i) => {
+      const active = findChoices[row.key] === i;
+      h += `<button class="sugg-pill find-chip${active?' active':''}" id="find-${row.key}-${i}" aria-pressed="${active}" onclick="toggleFindChoice('${row.key}',${i})">${label}</button>`;
+    });
+    h += `</div></div>`;
+  });
+  if (anyChosen) h += `<div style="margin-top:1rem"><span class="quiz-link" onclick="clearFindChoices()">Clear choices</span></div>`;
+  document.getElementById('find-rows').innerHTML = h;
+
+  let message = 'Choose at least one point above to see matching wines.', isCount = false, cards = [];
+  if (anyChosen) {
+    const wine = findChosen(FIND_ROWS[0])?.[0];
+    const ranked = Object.entries(SUBREGIONS)
+      .flatMap(([region, subs]) => subs.flatMap(sub => sub.profiles.map(p => ({region, sub, p, distance:findDistance(sub, p)}))))
+      .filter(x => !wine || wineTypeOf(x.p) === wine)
+      .sort((a,b) => a.distance - b.distance); // stable, so ties keep data order
+    cards = ranked.filter(x => x.distance === 0);
+    isCount = cards.length > 0;
+    message = `${cards.length} ${cards.length===1?'match':'matches'}`;
+    if (!isCount) {
+      cards = ranked.slice(0,5);
+      message = 'No wine matches every choice. These come closest:';
+    }
+  }
+  // The count element itself stays in the page, so screen readers announce the new text
+  const count = document.getElementById('find-count');
+  count.className = isCount ? 'sec-lbl' : 'sub-text';
+  count.textContent = message;
+
+  h = cards.length ? `<div class="prod-cards">${cards.map(findCardHtml).join('')}</div>` : '';
+  h += `<div class="tip-box" style="border-left-color:var(--ink3)">${SUBREGION_NOTE}</div>`;
+  h += `<p class="sub-foot">Price key: ${SUBREGION_PRICE_KEY}.</p>`;
+  document.getElementById('find-results').innerHTML = h;
 }
 
 // ── Appellation ───────────────────────────────────────────────────────────────
@@ -1784,11 +1907,13 @@ function searchKey(s) {
   return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s\-'‘’]+/g,' ');
 }
 
+const SEARCH_FIND_LINE = `Not sure of the name? <span class="sub-link" onclick="closeSearch();switchTab('find')">Find a wine by taste</span>.`;
+
 function runSearch(qRaw) {
   const q = searchKey(qRaw).trim();
   const results = document.getElementById('search-results');
   if (!q) {
-    results.innerHTML = `<div class="sr-hint">Search by name — try a region, an appellation like "Pauillac", a producer, or a grape like "Chenin".<br><br>Tip: press <strong>/</strong> anytime to search.</div>`;
+    results.innerHTML = `<div class="sr-hint">Search by name — try a region, an appellation like "Pauillac", a producer, or a grape like "Chenin".<br>${SEARCH_FIND_LINE}<br><br>Tip: press <strong>/</strong> anytime to search.</div>`;
     return;
   }
 
@@ -1800,7 +1925,7 @@ function runSearch(qRaw) {
   const grapes = Object.values(TERROIR.grapes).filter(g => searchKey(g.name).includes(q)).slice(0,6);
 
   const total = regions.length + subregions.length + appellations.length + producers.length + grapes.length;
-  if (!total) { results.innerHTML = `<div class="sr-empty">No matches for "${qRaw}".</div>`; return; }
+  if (!total) { results.innerHTML = `<div class="sr-empty">No matches for "${qRaw}".<br><br>${SEARCH_FIND_LINE}</div>`; return; }
 
   let h = '';
   if (regions.length) {
