@@ -221,8 +221,8 @@ const TERROIR = {
       color: "#558818",
       lon: -0.3, lat: 43.9,
       summary: "France's most varied region in terms of grape varieties — many found nowhere else on earth. Malbec (original home: Cahors), Tannat (Madiran), Petit Manseng (Jurançon), Négrette (Fronton).",
-      climate: "Atlantic-influenced in the west (Bergerac, Marmandais), becoming more continental inland (Cahors, Gaillac). Jurançon and Irouléguy are influenced by the Pyrenees — cool nights, warm days.",
-      soils: "Cahors: Kimmeridgian limestone on the causses plateau, with alluvial terraces. Madiran: clay, gravel, limestone. Jurançon: steep schist and clay slopes in the Pyrenean foothills.",
+      climate: "Atlantic-influenced in the west (Bergerac, Marmandais), becoming more continental inland (Cahors), with Mediterranean influence in Gaillac. Jurançon and Irouléguy are influenced by the Pyrenees — cool nights, warm days.",
+      soils: "Cahors: Kimmeridgian limestone on the causses plateau, with alluvial terraces. Madiran: clay, gravel, limestone. Jurançon: steep slopes of clay and pebbles in the Pyrenean foothills.",
       grapes: ["malbec", "tannat", "petit_manseng", "gros_manseng", "negrette", "fer_servadou", "cabernet_franc", "duras"],
       appellations: ["cahors", "madiran", "jurançon", "bergerac", "pecharmant", "monbazillac", "irouleguy", "gaillac", "fronton", "marcillac", "pacherenc"],
       pairings: ["cassoulet", "confit de canard", "roquefort", "charcuterie basque", "garbure", "magret", "black pig"],
@@ -241,7 +241,7 @@ const TERROIR = {
       style: "Alpine · Oxidative",
       color: "#2878c8",
       lon: 6.1, lat: 46.9,
-      summary: "Two small, dramatically different Alpine regions. Jura: limestone slopes producing oxidative Vin Jaune from Savagnin, plus Trousseau and Poulsard. Savoie: steep glacier-carved terraces with Jacquère and Altesse.",
+      summary: "Three small, very different regions. Jura: limestone slopes producing oxidative Vin Jaune from Savagnin, plus Trousseau and Poulsard. Savoie: steep glacier-carved terraces with Jacquère and Altesse. Bugey: best known for Cerdon, a sparkling rosé.",
       climate: "Jura: continental, cold winters, warm summers. The plateau's altitude (250–500m) gives freshness. Savoie: Alpine, very cold winters, warm summers. High altitude sites (up to 700m) produce France's most mineral whites.",
       soils: "Jura: blue and grey marl, limestone, lias. The blue marl of Poulsard vineyards is unique in France. Savoie: glacial moraines, limestone, schist — often very steep and terraced.",
       grapes: ["savagnin", "chardonnay", "poulsard", "trousseau", "pinot_noir", "jacquere", "altesse", "mondeuse"],
@@ -2001,6 +2001,171 @@ const SUBREGIONS = {
       similar:[{id:'beaumes_de_venise',why:'lighter fortified wine from Muscat'},{id:'macvin',why:'sweet fortified wine from the Jura'}],
       appellations:['banyuls','rivesaltes','maury']
     }
+  ],
+  sw: [
+    {
+      id:'bergerac_dordogne', name:'Bergerac & Dordogne', wines:'Red, white, rosé and sweet white',
+      tagline:'The grapes of Bordeaux at friendlier prices.',
+      summary:'The vineyards around Bergerac, just east of Bordeaux and planted with the same grapes. Bergerac covers simple reds, rosés and dry whites. Pécharmant is the most serious red, from gravel and clay over a hard, iron rich layer called tran. Monbazillac makes sweet wine from grapes with noble rot, on slopes that mostly face north towards the Dordogne, where autumn mist helps the rot to develop.',
+      climate:'Oceanic, a little warmer and drier in summer than Bordeaux.',
+      soils:'Clay and limestone, gravel and sand, iron rich clay in Pécharmant.',
+      hectares:'~7,700 ha', grandsCrus:'None',
+      grapes:'Merlot, Cabernet Franc, Cabernet Sauvignon, Sémillon, Sauvignon Blanc, Muscadelle',
+      villages:'Bergerac, Creysse, Lembras, Monbazillac, Pomport',
+      profiles:[
+        {style:'Red (Bergerac)', grape:'Merlot led blend', body:3, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Plum, blackcurrant, cedar, a hint of herbs'},
+        {style:'Dry white', grape:'Sauvignon Blanc and Sémillon', body:2, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Grapefruit, gooseberry, white flowers'},
+        {style:'Sweet white', grape:'Sémillon led blend (Monbazillac)', body:4, acidity:3, tannin:0, sweetness:5, oak:2, aromas:'Honey, apricot, acacia, candied orange'}
+      ],
+      choose:'You like Bordeaux and want to pay less, or need a sweet wine for a special dinner.',
+      pairings:['duck confit','roast beef','foie gras','blue cheese'],
+      ageing:'Bergerac 2 to 8 years, Pécharmant 4 to 15 years, Monbazillac 3 to 30 years', price:'€ to €€',
+      similar:[{id:'saint_emilion',why:'the same grapes with more depth and a higher price'},{id:'sauternes',why:'richer and more expensive than Monbazillac'}],
+      appellations:['bergerac','pecharmant','monbazillac']
+    },
+    {
+      id:'lot_aveyron', name:'Lot & Aveyron', wines:'Red',
+      tagline:'Dark Malbec from Cahors and light, peppery Marcillac.',
+      summary:'Two inland reds with little in common. Cahors is the French home of Malbec, with at least 70% in the blend. Wines from the river terraces are softer, those from the limestone plateau are firmer and last longer. Marcillac is a small area near Rodez on red soils called rougiers. Its Fer Servadou grape gives light reds with pepper and red fruit.',
+      climate:'Between oceanic and continental, warm days and cool nights.',
+      soils:'River terraces and limestone plateau in Cahors, red clay and sandstone rich in iron in Marcillac.',
+      hectares:'~3,200 ha', grandsCrus:'None',
+      grapes:'Malbec, Merlot, Tannat, Fer Servadou',
+      villages:'Cahors, Puy-l’Évêque, Prayssac, Luzech, Marcillac-Vallon',
+      profiles:[
+        {style:'Cahors', grape:'Malbec led blend', body:4, acidity:3, tannin:4, sweetness:1, oak:3, aromas:'Blackberry, plum, violet, liquorice; truffle and tobacco with age'},
+        {style:'Marcillac', grape:'Fer Servadou', body:2, acidity:4, tannin:2, sweetness:1, oak:1, aromas:'Raspberry, blackcurrant, pepper, a hint of iron'}
+      ],
+      choose:'You want a dark red for a rich dish, or a light, spicy one for charcuterie.',
+      pairings:['duck confit','cassoulet','grilled beef','aligot with sausage'],
+      ageing:'Cahors 5 to 15 years, the best 25 years, Marcillac 2 to 6 years', price:'€ to €€',
+      similar:[{id:'saint_estephe',why:'even firmer, from Cabernet Sauvignon'},{id:'chinon',why:'for Marcillac fans, fresh and herbal'}],
+      appellations:['cahors','marcillac']
+    },
+    {
+      id:'toulouse_tarn', name:'Toulouse & Tarn', wines:'Red, rosé, white and sparkling',
+      tagline:'Rare local grapes and wines for every day.',
+      summary:'The vineyards closest to Toulouse. Fronton is built on Négrette, a grape hardly grown elsewhere, which gives supple reds and rosés that smell of violet. Gaillac on the Tarn is one of the oldest wine areas in France and makes almost every style, from peppery reds to dry, sweet and sparkling whites from local grapes such as Mauzac and Len de l’El.',
+      climate:'Oceanic with Mediterranean influence, dry and windy in autumn.',
+      soils:'Gravel, sand and silt terraces, with clay and limestone hills in Gaillac.',
+      hectares:'~3,000 ha', grandsCrus:'None',
+      grapes:'Négrette, Duras, Braucol (Fer Servadou), Syrah, Mauzac, Len de l’El',
+      villages:'Fronton, Villaudric, Gaillac, Cordes-sur-Ciel, Cahuzac-sur-Vère',
+      profiles:[
+        {style:'Fronton red', grape:'Négrette led blend', body:3, acidity:3, tannin:2, sweetness:1, oak:1, aromas:'Violet, blackcurrant, liquorice, pepper'},
+        {style:'Gaillac red', grape:'Duras, Braucol and Syrah', body:3, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Red and black berries, pepper, spice'},
+        {style:'Gaillac dry white', grape:'Mauzac and Len de l’El', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Apple, pear, citrus, white flowers'}
+      ],
+      choose:'You are curious about grapes you have never tried and want to spend little.',
+      pairings:['charcuterie','Toulouse sausage','roast pork','goat cheese'],
+      ageing:'1 to 6 years, the best Gaillac reds up to 10 years', price:'€',
+      similar:[{id:'saint_joseph',why:'pepper and violet from Syrah, more depth'},{id:'fleurie',why:'floral and supple, from Gamay'}],
+      appellations:['gaillac','fronton']
+    },
+    {
+      id:'gascony', name:'Gascony', wines:'Red, dry and sweet white',
+      tagline:'Tannat at its most powerful, and lively whites from the same hills.',
+      summary:'The hills north of Pau, where one area carries two names. Madiran is the red, with at least 60% Tannat, a grape rich in tannin and colour. It needs time or a rich dish, although modern examples are softer. Pacherenc du Vic-Bilh is the white, made from Petit Manseng, Gros Manseng and Petit Courbu, either dry or sweet from grapes picked late.',
+      climate:'Oceanic, wet in spring, with warm and dry autumns.',
+      soils:'Clay and limestone slopes, gravel and pebbles on the ridges.',
+      hectares:'~1,240 ha', grandsCrus:'None',
+      grapes:'Tannat, Cabernet Franc, Cabernet Sauvignon, Petit Manseng, Gros Manseng, Petit Courbu',
+      villages:'Madiran, Maumusson-Laguian, Viella, Crouseilles, Aydie',
+      profiles:[
+        {style:'Red', grape:'Tannat led blend (Madiran)', body:5, acidity:4, tannin:5, sweetness:1, oak:4, aromas:'Blackberry, blackcurrant, liquorice, cocoa, spice'},
+        {style:'Dry white', grape:'Manseng and Courbu (Pacherenc)', body:3, acidity:4, tannin:0, sweetness:1, oak:2, aromas:'Grapefruit, pineapple, white peach'},
+        {style:'Sweet white', grape:'Petit Manseng led blend (Pacherenc)', body:4, acidity:4, tannin:0, sweetness:4, oak:3, aromas:'Candied citrus, mango, honey, spice'}
+      ],
+      choose:'You want a powerful red for duck or a steak, and like firm tannins.',
+      pairings:['duck breast','cassoulet','rib steak','foie gras'],
+      ageing:'Madiran 5 to 20 years, dry Pacherenc 2 to 6 years, sweet Pacherenc 5 to 20 years', price:'€ to €€',
+      similar:[{id:'pauillac',why:'equally firm, more elegant and more expensive'},{id:'bandol',why:'powerful red from the Mediterranean'}],
+      appellations:['madiran','pacherenc']
+    },
+    {
+      id:'pyrenees', name:'Pyrenees', wines:'Dry and sweet white, red and rosé',
+      tagline:'Bright Jurançon whites and the only appellation of the French Basque Country.',
+      summary:'Steep vineyards at the foot of the mountains. Jurançon, south of Pau, makes white wine only. Warm autumn wind dries the grapes on the vine, so the sweet wines are rich but keep a strong acidity. The dry version is Jurançon Sec. Irouléguy lies in the Basque Country and makes mostly red from Tannat and Cabernet Franc, with some rosé and white.',
+      climate:'Oceanic and rainy, helped in autumn by the warm south wind.',
+      soils:'Clay with rounded pebbles in Jurançon, red sandstone, limestone and ophite in Irouléguy.',
+      hectares:'~1,630 ha', grandsCrus:'None',
+      grapes:'Petit Manseng, Gros Manseng, Courbu, Tannat, Cabernet Franc, Cabernet Sauvignon',
+      villages:'Jurançon, Monein, Gan, Lasseube, Saint-Étienne-de-Baïgorry, Irouléguy',
+      profiles:[
+        {style:'Dry white', grape:'Gros Manseng led blend (Jurançon Sec)', body:3, acidity:5, tannin:0, sweetness:1, oak:2, aromas:'Grapefruit, passion fruit, white flowers'},
+        {style:'Sweet white', grape:'Petit Manseng (Jurançon)', body:4, acidity:5, tannin:0, sweetness:4, oak:3, aromas:'Pineapple, mango, honey, candied lemon, cinnamon'},
+        {style:'Red', grape:'Tannat and Cabernet Franc (Irouléguy)', body:4, acidity:4, tannin:4, sweetness:1, oak:2, aromas:'Dark berries, spice, violet, earth'}
+      ],
+      choose:'You find most sweet wines too heavy and want one that stays fresh.',
+      pairings:['foie gras','sheep cheese such as Ossau-Iraty','spicy food','roast lamb'],
+      ageing:'Jurançon Sec 3 to 8 years, sweet Jurançon 5 to 30 years, Irouléguy red 5 to 10 years', price:'€€',
+      similar:[{id:'vouvray',why:'dry to sweet with high acidity, from Chenin'},{id:'sauternes',why:'sweeter and heavier, with noble rot'}],
+      appellations:['jurançon','irouleguy']
+    }
+  ],
+  jura: [
+    {
+      id:'jura_vineyards', name:'Jura', wines:'White, red, rosé, sparkling, vin jaune and sweet wine',
+      tagline:'A small region with unusual wines, from nutty vin jaune to pale reds.',
+      summary:'A narrow strip of vineyards between Burgundy and Switzerland. The whites come in two styles, so read the label or ask. “Ouillé” wines are fresh and fruity because the barrels are kept full. “Sous voile” wines age under a layer of yeast and taste of walnut and curry. Vin jaune is the most famous of these, aged for at least six years and three months. The reds from Poulsard and Trousseau are light in colour. Crémant is about a quarter of production.',
+      climate:'Continental, with cold winters and plenty of rain.',
+      soils:'Grey and blue marl and clay, with limestone scree.',
+      hectares:'~2,000 ha', grandsCrus:'No grands crus. Château-Chalon is the most famous name for vin jaune',
+      grapes:'Chardonnay, Savagnin, Poulsard, Trousseau, Pinot Noir',
+      villages:'Arbois, Pupillin, Château-Chalon, L’Étoile, Voiteur, Poligny',
+      profiles:[
+        {style:'Fresh white (ouillé)', grape:'Chardonnay or Savagnin', body:3, acidity:4, tannin:0, sweetness:1, oak:2, aromas:'Lemon, apple, white flowers, flint'},
+        {style:'Vin jaune', grape:'Savagnin', body:4, acidity:5, tannin:0, sweetness:1, oak:3, aromas:'Walnut, curry, dried fruit, green apple'},
+        {style:'Red', grape:'Poulsard or Trousseau', body:2, acidity:4, tannin:2, sweetness:1, oak:1, aromas:'Redcurrant, wild strawberry, spice, forest floor'},
+        {style:'Sweet (vin de paille)', grape:'Dried Chardonnay, Savagnin and Poulsard', body:5, acidity:4, tannin:0, sweetness:5, oak:3, aromas:'Candied fruit, prune, honey, caramel'}
+      ],
+      choose:'You want something different, or the classic partner for old Comté.',
+      pairings:['Comté cheese','chicken with morels and cream','trout','walnuts'],
+      ageing:'Reds and fresh whites 2 to 10 years, vin de paille 10 to 30 years, vin jaune 10 to 50 years', price:'€ to €€€',
+      similar:[{id:'meursault',why:'fuller Chardonnay from Burgundy, without the nutty yeast style'},{id:'vouvray',why:'white with high acidity, also dry, sweet and sparkling'}],
+      appellations:['arbois','cotes_du_jura','chateau_chalon','letoile'],
+      shared:['vin_jaune','vin_de_paille','macvin','cremant_du_jura']
+    },
+    {
+      id:'savoie_vineyards', name:'Savoie', wines:'Mostly white',
+      tagline:'Light Alpine whites and peppery Mondeuse.',
+      summary:'Scattered vineyards at the foot of the Alps, from Lake Geneva to the south of Chambéry. About 70% of the wine is white. Jacquère, the most planted grape, gives light and very fresh wines, for example Apremont and Abymes. Altesse, the grape of Roussette de Savoie, is fuller and can age. Roussanne makes rich Chignin-Bergeron. The best reds come from Mondeuse, for example in Arbin.',
+      climate:'Alpine and continental, softened by the lakes and sunny slopes.',
+      soils:'Limestone scree, glacial moraine and marl.',
+      hectares:'~2,000 ha', grandsCrus:'No grands crus, but named areas such as Apremont and Arbin',
+      grapes:'Jacquère, Altesse, Roussanne, Chasselas, Mondeuse, Gamay',
+      villages:'Apremont, Chignin, Arbin, Jongieux, Frangy, Douvaine, Seyssel',
+      profiles:[
+        {style:'Light white', grape:'Jacquère', body:1, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Lemon, green apple, white flowers, wet stone'},
+        {style:'Fuller white', grape:'Altesse or Roussanne', body:3, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Pear, honey, almond, apricot'},
+        {style:'Red', grape:'Mondeuse', body:3, acidity:4, tannin:3, sweetness:1, oak:2, aromas:'Black pepper, violet, blackberry'}
+      ],
+      choose:'You are making fondue or want a very light, low alcohol white.',
+      pairings:['fondue','raclette','lake fish','cured ham'],
+      ageing:'Jacquère and Crépy 1 to 2 years, Roussette 3 to 10 years, Mondeuse 3 to 10 years', price:'€ to €€',
+      similar:[{id:'muscadet',why:'equally light and dry, from the Atlantic'},{id:'crozes_hermitage',why:'peppery red from Syrah, for Mondeuse fans'}],
+      appellations:['vin_de_savoie','roussette_de_savoie','crepy','seyssel']
+    },
+    {
+      id:'bugey_hills', name:'Bugey', wines:'Sparkling, white, red and rosé',
+      tagline:'Best known for Cerdon, a lightly sweet sparkling rosé.',
+      summary:'Small, scattered vineyards between Lyon, the Jura and Savoie. More than half of the wine is sparkling. The speciality is Cerdon, a sparkling rosé from Gamay and Poulsard made by the ancestral method: the first fermentation continues in the bottle and stops before all the sugar is used, so the wine stays low in alcohol and slightly sweet. There are also fresh whites, mostly Chardonnay, and light reds, with a peppery one from Mondeuse.',
+      climate:'Between continental and Alpine, with cool nights.',
+      soils:'Limestone, scree and marl.',
+      hectares:'~410 ha', grandsCrus:'None',
+      grapes:'Gamay, Poulsard, Chardonnay, Altesse, Pinot Noir, Mondeuse',
+      villages:'Cerdon, Belley, Montagnieu, Vongnes, Cheignieu-la-Balme',
+      profiles:[
+        {style:'Sparkling rosé (Cerdon)', grape:'Gamay and Poulsard', body:1, acidity:4, tannin:0, sweetness:3, oak:1, aromas:'Raspberry, strawberry, redcurrant'},
+        {style:'White', grape:'Chardonnay led', body:2, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Citrus, apple, white flowers'},
+        {style:'Red', grape:'Pinot Noir, Gamay or Mondeuse', body:2, acidity:4, tannin:2, sweetness:1, oak:1, aromas:'Cherry, raspberry, pepper'}
+      ],
+      choose:'You want a cheerful, light sparkling wine for an aperitif or a fruit dessert.',
+      pairings:['strawberry tart','brunch','charcuterie','lake fish'],
+      ageing:'Cerdon within 1 to 2 years, whites 1 to 4 years, the best reds 5 to 10 years', price:'€',
+      similar:[{id:'cremant_de_loire',why:'drier sparkling wine with more structure'},{id:'beaujolais_aoc',why:'light Gamay without bubbles'}],
+      appellations:['bugey']
+    }
   ]
 };
 
@@ -2014,5 +2179,7 @@ const SUBREGION_SOURCES = {
   loire: 'Sources: InterLoire, Centre Loire wine council (BIVC), INAO, the regional agriculture office (DRAAF) and wine guides, rewritten in our own words.',
   beaujolais: 'Sources: Inter Beaujolais, 2024 harvest declarations and wine guides, rewritten in our own words.',
   provence: 'Sources: Vins de Provence wine council (CIVP), 2024 harvest declarations and wine guides, rewritten in our own words.',
-  languedoc: 'Sources: Languedoc wine council (CIVL), Roussillon wine council (CIVR), 2024 harvest declarations and wine guides, rewritten in our own words.'
+  languedoc: 'Sources: Languedoc wine council (CIVL), Roussillon wine council (CIVR), 2024 harvest declarations and wine guides, rewritten in our own words.',
+  sw: 'Sources: INAO, South West growers’ associations, harvest declarations 2022 to 2024 and wine guides, rewritten in our own words.',
+  jura: 'Sources: INAO, French agricultural statistics 2024, Jura, Savoie and Bugey growers’ associations and wine guides, rewritten in our own words.'
 };
