@@ -288,7 +288,7 @@ const TERROIR = {
       farming: "Lutte raisonnée",
       founded: 1944,
       winemaker: "Rodolphe Péters",
-      bio: "Based in Le Mesnil-sur-Oger — arguably the world's greatest Chardonnay terroir — Pierre Péters crafts blanc de blancs of crystalline purity. The Péters family has farmed here since 1919; Rodolphe now leads. The house style is mineral, saline, austere in youth but revelatory with age. Their single-vineyard 'Clos du Mesnil' parcels are among Champagne's most coveted.",
+      bio: "Based in Le Mesnil-sur-Oger — arguably the world's greatest Chardonnay terroir — Pierre Péters crafts blanc de blancs of crystalline purity. The Péters family has farmed here since 1919; Rodolphe now leads. The house style is mineral, saline, austere in youth but revelatory with age. Their single-vineyard Les Chétillons, from parcels in Le Mesnil, is among Champagne's most coveted.",
       hectares: 19,
       price_tier: "€€€",
       wines: [
@@ -342,12 +342,12 @@ const TERROIR = {
       farming: "Organic",
       founded: 1889,
       winemaker: "Aurélien Laherte",
-      bio: "Aurélien Laherte represents the new wave of Champagne — all seven permitted varieties used (including the rare Arbane, Petit Meslier, and Pinot de Juillet), organic farming, and zero-sulphur experiments. Based in Chavot, he produces some of Champagne's most distinctive wines, particularly the 'Les 7' which showcases all seven varieties together.",
+      bio: "Aurélien Laherte represents the new wave of Champagne — seven of the nine permitted varieties used (including the rare Arbane, Petit Meslier, Pinot Blanc and Pinot Gris), organic farming, and zero-sulphur experiments. Based in Chavot, he produces some of Champagne's most distinctive wines, particularly the 'Les 7' which showcases all seven together.",
       hectares: 14,
       price_tier: "€€",
       wines: [
         { name: "Ultradition", grapes: ["Multiple varieties"], notes: "Off-dry, approachable, herbal and fruity. Gateway Laherte.", drinking: "Now–2028", price: "€40–55" },
-        { name: "Les 7", grapes: ["All 7 permitted Champagne varieties"], notes: "Unique. Complex herbs, flowers, orchard fruit. Deeply intellectual.", drinking: "Now–2035", price: "€80–100" }
+        { name: "Les 7", grapes: ["Chardonnay", "Pinot Meunier", "Pinot Blanc", "Petit Meslier", "Pinot Noir", "Pinot Gris", "Arbane"], notes: "Unique. Complex herbs, flowers, orchard fruit. Deeply intellectual.", drinking: "Now–2035", price: "€80–100" }
       ]
     },
 
@@ -359,7 +359,7 @@ const TERROIR = {
       type: "Estate",
       farming: "Biodynamic",
       founded: 1928,
-      winemaker: "Noël Pinguet → now Nathalie Rocher",
+      winemaker: "Benjamin Joliveau (estate run by Sarah Hwang)",
       bio: "The definitive Vouvray estate, producing Chenin Blanc in all styles — sec, demi-sec, moelleux, pétillant, pétillant naturel — across three legendary single-vineyard sites: Le Haut-Lieu, Le Mont, and Clos du Bourg. Gaston Huet converted to biodynamics in 1988. These are among the longest-lived white wines on earth; the 1947 is still drinking magnificently.",
       hectares: 35,
       price_tier: "€€",
@@ -450,12 +450,12 @@ const TERROIR = {
       type: "Domaine",
       farming: "Organic",
       founded: 1992,
-      winemaker: "Laurent Vaillé",
-      bio: "One of France's most mythologised estates. Laurent Vaillé, a former student of Gérard Chave (Hermitage) and René Engel (Burgundy), chose to classify his wine as simple Vin de France — not AOC — to avoid restrictions on varieties. The result is a Syrah/Mourvèdre/Cabernet Franc blend of northern-Rhône quality at Languedoc prices. Allocation only; long waiting list.",
+      winemaker: "Bernard Vaillé manages the estate (founder Laurent Vaillé died in 2021)",
+      bio: "One of France's most mythologised estates. Founder Laurent Vaillé, a former student of Gérard Chave (Hermitage) and René Engel (Burgundy), chose to classify his wine as IGP Pays d'Hérault, not AOC, to avoid restrictions on varieties. The result is a Syrah and Mourvèdre blend (with a little Cabernet Sauvignon and Counoise in 2021) of northern-Rhône quality at Languedoc prices. Allocation only; long waiting list. Laurent died in 2021 and his brother Bernard now manages the estate.",
       hectares: 15,
       price_tier: "€€€",
       wines: [
-        { name: "Rouge", grapes: ["Syrah 50%", "Mourvèdre 30%", "Cabernet Franc 20%"], notes: "Violet, olive, graphite, wild herbs. One of France's most complete reds.", drinking: "2028–2055", price: "€80–120" },
+        { name: "Rouge", grapes: ["Syrah 40%", "Mourvèdre 40%", "Cabernet Sauvignon 10%", "Counoise 10% (2021 vintage)"], notes: "Violet, olive, graphite, wild herbs. One of France's most complete reds.", drinking: "2028–2055", price: "€80–120" },
         { name: "Blanc", grapes: ["Roussanne 60%", "Marsanne 25%", "Chardonnay 15%"], notes: "Beeswax, yellow flowers, extraordinary density. Ages magnificently.", drinking: "2026–2045", price: "€80–110" }
       ]
     },
@@ -489,7 +489,7 @@ const TERROIR = {
       origin: "Burgundy, France",
       parent_grapes: ["Pinot Noir", "Gouais Blanc"],
       synonyms: ["Beaunois (Chablis)", "Morillon (Austria)", "Pinot Chardonnay (misnomer)"],
-      character: "Chardonnay is the world's most planted white grape — and the most malleable. In cool climates (Chablis, Champagne) it produces razor-sharp acidity, saline minerality, and green apple. In temperate climates (Côte de Beaune) it adds texture, hazelnut, and cream. Oak amplifies its natural affinity for butter and vanilla. Its neutrality makes it a vehicle for terroir above almost any other grape.",
+      character: "Chardonnay is among the world's most planted white grapes, and the most malleable. In cool climates (Chablis, Champagne) it produces razor-sharp acidity, saline minerality, and green apple. In temperate climates (Côte de Beaune) it adds texture, hazelnut, and cream. Oak amplifies its natural affinity for butter and vanilla. Its neutrality makes it a vehicle for terroir above almost any other grape.",
       food_affinities: ["Lobster", "Roast chicken with cream sauce", "Veal", "Ripe soft cheeses", "Risotto", "Scallops", "Pasta with truffle"],
       global_presence: "Burgundy (France), Champagne (France), Chablis (France), California, Australia (Yarra Valley, Adelaide Hills), Burgundy-style in New Zealand, South Africa, Chile",
       regional_expression: {
@@ -661,7 +661,7 @@ const TERROIR = {
       id: "merlot", name: "Merlot", color: "red",
       origin: "Bordeaux, France",
       synonyms: ["Bigney (some old Bordeaux references)"],
-      character: "The world's most-planted red grape, and Bordeaux's most important by volume. Merlot ripens early, producing softer tannins, higher alcohol, and plummy, approachable wines. On the clay soils of Pomerol and Saint-Emilion it reaches extraordinary complexity. At its best: plum, chocolate, mocha, and velvety texture.",
+      character: "The world's second most planted red wine grape after Cabernet Sauvignon, and Bordeaux's most important by volume. Merlot ripens early, producing softer tannins, higher alcohol, and plummy, approachable wines. On the clay soils of Pomerol and Saint-Emilion it reaches extraordinary complexity. At its best: plum, chocolate, mocha, and velvety texture.",
       food_affinities: ["Duck confit", "Lamb", "Mushroom risotto", "Soft-rind cheeses", "Beef stew", "Pasta with meat sauce"],
       global_presence: "Bordeaux Right Bank (France), California, Chile (Colchagua), Washington State, Italy (Super Tuscans)",
       regional_expression: {
