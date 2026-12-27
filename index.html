@@ -1465,7 +1465,7 @@ function renderProducer(p) {
     });
     h+=`</div>`;
   }
-  const priceNote=p.sources?.length?'Prices are shop offers including tax, seen in December 2026 for the vintage shown.':'Prices are indicative retail (Paris/online, 2024–25).';
+  const priceNote=p.sources?.length?'Prices are offers seen in December 2026 for the vintage shown. Shop prices include tax, auction prices exclude fees.':'Prices are indicative retail (Paris/online, 2024–25).';
   h+=`<div class="tip-box" style="border-left-color:${rc};margin-top:1.2rem">${priceNote} Drinking windows assume 12–14°C, 70% humidity storage.</div>`;
   if (p.sources?.length) {
     const links=p.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" style="color:inherit">${s.name}</a>`).join(', ');

@@ -720,6 +720,249 @@ const TERROIR = {
         { name: "Vinothèque de Bordeaux", url: "https://vinotheque-bordeaux.com/bordeaux/15194-124846-chateau-thieuley.html" }
       ],
       unverified: "the drinking window of Château Thieuley Blanc"
+    },
+
+    allemand: {
+      id: "allemand",
+      name: "Domaine Thierry Allemand",
+      region: "rhone",
+      village: "Cornas",
+      type: "Domaine",
+      farming: "No herbicides, not certified",
+      founded: 1981,
+      winemaker: "Thierry Allemand, with his son Théo",
+      bio: "Thierry Allemand, an electrician without a wine background, bought an abandoned plot in Cornas in 1981 and rebuilt its steep granite terraces by hand. He learned the work at Robert Michel's cellar. The vineyard remains tiny, and sources give between 3.4 and 5 hectares. Whole bunches ferment with native yeasts and very little sulphur, and the wines age for about two years in used oak. They are among the most sought after wines of the Rhône.",
+      hectares: "3.4 to 5",
+      price_tier: "€€€€",
+      wines: [
+        { name: "Cornas Chaillot", grapes: ["Syrah 100%"], notes: "From the younger vines. When mature, it shows more fruit and vibrancy than Reynard.", drinking: "2028–2040", price: "€140–150 at auction (2018 and 2021 vintages)" },
+        { name: "Cornas Reynard", grapes: ["Syrah 100%"], notes: "From old vines. Known for its silky, rich texture.", drinking: "2030–2045", price: "€162–200 at auction (2020 and 2021 vintages)" }
+      ],
+      sources: [
+        { name: "Europvin", url: "https://www.europvin.com/wine-producer/domaine-thierry-allemand/" },
+        { name: "Wine Scholar Guild", url: "https://www.winescholarguild.com/producer-guide/france/rhone/512-domaine-thierry-allemand" },
+        { name: "Château Monty", url: "https://chateaumonty.com/thierry-allemand" },
+        { name: "iDealwine", url: "https://www.idealwine.com/uk/domain/5114-Thierry-Allemand.jsp" }
+      ],
+      unverified: "the drinking windows"
+    },
+
+    gonon: {
+      id: "gonon",
+      name: "Domaine Pierre Gonon",
+      region: "rhone",
+      village: "Mauves, Saint-Joseph",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1964,
+      winemaker: "Pierre and Jean Gonon",
+      bio: "The Gonon family owned vines around Mauves early in the 20th century, and in 1964 the father, Pierre, was among the first to bottle Saint-Joseph. His sons Pierre and Jean joined in the late 1980s and made the estate a reference for the appellation. About 10 hectares are farmed organically on granite, gneiss and mica schist. Beside the red there is a white, Les Oliviers, mostly from Marsanne with some Roussanne.",
+      hectares: 10,
+      price_tier: "€€€€",
+      wines: [
+        { name: "Saint-Joseph Rouge", grapes: ["Syrah 100%"], notes: "Wild blackberry, cassis, violet, black pepper and black olive. Precise, with fine, powdery tannins.", drinking: "2028–2038", price: "€129 (2023 vintage)" },
+        { name: "Les Iles Feray", grapes: ["Syrah 100%"], notes: "The simpler Syrah, sold as IGP Ardèche rather than Saint-Joseph.", drinking: "Now–2030", price: "€78 (2020 vintage)" }
+      ],
+      sources: [
+        { name: "Wine Scholar Guild", url: "https://www.winescholarguild.com/producer-guide/france/rhone/491-domaine-pierre-gonon" },
+        { name: "Hameau Albert 1er", url: "https://www.hameaualbert.fr/sites/default/files/2019-09/Pierre%20Gonon.pdf" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/saint-joseph-2023-domaine-pierre-gonon.html" },
+        { name: "Vins et Millésimes", url: "https://vinsetmillesimes.com/en/6833-pierre-gonon" }
+      ],
+      unverified: "the drinking window of Les Iles Feray"
+    },
+
+    graillot: {
+      id: "graillot",
+      name: "Domaine Alain Graillot",
+      region: "rhone",
+      village: "Pont-de-l'Isère, Crozes-Hermitage",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1985,
+      winemaker: "Maxime Graillot",
+      bio: "Alain Graillot, a former engineer, founded the estate in 1985 on rented vines in Crozes-Hermitage. His son Maxime has run it since 2008, and his other son Antoine also joined. Alain died in March 2022. About 22 hectares are farmed organically on pebbles and sand. The Syrah ferments as whole bunches and ages in used Burgundy barrels. La Guiraude is a selection of the best barrels and is made only in some vintages.",
+      hectares: 22,
+      price_tier: "€€",
+      wines: [
+        { name: "Crozes-Hermitage Rouge", grapes: ["Syrah 100%"], notes: "Black cherry, plum, forest floor and warm spice, with fine tannins and a lively finish.", drinking: "Now–2032", price: "€30–33 (2022 vintage)" },
+        { name: "Crozes-Hermitage La Guiraude", grapes: ["Syrah 100%"], notes: "Dense but elegant: ripe black fruit, spice and liquorice with a long finish.", drinking: "From 2031", price: "€46–48 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Le Gros Caviste", url: "https://legroscaviste.com/brand/239-graillot-alain" },
+        { name: "Cave Coste", url: "https://www.cavecoste.com/producteur-31-alain-graillot.html" },
+        { name: "Oenovinia", url: "https://www.oenovinia.com/rhone/9026-crozes-hermitage-la-guiraude-2022-alain-graillot.html" },
+        { name: "Comptoir des Millésimes", url: "https://www.comptoirdesmillesimes.com/alain-graillot/crozes-hermitage-rouge-2022-alain-graillot.html" }
+      ],
+      unverified: "the drinking window of the Crozes-Hermitage Rouge"
+    },
+
+    vieux_telegraphe: {
+      id: "vieux_telegraphe",
+      name: "Domaine du Vieux Télégraphe",
+      region: "rhone",
+      village: "Bédarrides, Châteauneuf-du-Pape",
+      type: "Domaine",
+      farming: "Sustainable, not certified",
+      founded: 1891,
+      winemaker: "Frédéric and Daniel Brunier",
+      bio: "The Brunier story began in 1891, when Henri Brunier gave his son Hippolyte land on La Crau, a plateau covered in large pebbles. The name recalls an optical telegraph tower built there in 1821. Frédéric and Daniel, the fifth generation, have led the estate since the 1980s, and the sixth is now at work beside them. The family farms about 100 hectares in Châteauneuf-du-Pape and has deliberately not sought certification.",
+      hectares: 100,
+      price_tier: "€€€€",
+      wines: [
+        { name: "Châteauneuf-du-Pape La Crau Rouge", grapes: ["Grenache 65%", "Mourvèdre 15%", "Syrah 15%", "Clairette and others 5%"], notes: "Blackcurrant, black cherry, kirsch and garrigue. Classic and elegant, and able to age for decades.", drinking: "2026–2046", price: "€84 (2021 vintage)" },
+        { name: "Châteauneuf-du-Pape Télégramme", grapes: ["Grenache 90%", "Mourvèdre 10%"], notes: "The second wine, mostly from vines around 40 years old. Dark fruit, spice and silky tannins.", drinking: "Now–2032", price: "€40 (2021 and 2023 vintages)" }
+      ],
+      sources: [
+        { name: "Vieux Télégraphe", url: "https://www.vieux-telegraphe.fr/wp-content/uploads/2024/04/brochure_vieux_telegraphe_avril_2024.pdf" },
+        { name: "EcophytoPIC", url: "https://ecophytopic.fr/sites/default/files/2021-10/TRAJECTOIRE_PTCA84VI_Viticulture_PACA_0.pdf" },
+        { name: "The Wine Cellar Insider", url: "https://www.thewinecellarinsider.com/rhone-wines-cote-rotie-hermitage-chateauneuf-du-pape/chateauneuf-du-pape-wine-producer-profiles/vieux-telegraph-chateauneuf-du-pape-rhone-wine" },
+        { name: "Oenovinia", url: "https://www.oenovinia.com/27_domaine-vieux-telegraphe" }
+      ],
+      unverified: "the drinking window of the Télégramme"
+    },
+
+    gramenon: {
+      id: "gramenon",
+      name: "Domaine Gramenon",
+      region: "rhone",
+      village: "Montbrison-sur-Lez",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1978,
+      winemaker: "Michèle Aubéry-Laurent and Maxime-François Laurent",
+      bio: "Philippe Laurent and Michèle Aubéry bought 12 hectares of old vines in the Drôme in 1978 and released their first bottles a year later. After Philippe's death in 1999 Michèle carried on alone, and their son Maxime-François joined in 2006. The 26 hectares are certified by Demeter and include Grenache vines up to 120 years old. The wines ferment with native yeasts, with little or no added sulphur.",
+      hectares: 26,
+      price_tier: "€€",
+      wines: [
+        { name: "Côtes du Rhône Sierra du Sud", grapes: ["Syrah 100%"], notes: "From several plots of vines aged 8 to 40 years, fermented for 15 days in cement.", drinking: "Now–2030", price: "€18–23 (2024 and 2025 vintages)" },
+        { name: "Côtes du Rhône La Sagesse", grapes: ["Grenache 100%"], notes: "From vines of 50 to 70 years on three plots. The 2020 vintage aged 12 months in barrels.", drinking: "Now–2033", price: "€25 (2025 vintage)" }
+      ],
+      sources: [
+        { name: "Vinibee", url: "https://www.vinibee.com/vigneron/domaine-gramenon-michele-aubery-laurent/" },
+        { name: "La Cave", url: "https://www.lacave.so/465-vins-domaine-gramenon" },
+        { name: "75 Centilitres", url: "https://www.75-centilitres.fr/produit/sierra-du-sud-2024-domaine-gramenon/" },
+        { name: "Clos des Millésimes", url: "https://www.closdesmillesimes.com/25765-clos-des-millesimes-domaine-gramenon---la-sagesse-2020.html" }
+      ],
+      unverified: "the drinking windows"
+    },
+
+    clos_triguedina: {
+      id: "clos_triguedina",
+      name: "Clos Triguedina",
+      region: "sw",
+      village: "Puy-l'Évêque, Cahors",
+      type: "Domaine",
+      farming: "HVE environmental label",
+      founded: 1830,
+      winemaker: "Jean-Luc Baldès, with Sabine and Juliette Baldès",
+      bio: "Étienne Baldès planted the first plots in 1830, and the family has farmed here ever since. The Occitan name roughly means \"I can't wait to dine\", after the pilgrims to Santiago who ate at the estate. About 70 hectares lie across four communes west of Cahors, with Malbec on roughly three quarters of them. Merlot and Tannat complete the blends. HVE is the French label for high environmental value.",
+      hectares: 70,
+      price_tier: "€€",
+      wines: [
+        { name: "Clos Triguedina", grapes: ["Malbec 85%", "Merlot 10%", "Tannat 5%"], notes: "The classic wine of the estate, from vines over 30 years old, aged 12 months in oak.", drinking: "Depends on the vintage", price: "€27 (vintage not stated)" },
+        { name: "Probus", grapes: ["Malbec 100%"], notes: "The top wine, from old vines. Black fruit, prune, undergrowth and spice with fine, velvety tannins.", drinking: "Now–2031", price: "€44 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "Famille Baldès", url: "https://www.jlbaldes.fr/produit/clos-triguedina-le-classique/" },
+        { name: "iDealwine", url: "https://www.idealwine.net/clos-triguedina-jean-luc-baldes-ou-lexcellence-de-cahors/" },
+        { name: "Mémé du Quercy", url: "https://memeduquercy.com/968-clos-triguedina-probus-2017.html" },
+        { name: "Vinello", url: "https://www.vinello.eu/clos-triguedina-cuvee-classique-cahors-aop-jean-luc-baldes" }
+      ]
+    },
+
+    clos_uroulat: {
+      id: "clos_uroulat",
+      name: "Clos Uroulat",
+      region: "sw",
+      village: "Monein, Jurançon",
+      type: "Domaine",
+      farming: "Low input, no certification found",
+      founded: 1793,
+      winemaker: "Charles and Marie Hours",
+      bio: "The estate dates from 1793. Charles Hours, an oenologist and former rugby player, took it over in 1983 with 3.5 hectares, and his daughter Marie joined him in 2005. They now work about 16 hectares of south facing slopes at around 220 metres. No fertiliser is used, and spraying is limited to sulphur and copper. Two thirds of the wine is dry, and the sweet wine comes from grapes left to dry on the vine.",
+      hectares: 16,
+      price_tier: "€€",
+      wines: [
+        { name: "Jurançon Sec Cuvée Marie", grapes: ["Mainly Gros Manseng", "Petit Courbu"], notes: "Dry and taut, with passion fruit, pineapple, citrus and bright acidity.", drinking: "Now–2029", price: "€18 (2021 vintage)" },
+        { name: "Jurançon Moelleux", grapes: ["Petit Manseng 100%"], notes: "Sweet but fresh: mango, apricot and exotic fruit with a long finish. Aged 10 months in barrel.", drinking: "Now–2031", price: "€23.50 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/charles-hours-clos-uroulat-la-premiere-ligne-de-jurancon/" },
+        { name: "Toulouvin", url: "https://toulouvin.com/en/domaines/clos-uroulat-47" }
+      ]
+    },
+
+    brumont: {
+      id: "brumont",
+      name: "Vignobles Alain Brumont",
+      region: "sw",
+      village: "Maumusson-Laguian, Madiran",
+      type: "Domaine",
+      farming: "No insecticides, no certification found",
+      founded: 1980,
+      winemaker: "Alain Brumont",
+      bio: "Alain Brumont took over the family's Château Bouscassé at the end of the 1970s and bought Château Montus in 1980. He bet on Tannat, and in 1985 made the first Montus Prestige from that grape alone, aged in new barrels. This brought Madiran international attention. Montus lies on steep slopes of large pebbles over clay, Bouscassé on limestone and clay. Each has around 50 hectares.",
+      hectares: "about 100",
+      price_tier: "€€",
+      wines: [
+        { name: "Château Montus", grapes: ["Tannat", "Cabernet Franc", "Cabernet Sauvignon"], notes: "Blackberry, blueberry, black pepper and violet, with a velvety palate and smooth, rounded tannins.", drinking: "2027–2036", price: "€29.50 (2020 vintage)" },
+        { name: "Château Bouscassé", grapes: ["Tannat 60%", "Cabernet Franc 20%", "Cabernet Sauvignon 20%"], notes: "Full, fresh and fruity, with soft tannins and a fine finish.", drinking: "Now–2032", price: "€21–23 (2020 vintage)" }
+      ],
+      sources: [
+        { name: "Vignobles Brumont", url: "https://brumont.fr/en/presentation" },
+        { name: "The Drinks Business", url: "https://www.thedrinksbusiness.com/?p=707131" },
+        { name: "1jour1vin", url: "https://www.1jour1vin.com/fr/guide-achat-vin/sud-ouest/vins-madiran/montus/26670-vin-rouge-chateau-montus-2020?shopping=1" },
+        { name: "12 Bouteilles", url: "https://www.12bouteilles.com/en/738-chateau-montus" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/brumont-madiran-chateau-bouscasse-2018.html" }
+      ]
+    },
+
+    elian_da_ros: {
+      id: "elian_da_ros",
+      name: "Domaine Elian Da Ros",
+      region: "sw",
+      village: "Cocumont, Côtes du Marmandais",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1998,
+      winemaker: "Elian and Sandrine Da Ros",
+      bio: "Elian Da Ros worked for five years with Olivier Humbrecht in Alsace. Back home, he left the local cooperative and began to bottle his own wine in 1998. His wife Sandrine has run the estate with him since 2008. It has been farmed organically since 2000 and biodynamically since 2002. Alongside the Bordeaux grapes he keeps Abouriou, a rare local variety. Extraction is gentle, and the wines ferment with native yeasts.",
+      hectares: 21.7,
+      price_tier: "€€",
+      wines: [
+        { name: "Le Vin est une Fête", grapes: ["Merlot", "Cabernet Franc", "Abouriou"], notes: "The easy red of the range, partly from Abouriou.", drinking: "Now–2028", price: "€13 (2024 vintage)" },
+        { name: "Clos Baquey", grapes: ["Cabernet Franc 35%", "Merlot 35%", "Abouriou 15%", "Cabernet Sauvignon 15%"], notes: "A single plot, aged 24 months in oak. Dark fruit, liquorice, sweet spice, tobacco and cedar.", drinking: "2026–2036", price: "€36 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/elian-da-ros-en-premiere-ligne-des-cotes-du-marmandais/" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/domaine-elian-da-ros-igp-des-cotes-marmandaises-clos-baquey-2021.html" },
+        { name: "Vpoint", url: "https://www.vpoint.fr/vins/sud-ouest/elian-da-ros" }
+      ],
+      unverified: "the drinking window of Le Vin est une Fête"
+    },
+
+    cauhaupe: {
+      id: "cauhaupe",
+      name: "Domaine Cauhapé",
+      region: "sw",
+      village: "Monein, Jurançon",
+      type: "Domaine",
+      farming: "No farming label found",
+      founded: 1980,
+      winemaker: "Henri Ramonteu",
+      bio: "Henri Ramonteu founded the estate in 1980 and still makes the wines, 10 to 12 different ones each vintage. The 47 hectares face southeast between the Pyrenees and the Atlantic. The range runs from crisp dry whites to rich sweet wines. The later the Petit Manseng is picked, from October into December, the sweeter the wine.",
+      hectares: 47,
+      price_tier: "€€",
+      wines: [
+        { name: "Jurançon Sec Chant des Vignes", grapes: ["Gros Manseng 60%", "Camaralet 40%"], notes: "Citrus and exotic fruit with white pepper, cinnamon and fennel. Fresh but generous.", drinking: "Within 3 years of harvest, so look for a younger vintage", price: "€13.60 (2021 vintage)" },
+        { name: "Jurançon Symphonie de Novembre", grapes: ["Petit Manseng 100%"], notes: "Sweet, picked in early November. Quince, apricot, ripe pineapple and candied fruit with intense freshness.", drinking: "Now–2037", price: "€20–22 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Domaine Cauhapé", url: "https://www.jurancon-cauhape.com/le-domaine/l-equipe-du-domaine" },
+        { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/producteurs/2095/scea-dom-cauhape/" },
+        { name: "Toulouvin", url: "https://toulouvin.com/en/domaines/domaine-cauhape-43" }
+      ]
     }
   },
 
