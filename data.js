@@ -20,9 +20,9 @@ const TERROIR = {
       style: "Sparkling",
       color: "#6d63c8",
       lon: 4.1, lat: 48.75,
-      summary: "The world's most celebrated sparkling wine, produced exclusively by méthode champenoise on chalk subsoil northeast of Paris. Three grapes — Pinot Noir, Chardonnay, Pinot Meunier — blended across vintages to maintain house style.",
+      summary: "The world's most celebrated sparkling wine, produced exclusively by méthode champenoise, mostly on chalk subsoil, northeast of Paris. Three main grapes — Pinot Noir, Chardonnay, Pinot Meunier — blended across vintages to maintain house style.",
       climate: "Cool continental. The northernmost major wine region in France, perpetually on the edge of ripening — which produces the high acidity essential for great sparkling wine.",
-      soils: "Pure Belemnite chalk (Côte des Blancs), Micraster chalk and clay (Montagne de Reims), clay-limestone (Vallée de la Marne). Chalk stores water and reflects heat, regulating vine stress.",
+      soils: "Pure Belemnite chalk (Côte des Blancs), Micraster chalk and clay (Montagne de Reims), clay-limestone (Vallée de la Marne), Kimmeridgian marl and limestone (Côte des Bar). Chalk stores water and reflects heat, regulating vine stress.",
       grapes: ["chardonnay", "pinot_noir", "pinot_meunier"],
       appellations: ["champagne_aoc", "coteaux_champenois", "ratafia"],
       pairings: ["oysters", "sushi", "smoked salmon", "soft cheese", "fried food", "risotto", "caviar", "lobster"],
@@ -1300,6 +1300,7 @@ const QUIZ_SPARKLING_PRODUCER = {
 // ── Sub regions ─────────────────────────────────────────────────────────────
 // profiles use one scale for all of France, 1 (low) to 5 (high); tannin 0 = none.
 // Scores, ageing and price levels are editorial judgement, not official data.
+// shared = appellations that cover the whole region and are also made here (optional).
 const PROFILE_AXES = { body:'Body', acidity:'Acidity', tannin:'Tannin', sweetness:'Sweetness', oak:'Oak' };
 
 const SUBREGIONS = {
@@ -1531,6 +1532,222 @@ const SUBREGIONS = {
       similar:[{id:'terrasses_du_larzac',why:'similar grapes, fresher because of altitude'},{id:'bandol',why:'darker and firmer, from Mourvèdre'}],
       appellations:['chateauneuf_du_pape','gigondas','vacqueyras','lirac','tavel','rasteau','beaumes_de_venise']
     }
+  ],
+  champagne: [
+    {
+      id:'montagne_de_reims', name:'Montagne de Reims', wines:'Sparkling',
+      tagline:'Full, structured Champagne led by Pinot Noir.',
+      summary:'The wooded hill between Reims and Épernay, with vines on its slopes. Pinot Noir leads with about 41% of the vines, followed by Meunier and Chardonnay. Nine of the 17 grand cru villages are here. Verzenay and Verzy are firm and fresh, Bouzy and Ambonnay are richer. The wines bring body and structure to many house blends.',
+      climate:'Cool, with a long ripening season. Slopes face in several directions.',
+      soils:'Mostly chalk, with sand and clay in places.',
+      hectares:'~8,000 ha', grandsCrus:'9 grand cru villages',
+      grapes:'Pinot Noir, Meunier, Chardonnay',
+      villages:'Verzenay, Verzy, Mailly-Champagne, Ambonnay, Bouzy, Louvois',
+      profiles:[
+        {style:'Sparkling, brut', grape:'Pinot Noir led blend', body:4, acidity:4, tannin:0, sweetness:1, oak:2, aromas:'Red apple, cherry, red berries; brioche and nuts with age'}
+      ],
+      choose:'You want a Champagne with enough body for a full meal.',
+      pairings:['roast chicken','veal','mushrooms','comté'],
+      ageing:'Non vintage 2 to 5 years, vintage 8 to 20 years', price:'€€ to €€€€',
+      similar:[{id:'cremant_du_jura',why:'fresh sparkling wine at a much lower price'},{id:'chablis_grand_cru',why:'still white with similar depth and freshness'}],
+      appellations:[], shared:['champagne_aoc','coteaux_champenois','ratafia']
+    },
+    {
+      id:'vallee_de_la_marne', name:'Vallée de la Marne', wines:'Sparkling',
+      tagline:'Round, fruity Champagne led by Meunier.',
+      summary:'Vineyards on both banks of the Marne, from the villages around Épernay west to the Aisne. Meunier covers about 59% of the vines, more than anywhere else in Champagne. It gives supple, fruity wines that are pleasant early. Aÿ and Tours-sur-Marne, in the east, are grand cru villages known for Pinot Noir.',
+      climate:'Cool, with a risk of spring frost near the river.',
+      soils:'Chalk in the east, more clay, marl and sand towards the west.',
+      hectares:'~12,100 ha', grandsCrus:'2 grand cru villages',
+      grapes:'Meunier, Pinot Noir, Chardonnay',
+      villages:'Aÿ, Tours-sur-Marne, Hautvillers, Damery, Dormans, Château-Thierry',
+      profiles:[
+        {style:'Sparkling, brut', grape:'Meunier led blend', body:3, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Ripe apple, pear, yellow plum; a light smoky note'}
+      ],
+      choose:'You like a soft, fruity Champagne to open now.',
+      pairings:['charcuterie','salmon','roast poultry','soft cheese'],
+      ageing:'Most 2 to 5 years, vintage 5 to 12 years', price:'€€ to €€€',
+      similar:[{id:'cremant_alsace',why:'soft orchard fruit at a lower price'},{id:'cremant_de_loire',why:'fresh and easy to drink, good value'}],
+      appellations:[], shared:['champagne_aoc','coteaux_champenois','ratafia']
+    },
+    {
+      id:'cote_des_blancs', name:'Côte des Blancs', wines:'Sparkling',
+      tagline:'Precise, chalky Chardonnay that ages very well.',
+      summary:'A chalk slope running south from Épernay, planted almost entirely with Chardonnay. It is the home of blanc de blancs, Champagne made only from white grapes. Six villages are grand cru: Avize, Chouilly, Cramant, Le Mesnil-sur-Oger, Oger and Oiry. The wines are lean and fresh when young and gain depth with time.',
+      climate:'Cool, with slopes that face mostly east.',
+      soils:'Pure chalk close to the surface.',
+      hectares:'~4,900 ha without Sézanne', grandsCrus:'6 grand cru villages',
+      grapes:'Chardonnay, with a little Pinot Noir and Meunier',
+      villages:'Cramant, Avize, Oger, Le Mesnil-sur-Oger, Vertus, Chouilly',
+      profiles:[
+        {style:'Sparkling, blanc de blancs', grape:'Chardonnay', body:2, acidity:5, tannin:0, sweetness:1, oak:1, aromas:'Lemon, green apple, white flowers, chalk; toast and hazelnut with age'}
+      ],
+      choose:'You like a dry, precise Champagne for seafood, or one to keep.',
+      pairings:['oysters','caviar','sushi','grilled fish'],
+      ageing:'Non vintage 3 to 7 years, vintage 10 to 25 years', price:'€€ to €€€€',
+      similar:[{id:'chablis',why:'still Chardonnay with the same freshness'},{id:'puligny_montrachet',why:'precise still Chardonnay with more body'}],
+      appellations:[], shared:['champagne_aoc','coteaux_champenois','ratafia']
+    },
+    {
+      id:'cote_de_sezanne', name:'Côte de Sézanne', wines:'Sparkling',
+      tagline:'Riper, rounder Chardonnay from the south of the Marne.',
+      summary:'A smaller area south west of the Côte des Blancs, with 12 villages. Chardonnay covers about 75% of the vines. The wines are rounder and riper than in the Côte des Blancs and ready earlier. Much of the crop goes into the blends of large houses, so the name is rarely seen on labels.',
+      climate:'Cool, slightly warmer than the Côte des Blancs.',
+      soils:'Chalk with more clay and marl.',
+      hectares:'~1,400 ha', grandsCrus:'None',
+      grapes:'Chardonnay, Pinot Noir, Meunier',
+      villages:'Sézanne, Bethon, Barbonne-Fayel, Montgenost',
+      profiles:[
+        {style:'Sparkling, brut', grape:'Chardonnay led', body:3, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'White peach, ripe apple, citrus'}
+      ],
+      choose:'You want a Chardonnay led Champagne that is soft and ready to drink.',
+      pairings:['scallops','roast chicken','goat cheese','aperitif'],
+      ageing:'3 to 8 years', price:'€€',
+      similar:[{id:'cremant_du_jura',why:'fresh sparkling wine at a lower price'},{id:'macon_villages',why:'still Chardonnay with ripe fruit'}],
+      appellations:[], shared:['champagne_aoc','coteaux_champenois','ratafia']
+    },
+    {
+      id:'cote_des_bar', name:'Côte des Bar', wines:'Sparkling',
+      tagline:'Generous Pinot Noir from the south, close to Chablis.',
+      summary:'The southern part of Champagne, in the Aube, more than 100 km from Épernay and closer to Chablis. Pinot Noir covers about 84% of the vines. The soil is Kimmeridgian marl and limestone as in Chablis, not chalk. The wines are ripe and full of fruit. Many small growers bottle their own Champagne here. Les Riceys is also known for a rare still rosé.',
+      climate:'Cool, a little warmer and more continental than around Reims.',
+      soils:'Kimmeridgian marl and limestone.',
+      hectares:'~7,900 ha', grandsCrus:'None',
+      grapes:'Pinot Noir, Chardonnay, Meunier',
+      villages:'Les Riceys, Bar-sur-Seine, Bar-sur-Aube, Celles-sur-Ource, Urville',
+      profiles:[
+        {style:'Sparkling, blanc de noirs', grape:'Pinot Noir', body:4, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Red berries, ripe apple, plum, a little spice'}
+      ],
+      choose:'You want a full, fruity Champagne from a grower at a fair price.',
+      pairings:['charcuterie','duck','salmon','chaource'],
+      ageing:'2 to 8 years', price:'€€ to €€€',
+      similar:[{id:'chablis',why:'same soil, still Chardonnay'},{id:'cremant_de_loire',why:'fresh sparkling wine for less money'}],
+      appellations:[], shared:['champagne_aoc','coteaux_champenois','ratafia']
+    }
+  ],
+  alsace: [
+    {
+      id:'bas_rhin', name:'Bas-Rhin', wines:'Mostly white',
+      tagline:'Lighter, fresher whites from the northern half.',
+      summary:'The northern half of Alsace, from Marlenheim west of Strasbourg to the area around Sélestat, with a small separate area near Cleebourg. The wines are often a little lighter and fresher than further south. Riesling does well around Andlau and Dambach-la-Ville. Mittelbergheim is known for Sylvaner, which can even be grand cru on the Zotzenberg. Kirchberg de Barr is one of three grands crus that also allow red wine from Pinot Noir.',
+      climate:'Semi continental, a little cooler and wetter than the south.',
+      soils:'Very varied: granite, schist, sandstone, limestone and marl.',
+      hectares:'~6,700 ha', grandsCrus:'14 of the 51 grands crus',
+      grapes:'Riesling, Pinot Blanc, Sylvaner, Pinot Gris, Gewurztraminer, Pinot Noir',
+      villages:'Marlenheim, Barr, Mittelbergheim, Andlau, Dambach-la-Ville, Cleebourg',
+      profiles:[
+        {style:'Dry white', grape:'Riesling', body:2, acidity:5, tannin:0, sweetness:1, oak:1, aromas:'Lemon, green apple, white flowers, wet stone'},
+        {style:'Light dry white', grape:'Sylvaner or Pinot Blanc', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Apple, fresh herbs, white flowers'},
+        {style:'Red', grape:'Pinot Noir', body:2, acidity:4, tannin:2, sweetness:1, oak:2, aromas:'Cherry, raspberry, a little spice'}
+      ],
+      choose:'You want a fresh, dry white with a clear grape character.',
+      pairings:['choucroute','trout','tarte flambée','asparagus'],
+      ageing:'Most 2 to 6 years, grand cru Riesling 5 to 20 years', price:'€ to €€',
+      similar:[{id:'chablis',why:'equally dry and fresh, from Chardonnay'},{id:'muscadet',why:'light and fresh, with a salty edge'}],
+      appellations:[], shared:['alsace_aoc','alsace_grand_cru','cremant_alsace','vendanges_tardives','sgn']
+    },
+    {
+      id:'haut_rhin', name:'Haut-Rhin', wines:'Mostly white',
+      tagline:'Fuller, richer whites and most of the grands crus.',
+      summary:'The southern half of Alsace, from the area around Bergheim and Ribeauvillé past Colmar to Thann. The Vosges shield it from rain, and it is the drier and sunnier half. Riesling is fuller here, and Gewurztraminer and Pinot Gris become rich and aromatic. Some wines keep a little sugar, so check the sweetness on the label. Warm autumns also allow sweet late harvest wines.',
+      climate:'Semi continental, sunny and very dry around Colmar.',
+      soils:'Very varied: granite, limestone, marl, sandstone, and volcanic rock at the Rangen in Thann.',
+      hectares:'~8,900 ha', grandsCrus:'37 of the 51 grands crus',
+      grapes:'Riesling, Gewurztraminer, Pinot Gris, Pinot Blanc, Muscat, Pinot Noir',
+      villages:'Ribeauvillé, Riquewihr, Kaysersberg, Turckheim, Eguisheim, Rouffach, Guebwiller, Thann',
+      profiles:[
+        {style:'Dry white', grape:'Riesling', body:3, acidity:5, tannin:0, sweetness:1, oak:1, aromas:'Lime, peach, wet stone; petrol and honey with age'},
+        {style:'Aromatic white', grape:'Gewurztraminer or Pinot Gris', body:4, acidity:2, tannin:0, sweetness:2, oak:1, aromas:'Lychee, rose and ginger from Gewurztraminer; pear, honey and smoke from Pinot Gris'},
+        {style:'Sweet white', grape:'Late harvest Gewurztraminer, Pinot Gris or Riesling', body:5, acidity:3, tannin:0, sweetness:4, oak:1, aromas:'Candied fruit, honey, mango, spice'}
+      ],
+      choose:'You want an intense, aromatic white for spicy food, rich dishes or strong cheese.',
+      pairings:['munster cheese','foie gras','thai food','roast pork'],
+      ageing:'Most 3 to 8 years, grand cru 8 to 25 years, sweet wines 10 to 40 years', price:'€ to €€€',
+      similar:[{id:'condrieu',why:'full and very aromatic, from Viognier'},{id:'jurançon',why:'intense white from the south west, dry or sweet'}],
+      appellations:[], shared:['alsace_aoc','alsace_grand_cru','cremant_alsace','vendanges_tardives','sgn']
+    }
+  ],
+  loire: [
+    {
+      id:'pays_nantais', name:'Pays Nantais', wines:'White',
+      tagline:'Light, salty whites for seafood.',
+      summary:'The vineyards around Nantes, near the Atlantic. Melon de Bourgogne makes Muscadet, a light and very dry white. Many bottles are marked sur lie, which means the wine rested on its yeast until bottling and gained texture and a slight sparkle. The village wines, such as Clisson and Gorges, stay on the lees for at least 18 to 24 months and are deeper and age better.',
+      climate:'Oceanic, with mild winters.',
+      soils:'Gneiss, mica schist and granite.',
+      hectares:'~6,400 ha of Muscadet, ~5,100 of them Sèvre et Maine', grandsCrus:'None, but village wines such as Clisson and Gorges',
+      grapes:'Melon de Bourgogne, Folle Blanche',
+      villages:'Clisson, Gorges, Vallet, Le Pallet, Saint-Fiacre-sur-Maine',
+      profiles:[
+        {style:'White', grape:'Melon de Bourgogne', body:1, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Lemon, green apple, white flowers, sea salt'}
+      ],
+      choose:'You want a light, inexpensive white for oysters and mussels.',
+      pairings:['oysters','mussels','grilled fish','prawns'],
+      ageing:'Most 1 to 5 years, village wines 5 to 10 years', price:'€',
+      similar:[{id:'picpoul_de_pinet',why:'equally fresh, from the Mediterranean coast'},{id:'entre_deux_mers',why:'light and dry, with more citrus and herbs'}],
+      appellations:['muscadet']
+    },
+    {
+      id:'anjou_saumur', name:'Anjou & Saumur', wines:'White, rosé, red, sweet and sparkling',
+      tagline:'Chenin Blanc in every style, from bone dry to very sweet.',
+      summary:'The most varied part of the Loire, around Angers and Saumur. Chenin Blanc gives firm dry whites in Savennières and great sweet wines along the Layon, where autumn mist brings noble rot. Quarts de Chaume is the only grand cru of the Loire. Rosé is the largest production in Anjou, mostly off dry. Saumur and Saumur-Champigny make fresh reds from Cabernet Franc, and Saumur is also a centre for sparkling wine.',
+      climate:'Oceanic, mild and fairly dry.',
+      soils:'Dark schist and volcanic rock in Anjou, pale tuffeau limestone around Saumur.',
+      hectares:'~20,450 ha of vines in Maine-et-Loire', grandsCrus:'1 grand cru, Quarts de Chaume',
+      grapes:'Chenin Blanc, Cabernet Franc, Cabernet Sauvignon, Grolleau, Gamay',
+      villages:'Savennières, Rochefort-sur-Loire, Thouarcé, Brissac, Saumur, Montreuil-Bellay',
+      profiles:[
+        {style:'Dry white', grape:'Chenin Blanc', body:4, acidity:5, tannin:0, sweetness:1, oak:2, aromas:'Apple, quince, honey, chamomile'},
+        {style:'Sweet white', grape:'Chenin Blanc', body:5, acidity:5, tannin:0, sweetness:5, oak:2, aromas:'Acacia honey, apricot, candied fruit, orange peel'},
+        {style:'Rosé, off dry', grape:'Grolleau and Cabernet', body:2, acidity:3, tannin:0, sweetness:3, oak:1, aromas:'Strawberry, redcurrant, rose'},
+        {style:'Red', grape:'Cabernet Franc', body:3, acidity:4, tannin:3, sweetness:1, oak:2, aromas:'Raspberry, violet, a hint of green pepper'},
+        {style:'Sparkling', grape:'Chenin Blanc led blend', body:2, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Apple, pear, white flowers'}
+      ],
+      choose:'You want a serious dry white, or a sweet wine that stays fresh.',
+      pairings:['pike in butter sauce','rillettes','blue cheese','fruit tart'],
+      ageing:'Rosé 1 to 3 years, reds 3 to 8 years, Savennières 8 to 25 years, sweet wines 10 to 40 years', price:'€ to €€€',
+      similar:[{id:'sauternes',why:'richer sweet wine with less acidity'},{id:'jurançon',why:'sweet or dry, also with high acidity'}],
+      appellations:['anjou','savennieres','quarts_de_chaume','bonnezeaux'], shared:['cremant_de_loire']
+    },
+    {
+      id:'touraine', name:'Touraine', wines:'White, red, rosé and sparkling',
+      tagline:'Vouvray for Chenin Blanc, Chinon and Bourgueil for Cabernet Franc.',
+      summary:'The vineyards around Tours, on pale tuffeau limestone that was also cut out for cellars. Vouvray makes Chenin Blanc in every style, dry, off dry, sweet and sparkling, so check the label. Chinon and Bourgueil make the best known Cabernet Franc reds of France. Wines from gravel are light and ready early, those from limestone slopes are firmer and age well.',
+      climate:'Between oceanic and continental, with mild autumns.',
+      soils:'Tuffeau limestone, clay with flint, and gravel terraces near the rivers.',
+      hectares:'~6,000 ha in the three appellations listed here', grandsCrus:'None',
+      grapes:'Chenin Blanc, Cabernet Franc, Sauvignon Blanc, Gamay',
+      villages:'Vouvray, Rochecorbon, Chinon, Cravant-les-Coteaux, Bourgueil, Restigné',
+      profiles:[
+        {style:'Red', grape:'Cabernet Franc', body:3, acidity:4, tannin:3, sweetness:1, oak:2, aromas:'Raspberry, redcurrant, violet, green pepper; leather and spice with age'},
+        {style:'Dry to off dry white', grape:'Chenin Blanc', body:3, acidity:5, tannin:0, sweetness:2, oak:1, aromas:'Apple, quince, white flowers; honey with age'},
+        {style:'Sweet white', grape:'Chenin Blanc', body:4, acidity:5, tannin:0, sweetness:5, oak:1, aromas:'Honey, quince paste, candied apricot'},
+        {style:'Sparkling', grape:'Chenin Blanc', body:2, acidity:4, tannin:0, sweetness:1, oak:1, aromas:'Apple, pear, white flowers, a little brioche'}
+      ],
+      choose:'You like a fresh, medium red, or a white with fruit and high acidity.',
+      pairings:['goat cheese','roast pork','rillettes','salmon'],
+      ageing:'Reds 3 to 10 years, top sites 20 years, dry Vouvray 5 to 15 years, sweet Vouvray 20 to 50 years', price:'€ to €€',
+      similar:[{id:'saint_emilion',why:'fuller red, with Cabernet Franc in the blend'},{id:'alsace_aoc',why:'fresh whites, dry or with a little sugar'}],
+      appellations:['vouvray','chinon','bourgueil'], shared:['cremant_de_loire']
+    },
+    {
+      id:'centre_loire', name:'Centre Loire', wines:'Mostly white',
+      tagline:'The reference for crisp Sauvignon Blanc.',
+      summary:'The eastern vineyards of the Loire, closer to Burgundy than to the sea. Sauvignon Blanc from Sancerre and Pouilly-Fumé is dry, precise and fragrant, with a smoky note on flint soils. Sancerre also makes red and rosé from Pinot Noir, about 16% of its sales. Menetou-Salon, Quincy and Reuilly nearby offer a similar style for less money.',
+      climate:'Temperate with a continental influence, cold winters and warm summers.',
+      soils:'Kimmeridgian marl, stony limestone called caillottes, and flint.',
+      hectares:'~6,000 ha', grandsCrus:'None',
+      grapes:'Sauvignon Blanc, Pinot Noir',
+      villages:'Sancerre, Chavignol, Bué, Pouilly-sur-Loire, Menetou-Salon, Quincy, Reuilly',
+      profiles:[
+        {style:'White', grape:'Sauvignon Blanc', body:2, acidity:5, tannin:0, sweetness:1, oak:1, aromas:'Grapefruit, lemon, gooseberry, flint'},
+        {style:'Red', grape:'Pinot Noir', body:2, acidity:4, tannin:2, sweetness:1, oak:2, aromas:'Cherry, redcurrant, a little spice'}
+      ],
+      choose:'You want a crisp, fragrant white for goat cheese or fish.',
+      pairings:['crottin de Chavignol','grilled fish','asparagus','oysters'],
+      ageing:'Most 2 to 8 years, top sites 10 years or more', price:'€€',
+      similar:[{id:'entre_deux_mers',why:'lighter Sauvignon Blanc blend at a lower price'},{id:'chablis',why:'similar soil, from Chardonnay'}],
+      appellations:['sancerre','pouilly_fume']
+    }
   ]
 };
 
@@ -1538,5 +1755,8 @@ const SUBREGIONS = {
 const SUBREGION_SOURCES = {
   burgundy: 'Sources: Bourgogne Wine Board (BIVB), INAO, and <a href="https://wine-wiki.com/wine-regions/burgundy/" target="_blank" rel="noopener" style="color:inherit">wine-wiki.com</a> as a supplement, rewritten in our own words.',
   bordeaux: 'Sources: Bordeaux Wine Council (CIVB), Médoc wine council and wine guides, rewritten in our own words.',
-  rhone: 'Sources: Inter Rhône, INAO and wine guides, rewritten in our own words.'
+  rhone: 'Sources: Inter Rhône, INAO and wine guides, rewritten in our own words.',
+  champagne: 'Sources: Comité Champagne, Union des Maisons de Champagne and wine guides, rewritten in our own words.',
+  alsace: 'Sources: INAO, the regional agriculture office (DRAAF Grand Est) and wine guides, rewritten in our own words.',
+  loire: 'Sources: InterLoire, Centre Loire wine council (BIVC), INAO, the regional agriculture office (DRAAF) and wine guides, rewritten in our own words.'
 };
