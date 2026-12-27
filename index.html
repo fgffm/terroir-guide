@@ -443,14 +443,14 @@ const REGION_COLORS = {
   champagne:'#6d63c8', alsace:'#c45a2a', loire:'#1a8c68',
   burgundy:'#a8680f',  beaujolais:'#b84870', bordeaux:'#922222',
   rhone:'#4a40a8',     provence:'#0d6048',   languedoc:'#8c3415',
-  sw:'#558818',        jura:'#2878c8'
+  sw:'#558818',        jura:'#2878c8',       corsica:'#0f7c90'
 };
 
 // Predominant style per region — drives the grape-cluster mark (filled = red, outline = white/rosé)
 const REGION_STYLE_HINT = {
   champagne:'white', alsace:'white', loire:'white', burgundy:'red',
   beaujolais:'red', bordeaux:'red', rhone:'red', provence:'white',
-  languedoc:'red', sw:'red', jura:'white'
+  languedoc:'red', sw:'red', jura:'white', corsica:'red'
 };
 
 const REGION_LABELS = {
@@ -465,6 +465,7 @@ const REGION_LABELS = {
   languedoc:  {lon:2.48,  lat:43.42, l1:'Languedoc',   l2:''},
   sw:         {lon:0.48,  lat:43.90, l1:'South-West',  l2:''},
   jura:       {lon:6.05,  lat:46.62, l1:'Jura &',      l2:'Savoie'},
+  corsica:    {lon:9.06,  lat:42.12, l1:'Corsica',     l2:''},
 };
 
 const CITIES_LL = [
@@ -494,6 +495,22 @@ const projection = d3.geoConicConformal()
   .translate([210, 295]);
 
 const geoPath = d3.geoPath().projection(projection);
+
+// Corsica lies outside the frame, so it is drawn in a box below Provence: same projection and scale, moved west
+const CORSICA_SHIFT = [-76, 8];
+const corsicaProjection = d3.geoConicConformal()
+  .center([2.5, 46.5])
+  .parallels([44, 49])
+  .scale(2950)
+  .translate([210 + CORSICA_SHIFT[0], 295 + CORSICA_SHIFT[1]]);
+const corsicaPath = d3.geoPath().projection(corsicaProjection);
+const isCorsica = feature => /^2[AB]$/.test(feature.properties.code);
+
+// Map position of a region name
+function labelPosition(key) {
+  const {lon, lat} = REGION_LABELS[key];
+  return (key === 'corsica' ? corsicaProjection : projection)([lon, lat]);
+}
 
 // Small hand-drawn grape cluster + leaf mark, used beside region labels.
 // filled=true → solid cluster (red wine regions), filled=false → outline only (white/rosé regions)
@@ -528,11 +545,16 @@ function buildMap() {
   // Sea
   svg.append('rect').attr('width',420).attr('height',580).attr('fill','#b0c8d8');
 
+  // Frame around Corsica
+  svg.append('rect').attr('x',367.5).attr('y',459).attr('width',49).attr('height',95).attr('rx',3)
+    .attr('fill','none').attr('stroke','#8a7d72').attr('stroke-width','.7')
+    .attr('pointer-events','none');
+
   // France departments — grey base layer
   svg.append('g').selectAll('path')
     .data(FRANCE_GEOJSON.features)
     .enter().append('path')
-    .attr('d', geoPath)
+    .attr('d', f => isCorsica(f) ? corsicaPath(f) : geoPath(f))
     .attr('fill','#ddd8ce').attr('stroke','#c8c0b4').attr('stroke-width','.35');
 
   // Terrain grain overlay across the whole landmass
@@ -561,7 +583,7 @@ function buildMap() {
 
     g.append('path')
       .datum(feat)
-      .attr('d', geoPath)
+      .attr('d', key === 'corsica' ? corsicaPath : geoPath)
       .attr('fill', color)
       .attr('fill-opacity', '0.9')
       .attr('stroke', '#fff')
@@ -573,16 +595,18 @@ function buildMap() {
         const rc = mapSvg.parentElement.getBoundingClientRect();
         mapTt.style.opacity = '1';
         mapTt.textContent = TERROIR.regions[key]?.name || key;
-        mapTt.style.left = (event.clientX - rc.left + 12) + 'px';
+        mapTt.style.left = Math.min(event.clientX - rc.left + 12, rc.width - mapTt.offsetWidth - 4) + 'px'; // stay inside the panel
         mapTt.style.top  = (event.clientY - rc.top  - 32) + 'px';
      })
      .on('mouseleave', () => { mapTt.style.opacity = '0'; });
   });
 
   // Department borders, plus region borders that run inside a department
+  const borders = [...FRANCE_GEOJSON.features, ...REGION_CUTS_GEOJSON.features];
+  const mainlandBorders = {type:'FeatureCollection', features:borders.filter(f => !isCorsica(f))};
+  const corsicaBorders  = {type:'FeatureCollection', features:borders.filter(isCorsica)};
   svg.append('path')
-    .datum({type:'FeatureCollection', features:[...FRANCE_GEOJSON.features, ...REGION_CUTS_GEOJSON.features]})
-    .attr('d', geoPath)
+    .attr('d', geoPath(mainlandBorders) + corsicaPath(corsicaBorders))
     .attr('fill','none').attr('stroke','#6a5d52').attr('stroke-width','1.3')
     .attr('pointer-events','none');
 
@@ -603,7 +627,7 @@ function buildMap() {
   // Region names go on last, so no region, border or city name covers them
   Object.entries(REGION_LABELS).forEach(([key, label]) => {
     // Region label — hand-lettered
-    const [lx, ly] = projection([label.lon, label.lat]);
+    const [lx, ly] = labelPosition(key);
     const t = svg.append('text')
       .attr('x', lx).attr('y', ly)
       .attr('text-anchor','middle').attr('dominant-baseline','central')
@@ -647,9 +671,8 @@ function buildMap() {
 }
 
 function pulseRegion(key) {
-  const label = REGION_LABELS[key];
-  if (!label) return;
-  const [cx, cy] = projection([label.lon, label.lat]);
+  if (!REGION_LABELS[key]) return;
+  const [cx, cy] = labelPosition(key);
   const color = REGION_COLORS[key] || '#888';
   const c = d3.select(mapSvg).append('circle')
     .attr('cx', cx).attr('cy', cy).attr('r', 0)
@@ -837,6 +860,15 @@ const APPELLATIONS = {
   crepy: {name:"Cr\u00e9py",region:"jura",type:"White",desc:"Once its own appellation, now a named area within Vin de Savoie, near Lake Geneva, built on the Chasselas grape shared with nearby Switzerland. Light, delicate, and slightly spritzy, meant for drinking within a year or two of the vintage.",stats:{hectares:"80 ha",grapes:"Chasselas (at least 80% of an estate's plantings)",ageing:"Drink young, within 1\u20132 years"}},
   seyssel: {name:"Seyssel",region:"jura",type:"White / Sparkling",desc:"A small appellation on the upper Rh\u00f4ne as it flows through Savoie, known for both a still white built on Altesse and a traditional-method sparkling wine that predates the region's other Cr\u00e9mants.",stats:{hectares:"90 ha",grapes:"Altesse, Molette",ageing:"2\u20138 years"}},
   bugey: {name:"Bugey",region:"jura",type:"White / Red / Ros\u00e9 / Sparkling",desc:"A cluster of vineyards between Savoie and Jura, in the foothills below the Jura mountains, sharing grapes with both neighbours. Produces a full range of styles including Cerdon, a lightly sweet sparkling ros\u00e9.",stats:{hectares:"~410 ha",grapes:"Gamay, Poulsard, Pinot Noir, Mondeuse (red, ros\u00e9); Chardonnay, Altesse, Jacqu\u00e8re (white)",ageing:"Cerdon: 1\u20132 years. Whites: 1\u20134 years. Best reds: 5\u201310 years"}},
+  patrimonio: {name:"Patrimonio",region:"corsica",type:"Red / Rosé / White",desc:"Corsica's first appellation, on the hills above the Gulf of Saint-Florent. Reds need at least 90% Niellucciu, the local name for Sangiovese, and are the most structured on the island. Whites are pure Vermentinu, dry and floral.",stats:{hectares:"~410 ha",grapes:"Niellucciu minimum 90% (red), 75% (rosé); Vermentinu 100% (white)",ageing:"Red: 3–10 years. White: 1–3 years. Rosé: drink young"}},
+  ajaccio: {name:"Ajaccio",region:"corsica",type:"Red / Rosé / White",desc:"Hillside vineyards on granite around the Gulf of Ajaccio, in the sunniest part of Corsica. This is the home of Sciaccarellu, which gives pale, fine and spicy reds. It must make up at least 40% of reds and rosés.",stats:{hectares:"~250 ha",grapes:"Sciaccarellu minimum 40% (red, rosé); Vermentinu minimum 80% (white)",ageing:"Red: 3–8 years. White: 1–3 years. Rosé: drink young"}},
+  vin_de_corse: {name:"Vin de Corse",region:"corsica",type:"Red / Rosé / White",desc:"The regional appellation, also labelled Corse. Around 95% of it comes from the east coast between Bastia and Solenzara. About 60% of the wine is rosé and 30% red. Five areas may add their own name: Calvi, Coteaux du Cap Corse, Figari, Porto-Vecchio and Sartène.",stats:{hectares:"~1,590 ha",grapes:"Niellucciu, Sciaccarellu, Grenache (red, rosé); Vermentinu minimum 75% (white)",ageing:"Red: 2–5 years. White: 1–2 years. Rosé: drink young"}},
+  corse_calvi: {name:"Corse Calvi",region:"corsica",type:"Red / Rosé / White",desc:"The vineyards of the Balagne in the north west, between Calvi and L'Île-Rousse, one of the driest and hottest parts of the island. Pale rosés for early drinking, citrus scented whites and fairly structured reds. Growers here work organically or are converting.",stats:{hectares:"~260 ha",grapes:"Niellucciu, Sciaccarellu, Grenache (red, rosé); Vermentinu minimum 75% (white)",ageing:"Red: 3–8 years. White: 1–3 years. Rosé: drink young"}},
+  corse_cap_corse: {name:"Corse Coteaux du Cap Corse",region:"corsica",type:"Red / Rosé / White",desc:"A handful of estates on steep schist terraces along the northern peninsula, where the wind blows about 200 days a year. Best known for elegant, floral whites. The reds are made to keep.",stats:{hectares:"~20 ha",grapes:"Vermentinu minimum 80% (white); Niellucciu, Sciaccarellu, Grenache (red, rosé)",ageing:"Red: 4–10 years. White: 2–4 years. Rosé: drink young"}},
+  muscat_cap_corse: {name:"Muscat du Cap Corse",region:"corsica",type:"Sweet fortified",desc:"A Vin Doux Naturel from Muscat à Petits Grains, grown on terraces in Cap Corse and around Patrimonio. Grape spirit stops the fermentation, so at least 90 g of sugar per litre remain. Citrus, quince and dried fruit, with a slightly bitter finish.",stats:{hectares:"~45 ha",grapes:"Muscat à Petits Grains 100%",ageing:"2–10 years"}},
+  corse_sartene: {name:"Corse Sartène",region:"corsica",type:"Red / Rosé / White",desc:"Granite hills and valleys in the south west, around Sartène, Propriano and the Ortolo valley. Sciaccarellu leads the reds, which are spicy and full. Whites are dry and fruity.",stats:{hectares:"~230 ha",grapes:"Sciaccarellu, Niellucciu, Grenache (red, rosé); Vermentinu minimum 75% (white)",ageing:"Red: 3–8 years. White: 1–3 years. Rosé: drink young"}},
+  corse_figari: {name:"Corse Figari",region:"corsica",type:"Red / Rosé / White",desc:"The southernmost vineyard of Corsica, on poor, dry granite soils exposed to strong wind. Possibly the oldest wine area in Corsica. Deep coloured, well structured reds and floral whites, with some growers reviving rare local grapes.",stats:{hectares:"~160 ha",grapes:"Niellucciu, Sciaccarellu, Grenache (red, rosé); Vermentinu minimum 75% (white)",ageing:"Red: 4–10 years. White: 2–4 years. Rosé: drink young"}},
+  corse_porto_vecchio: {name:"Corse Porto-Vecchio",region:"corsica",type:"Red / Rosé / White",desc:"A small area on the dry and windy south east coast, on granite soils facing the sea. Round, elegant reds with a scent of the maquis, fine rosés and dry whites that suit seafood.",stats:{hectares:"~85 ha",grapes:"Niellucciu, Sciaccarellu, Grenache (red, rosé); Vermentinu minimum 75% (white)",ageing:"Red: 3–8 years. White: 1–3 years. Rosé: drink young"}},
 };
 
 // Leading producers and value picks, researched pass
@@ -962,6 +994,15 @@ APPELLATIONS.roussette_de_savoie.leading = ["Domaine Dupasquier (Marestel)", "Do
 APPELLATIONS.crepy.leading = ["Domaine Mercier", "Goutte d'Or"]; APPELLATIONS.crepy.value = {name:"Domaine Mercier",note:"a lesser-known Chasselas style worth seeking out for its low price and easy charm"};
 APPELLATIONS.seyssel.leading = ["Maison Mollex", "Domaine de Bellevue"]; APPELLATIONS.seyssel.value = {name:"Maison Mollex",note:"one of the appellation's few remaining dedicated producers"};
 APPELLATIONS.bugey.leading = ["Franck Peillot", "Domaine de la Cerdon (Renardat-Fâche)"]; APPELLATIONS.bugey.value = {name:"Renardat-Fâche",note:"the reference producer for Bugey Cerdon's lightly sweet sparkling rosé"};
+APPELLATIONS.patrimonio.leading = ["Domaine Antoine Arena", "Yves Leccia", "Domaine Leccia", "Domaine Orenga de Gaffory", "Clos Signadore"];
+APPELLATIONS.ajaccio.leading = ["Domaine de Vaccelli", "Clos Capitoro", "Domaine Comte Peraldi", "Clos d'Alzeto"];
+APPELLATIONS.vin_de_corse.leading = ["Clos Venturi", "Clos Canereccia"];
+APPELLATIONS.corse_calvi.leading = ["Domaine d'Alzipratu", "Clos Culombu", "Clos Landry", "Domaine Maestracci"];
+APPELLATIONS.corse_cap_corse.leading = ["Clos Nicrosi", "Domaine Pieretti"];
+APPELLATIONS.muscat_cap_corse.leading = ["Clos Nicrosi", "Domaine Antoine Arena"];
+APPELLATIONS.corse_sartene.leading = ["Domaine Saparale", "Domaine Sant'Armettu", "Domaine Fiumicicoli", "Domaine Pero Longo"];
+APPELLATIONS.corse_figari.leading = ["Clos Canarelli", "Domaine de Tanella"];
+APPELLATIONS.corse_porto_vecchio.leading = ["Domaine de Torraccia"];
 
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -1424,7 +1465,7 @@ function renderAppellation(a, id) {
     });
     h+=`</div>`;
   }
-  h+=`<div class="tip-box" style="border-left-color:${rc}">Return to <span style="cursor:pointer;text-decoration:underline;color:${rc}" onclick="selectRegion('${a.region}')">${r?.name||'the region'}</span> to see all appellations and producers.</div>`;
+  h+=`<div class="tip-box" style="border-left-color:${rc}">Return to <span style="cursor:pointer;text-decoration:underline;color:${rc}" onclick="selectRegion('${a.region}')">${r?.name||'the region'}</span> to see all appellations${r?.producers?.length?' and producers':''}.</div>`;
   if (a.leading?.length) {
     h+=`<p class="sec-lbl">Leading names</p><div class="app-grid">`;
     a.leading.forEach(n=>h+=`<span class="app-tag" style="background:${rc}16;color:${rc};border-color:${rc}40;cursor:default">${n}</span>`);
@@ -1556,7 +1597,8 @@ function renderGrape(g) {
   thHtml+='</tr></thead>';
   tbl.innerHTML=thHtml;
   const tbody=document.createElement('tbody');
-  Object.values(TERROIR.regions).forEach(r=>{
+  // Regions without vintage ratings (Corsica) are left out
+  Object.values(TERROIR.regions).filter(r=>Object.keys(r.vintages||{}).length).forEach(r=>{
     const tr=document.createElement('tr');
     let cells=`<td onclick="selectRegion('${r.id}')">${r.name}</td>`;
     years.forEach(y=>{

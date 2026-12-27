@@ -254,6 +254,22 @@ const TERROIR = {
         "2019": { rating: 93, notes: "Excellent balance. Drink 2025–2045." }
       },
       producers: ["ganevat", "tissot", "renardiere", "ardoisieres", "dupasquier"]
+    },
+
+    corsica: {
+      id: "corsica",
+      name: "Corsica",
+      style: "Island · Local grapes",
+      color: "#0f7c90",
+      lon: 9.1, lat: 42.1,
+      summary: "A mountainous island with vineyards mostly along the coast. Local grapes set it apart: Niellucciu for structured reds, Sciaccarellu for pale and spicy ones, and Vermentinu for the whites. Rosé is the most produced colour. Patrimonio, Ajaccio and Muscat du Cap Corse have their own appellations, the other appellation wines are labelled Vin de Corse, and five areas may add their own name.",
+      climate: "Mediterranean, with more than 2,500 hours of sun a year. Frequent wind and the breezes from sea and mountains cool the vines. Rain falls mostly in autumn and spring.",
+      soils: "Granite in the west and south, schist on Cap Corse, clay and limestone around Patrimonio, alluvial soils on the east coast.",
+      grapes: [],
+      appellations: ["patrimonio", "corse_cap_corse", "muscat_cap_corse", "corse_calvi", "ajaccio", "corse_sartene", "corse_figari", "corse_porto_vecchio", "vin_de_corse"],
+      pairings: ["Corsican charcuterie", "roast lamb", "wild boar stew", "sheep cheese", "brocciu cheese", "grilled fish", "bouillabaisse"],
+      vintages: {},
+      producers: []
     }
   },
 
@@ -2166,6 +2182,108 @@ const SUBREGIONS = {
       similar:[{id:'cremant_de_loire',why:'drier sparkling wine with more structure'},{id:'beaujolais_aoc',why:'light Gamay without bubbles'}],
       appellations:['bugey']
     }
+  ],
+  corsica: [
+    {
+      id:'patrimonio_cap_corse', name:'Patrimonio & Cap Corse', wines:'Red, white, rosé and sweet Muscat',
+      tagline:'The most structured reds of the island, and its sweet Muscat.',
+      summary:'The north of the island. Patrimonio was the first Corsican appellation and is known for firm reds from Niellucciu, the same grape as Sangiovese in Tuscany. Its whites are pure Vermentinu. On Cap Corse, the narrow peninsula to the north, a few estates work steep schist terraces. They make elegant whites and Muscat du Cap Corse, a sweet fortified wine.',
+      climate:'Mediterranean and very windy, about 200 days a year on Cap Corse.',
+      soils:'Clay and limestone around Patrimonio, schist on Cap Corse.',
+      hectares:'~480 ha', grandsCrus:'None',
+      grapes:'Niellucciu, Vermentinu, Muscat à Petits Grains, Grenache',
+      villages:'Patrimonio, Saint-Florent, Oletta, Barbaggio, Farinole, Rogliano, Luri',
+      profiles:[
+        {style:'Red', grape:'Niellucciu', body:4, acidity:4, tannin:4, sweetness:1, oak:2, aromas:'Red berries, blackcurrant, pepper, spice with age'},
+        {style:'White', grape:'Vermentinu', body:3, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Hawthorn, broom, white flowers, exotic fruit'},
+        {style:'Sweet white', grape:'Muscat à Petits Grains', body:4, acidity:3, tannin:0, sweetness:5, oak:1, aromas:'Citrus peel, quince, apricot, fresh grapes'}
+      ],
+      choose:'You like Chianti and want a Mediterranean red with grip, or a Muscat for dessert or blue cheese.',
+      pairings:['beef stew','roast lamb','sheep cheese','fruit desserts'],
+      ageing:'Patrimonio red 3 to 10 years, whites 1 to 4 years, Muscat 2 to 10 years', price:'€ to €€',
+      similar:[{id:'bandol',why:'more powerful and longer lived, from Mourvèdre'},{id:'beaumes_de_venise',why:'sweet Muscat from the Rhône'}],
+      appellations:['patrimonio','corse_cap_corse','muscat_cap_corse']
+    },
+    {
+      id:'balagne', name:'Balagne', wines:'Rosé, red and white',
+      tagline:'Pale rosés and fresh whites from the hills behind Calvi.',
+      summary:'The north west coast between Calvi and L’Île-Rousse, sold as Corse Calvi. It is one of the driest and hottest parts of Corsica, with wind from the sea and high mountains close behind. Rosé is made for early drinking, whites from Vermentinu smell of citrus, and reds are fairly structured. The growers work organically or are converting.',
+      climate:'Mediterranean, hot and dry, with sea wind.',
+      soils:'Varied, with sandy granite on the higher plateau.',
+      hectares:'~260 ha', grandsCrus:'None',
+      grapes:'Niellucciu, Sciaccarellu, Grenache, Vermentinu',
+      villages:'Calvi, Calenzana, Lumio, L’Île-Rousse, Feliceto, Zilia',
+      profiles:[
+        {style:'Rosé', grape:'Sciaccarellu and Niellucciu', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Red berries, orange, white flowers, a hint of pepper'},
+        {style:'Red', grape:'Niellucciu, Sciaccarellu and Grenache', body:3, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Cherry, blackberry, spice, herbs'},
+        {style:'White', grape:'Vermentinu', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Citrus, white flowers, pear'}
+      ],
+      choose:'You want a dry rosé with more character than most, or a white for grilled fish.',
+      pairings:['grilled fish','salads','charcuterie','goat cheese'],
+      ageing:'Rosé within 1 to 2 years, whites 1 to 3 years, reds 3 to 8 years', price:'€ to €€',
+      similar:[{id:'cotes_de_provence',why:'pale dry rosé from the mainland'},{id:'cassis',why:'dry white by the sea, from Marsanne and Clairette'}],
+      appellations:['corse_calvi']
+    },
+    {
+      id:'ajaccio_hills', name:'Ajaccio hills', wines:'Red, rosé and white',
+      tagline:'Pale, spicy reds from Sciaccarellu, grown on granite.',
+      summary:'Vineyards on granite slopes around the Gulf of Ajaccio, the sunniest area of Corsica. Sciaccarellu is at home here. It gives reds that are light in colour, with soft tannin and notes of red berries, almond and spice. In style they are closer to Pinot Noir than to the firm reds of Patrimonio. Rosés are spicy and whites from Vermentinu are floral.',
+      climate:'Mediterranean, softened by the sea, cooler on the inland slopes.',
+      soils:'Poor, sandy soils on granite that drain well.',
+      hectares:'~250 ha', grandsCrus:'None',
+      grapes:'Sciaccarellu, Grenache, Niellucciu, Vermentinu',
+      villages:'Ajaccio, Peri, Cauro, Eccica-Suarella, Sari-d’Orcino, Cognocoli-Monticchi',
+      profiles:[
+        {style:'Red', grape:'Sciaccarellu led blend', body:2, acidity:3, tannin:2, sweetness:1, oak:2, aromas:'Red berries, blackcurrant, almond, pepper'},
+        {style:'Rosé', grape:'Sciaccarellu and Grenache', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Cherry, rose, spice'},
+        {style:'White', grape:'Vermentinu', body:3, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'White flowers, citrus, ripe fruit'}
+      ],
+      choose:'You like light, elegant reds and want something other than Pinot Noir.',
+      pairings:['grilled lamb','Corsican charcuterie','roast veal','bouillabaisse with rosé'],
+      ageing:'Reds 3 to 8 years, whites 1 to 3 years, rosé within 1 to 2 years', price:'€€ to €€€',
+      similar:[{id:'volnay',why:'fine and light red from Pinot Noir'},{id:'fleurie',why:'floral and supple, from Gamay, at a lower price'}],
+      appellations:['ajaccio']
+    },
+    {
+      id:'southern_corsica', name:'Southern Corsica', wines:'Red, rosé and white',
+      tagline:'Granite, wind and some of the most sought after growers.',
+      summary:'Three areas in the far south that add their name to Corse on the label. Sartène, in the south west, makes full and spicy reds led by Sciaccarellu. Figari, at the southern tip, is possibly the oldest wine area of the island, with well structured reds. Porto-Vecchio, on the dry east side, is rounder in style. Several growers here have replanted rare local grapes.',
+      climate:'Mediterranean, dry, sunny and very windy.',
+      soils:'Mostly granite, poor and dry, with some limestone.',
+      hectares:'~480 ha', grandsCrus:'None',
+      grapes:'Sciaccarellu, Niellucciu, Grenache, Vermentinu, Biancu Gentile',
+      villages:'Sartène, Propriano, Figari, Pianottoli-Caldarello, Porto-Vecchio, Bonifacio',
+      profiles:[
+        {style:'Red', grape:'Sciaccarellu and Niellucciu', body:3, acidity:3, tannin:3, sweetness:1, oak:2, aromas:'Red and black berries, spice, Mediterranean herbs'},
+        {style:'Rosé', grape:'Sciaccarellu and Niellucciu', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Strawberry, citrus, white flowers'},
+        {style:'White', grape:'Vermentinu', body:3, acidity:3, tannin:0, sweetness:1, oak:2, aromas:'White flowers, exotic fruit, a mineral note'}
+      ],
+      choose:'You want to know what Corsica does best today and accept a higher price for it.',
+      pairings:['grilled lamb','wild boar','seafood','sheep cheese'],
+      ageing:'Reds 3 to 10 years, whites 1 to 4 years, rosé within 1 to 2 years', price:'€€ to €€€',
+      similar:[{id:'gigondas',why:'fuller and warmer, from Grenache'},{id:'les_baux',why:'red with Mediterranean herbs, from Provence'}],
+      appellations:['corse_sartene','corse_figari','corse_porto_vecchio']
+    },
+    {
+      id:'eastern_plain', name:'Eastern plain', wines:'Rosé, red and white',
+      tagline:'The largest area, good for simple wines at fair prices.',
+      summary:'The only real plain of the island, on the coast between Bastia and Solenzara, with mountains behind it. Around 95% of the regional appellation Vin de Corse comes from here, part of it made by cooperatives. More than half is pale, dry rosé. Reds are soft and fruity, whites from Vermentinu are fresh. Most are meant to be drunk young.',
+      climate:'Mediterranean, warm, with mountain breezes at night.',
+      soils:'Alluvial soils, clay and sand.',
+      hectares:'~1,590 ha', grandsCrus:'None',
+      grapes:'Niellucciu, Sciaccarellu, Grenache, Syrah, Vermentinu',
+      villages:'Aléria, Ghisonaccia, Linguizzetta, Aghione',
+      profiles:[
+        {style:'Rosé', grape:'Niellucciu, Sciaccarellu and Grenache', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'Strawberry, wild rose, a hint of pepper'},
+        {style:'Red', grape:'Niellucciu led blend', body:3, acidity:3, tannin:2, sweetness:1, oak:1, aromas:'Red berries, liquorice, leather'},
+        {style:'White', grape:'Vermentinu', body:2, acidity:3, tannin:0, sweetness:1, oak:1, aromas:'White flowers, citrus, exotic fruit'}
+      ],
+      choose:'You want an easy wine for summer without spending much.',
+      pairings:['salads','grilled meat','pizza','goat cheese'],
+      ageing:'Rosé and white within 1 to 2 years, reds 2 to 5 years', price:'€',
+      similar:[{id:'coteaux_varois',why:'rosé from Provence at a similar price'},{id:'corbieres',why:'fuller everyday red from the Languedoc'}],
+      appellations:['vin_de_corse']
+    }
   ]
 };
 
@@ -2181,5 +2299,6 @@ const SUBREGION_SOURCES = {
   provence: 'Sources: Vins de Provence wine council (CIVP), 2024 harvest declarations and wine guides, rewritten in our own words.',
   languedoc: 'Sources: Languedoc wine council (CIVL), Roussillon wine council (CIVR), 2024 harvest declarations and wine guides, rewritten in our own words.',
   sw: 'Sources: INAO, South West growers’ associations, harvest declarations 2022 to 2024 and wine guides, rewritten in our own words.',
-  jura: 'Sources: INAO, French agricultural statistics 2024, Jura, Savoie and Bugey growers’ associations and wine guides, rewritten in our own words.'
+  jura: 'Sources: INAO, French agricultural statistics 2024, Jura, Savoie and Bugey growers’ associations and wine guides, rewritten in our own words.',
+  corsica: 'Sources: Corsican wine council (CIV Corse), INAO, the Corsican agricultural agency (ODARC) and wine guides, rewritten in our own words.'
 };
