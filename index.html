@@ -321,6 +321,11 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
 .wine-rgn { cursor: pointer; }
 .wine-rgn path { transition: opacity 0.18s, filter 0.18s; }
 .wine-rgn:hover path { opacity: 0.95 !important; filter: brightness(1.08) !important; }
+/* Outlines keep their width when the phone zoom enlarges the map */
+.rgn-area, .rgn-vines, .dept-lines { vector-effect: non-scaling-stroke; }
+/* Names sit beside the regions, so the phone zoom would cut them; the detail panel shows the name */
+.rgn-name { transition: opacity .3s; }
+body.mobile-zoomed .rgn-name { opacity: 0; pointer-events: none; }
 #map-panel { background: #b8d4e0; }
 /* Remove old SVG class conflicts */
 .sea, .nbr, .fr-land, .fr-border, .river, .corsica-el,
@@ -430,11 +435,12 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
 <script>
 
 // ═══════════════════════════════════════════════════════════════════
-// REAL FRANCE GEODATA — 96 departments merged into wine regions
-// Source: france-geojson by Grégoire David
+// REAL FRANCE GEODATA
+// Departments: france-geojson by Grégoire David
 // Rivers: Natural Earth 1:10m
-// Wine regions are departments, with border communes assigned by
-// INAO appellation area
+// Wine regions: INAO vineyard parcels and appellation areas
+// (open data, data.gouv.fr, November 2026). Vines for Champagne,
+// Cassis and Bellet: IGN BD TOPO
 // ═══════════════════════════════════════════════════════════════════
 // geodata loaded from geo.js
 // REGION CONFIG
@@ -454,17 +460,17 @@ const REGION_STYLE_HINT = {
 };
 
 const REGION_LABELS = {
-  champagne:  {lon:4.15,  lat:48.78, l1:'Champagne',  l2:''},
-  alsace:     {lon:7.45,  lat:48.32, l1:'Alsace',      l2:''},
-  loire:      {lon:0.55,  lat:47.18, l1:'Loire',       l2:'Valley'},
-  burgundy:   {lon:4.55,  lat:47.12, l1:'Burgundy',    l2:''},
-  beaujolais: {lon:4.55,  lat:46.08, l1:'Beaujolais',  l2:''},
-  bordeaux:   {lon:-0.45, lat:44.55, l1:'Bordeaux',   l2:''},
-  rhone:      {lon:4.88,  lat:44.42, l1:'Rh\u00f4ne', l2:''},
-  provence:   {lon:5.98,  lat:43.70, l1:'Provence',    l2:''},
-  languedoc:  {lon:2.48,  lat:43.42, l1:'Languedoc',   l2:''},
-  sw:         {lon:0.48,  lat:43.90, l1:'South-West',  l2:''},
-  jura:       {lon:6.05,  lat:46.62, l1:'Jura &',      l2:'Savoie'},
+  champagne:  {lon:5.55,  lat:48.62, l1:'Champagne',  l2:''},
+  alsace:     {lon:6.62,  lat:48.20, l1:'Alsace',      l2:''},
+  loire:      {lon:-0.35, lat:48.12, l1:'Loire',       l2:'Valley'},
+  burgundy:   {lon:3.55,  lat:47.00, l1:'Burgundy',    l2:''},
+  beaujolais: {lon:3.50,  lat:46.00, l1:'Beaujolais',  l2:''},
+  bordeaux:   {lon:-2.25, lat:45.00, l1:'Bordeaux',   l2:''},
+  rhone:      {lon:3.95,  lat:45.05, l1:'Rh\u00f4ne', l2:''},
+  provence:   {lon:6.55,  lat:44.00, l1:'Provence',    l2:''},
+  languedoc:  {lon:4.25,  lat:43.12, l1:'Languedoc',   l2:''},
+  sw:         {lon:0.95,  lat:43.20, l1:'South-West',  l2:''},
+  jura:       {lon:7.00,  lat:46.75, l1:'Jura &',      l2:'Savoie'},
   corsica:    {lon:9.06,  lat:42.12, l1:'Corsica',     l2:''},
 };
 
@@ -512,24 +518,39 @@ function labelPosition(key) {
   return (key === 'corsica' ? corsicaProjection : projection)([lon, lat]);
 }
 
-// Small hand-drawn grape cluster + leaf mark, used beside region labels.
+// Small hand-drawn grape cluster + leaf mark in the region colour, used below region names.
 // filled=true → solid cluster (red wine regions), filled=false → outline only (white/rosé regions)
 function appendGrapeMark(svg, x, y, color, filled) {
   const g = svg.append('g')
+    .attr('class','rgn-name')
     .attr('transform', `translate(${x},${y}) scale(0.62)`)
     .attr('pointer-events','none');
   const dots = [[-3,-2],[0,-3.5],[3,-2],[-4.5,1],[-1.5,0.5],[1.5,0.5],[4.5,1],[-2,4],[2,4],[0,5.8]];
   dots.forEach(([dx,dy]) => {
     g.append('circle').attr('cx',dx).attr('cy',dy).attr('r',1.9)
-      .attr('fill', filled ? '#fff' : 'none')
+      .attr('fill', filled ? color : 'none')
       .attr('fill-opacity', filled ? 0.92 : 0)
-      .attr('stroke','#fff').attr('stroke-width','.7').attr('stroke-opacity',0.85);
+      .attr('stroke',color).attr('stroke-width','.7').attr('stroke-opacity',0.85);
   });
   // leaf
   g.append('path')
     .attr('d','M -1,-6 C -5,-8 -6,-4 -3,-1 C -1,-4 1,-6 -1,-6 Z')
-    .attr('fill','#fff').attr('fill-opacity',0.55)
-    .attr('stroke','#fff').attr('stroke-width','.5').attr('stroke-opacity',0.7);
+    .attr('fill',color).attr('fill-opacity',0.55)
+    .attr('stroke',color).attr('stroke-width','.5').attr('stroke-opacity',0.7);
+}
+
+// Click and tooltip of a wine region, shared by its tap zone, its shape and its name
+function makeRegionTappable(sel, key) {
+  sel.style('cursor','pointer')
+    .on('click', () => handleRegionTap(key))
+    .on('mousemove', function(event) {
+      const rc = mapSvg.parentElement.getBoundingClientRect();
+      mapTt.style.opacity = '1';
+      mapTt.textContent = TERROIR.regions[key]?.name || key;
+      mapTt.style.left = Math.min(event.clientX - rc.left + 12, rc.width - mapTt.offsetWidth - 4) + 'px'; // stay inside the panel
+      mapTt.style.top  = (event.clientY - rc.top  - 32) + 'px';
+    })
+    .on('mouseleave', () => { mapTt.style.opacity = '0'; });
 }
 
 function buildMap() {
@@ -570,57 +591,72 @@ function buildMap() {
       .attr('stroke-width','1').attr('stroke-linecap','round').attr('opacity','.65');
   });
 
-  // Wine regions — real merged department shapes
+  // Department borders
+  const mainlandBorders = {type:'FeatureCollection', features:FRANCE_GEOJSON.features.filter(f => !isCorsica(f))};
+  const corsicaBorders  = {type:'FeatureCollection', features:FRANCE_GEOJSON.features.filter(isCorsica)};
+  svg.append('path')
+    .attr('d', geoPath(mainlandBorders) + corsicaPath(corsicaBorders))
+    .attr('fill','none').attr('stroke','#8a7d72').attr('stroke-opacity','.45').attr('stroke-width','.7')
+    .attr('class','dept-lines')
+    .attr('pointer-events','none');
+
+  // Invisible tap zones, below all regions. Kept out of the #rgn- groups, which the phone zoom measures
+  const tapLayer = svg.append('g');
+  REGION_TAP_GEOJSON.features.forEach(feat => {
+    const key = feat.properties.key;
+    if (!REGION_COLORS[key]) return;
+    const zone = tapLayer.append('path')
+      .datum(feat)
+      .attr('class','wine-tap')
+      .attr('d', key === 'corsica' ? corsicaPath : geoPath)
+      .attr('fill','transparent');
+    makeRegionTappable(zone, key);
+  });
+
+  // Wine regions — vineyards over the wider appellation area
   REGION_GEOJSON.features.forEach(feat => {
     const key = feat.properties.key;
     const color = REGION_COLORS[key];
     if (!color) return;
+    const path = key === 'corsica' ? corsicaPath : geoPath;
 
     const g = svg.append('g')
       .attr('id','rgn-'+key)
-      .attr('class','wine-rgn')
-      .style('cursor','pointer');
+      .attr('class','wine-rgn');
+
+    g.append('path')
+      .datum(REGION_AREAS_GEOJSON.features.find(f => f.properties.key === key))
+      .attr('class','rgn-area')
+      .attr('d', path)
+      .attr('fill', color).attr('fill-opacity', '0.3')
+      .attr('stroke', color).attr('stroke-width', '0.8').attr('stroke-opacity', '0.55')
+      .attr('stroke-linejoin','round');
 
     g.append('path')
       .datum(feat)
-      .attr('d', key === 'corsica' ? corsicaPath : geoPath)
-      .attr('fill', color)
-      .attr('fill-opacity', '0.9')
-      .attr('stroke', '#fff')
-      .attr('stroke-width', '2.2')
+      .attr('class','rgn-vines')
+      .attr('d', path)
+      .attr('fill', color).attr('fill-opacity', '0.9')
+      .attr('stroke', '#fff').attr('stroke-width', '0.8')
       .attr('stroke-linejoin','round');
 
-    g.on('click', () => handleRegionTap(key))
-     .on('mousemove', function(event) {
-        const rc = mapSvg.parentElement.getBoundingClientRect();
-        mapTt.style.opacity = '1';
-        mapTt.textContent = TERROIR.regions[key]?.name || key;
-        mapTt.style.left = Math.min(event.clientX - rc.left + 12, rc.width - mapTt.offsetWidth - 4) + 'px'; // stay inside the panel
-        mapTt.style.top  = (event.clientY - rc.top  - 32) + 'px';
-     })
-     .on('mouseleave', () => { mapTt.style.opacity = '0'; });
+    makeRegionTappable(g, key);
   });
 
-  // Department borders, plus region borders that run inside a department
-  const borders = [...FRANCE_GEOJSON.features, ...REGION_CUTS_GEOJSON.features];
-  const mainlandBorders = {type:'FeatureCollection', features:borders.filter(f => !isCorsica(f))};
-  const corsicaBorders  = {type:'FeatureCollection', features:borders.filter(isCorsica)};
-  svg.append('path')
-    .attr('d', geoPath(mainlandBorders) + corsicaPath(corsicaBorders))
-    .attr('fill','none').attr('stroke','#6a5d52').attr('stroke-width','1.3')
-    .attr('pointer-events','none');
-
-  // Cities
+  // Cities — they ignore the pointer, so a tap on a city opens the region below it
+  const cityLayer = svg.append('g').attr('pointer-events','none');
   CITIES_LL.forEach(c => {
     const [cx, cy] = projection([c.lon, c.lat]);
-    svg.append('circle').attr('cx',cx).attr('cy',cy).attr('r',2.2)
+    cityLayer.append('circle').attr('cx',cx).attr('cy',cy).attr('r',2.2)
       .attr('fill','#fff').attr('stroke','#8a7d72').attr('stroke-width','.8');
-    const t = svg.append('text')
+    const t = cityLayer.append('text')
       .attr('x', cx + (c.s==='r' ? 4 : -4)).attr('y', cy+1)
       .attr('text-anchor', c.s==='r' ? 'start' : 'end')
       .attr('dominant-baseline','central')
       .attr('font-family',"'Lato',sans-serif").attr('font-size','7')
-      .attr('fill','#5a4d42');
+      .attr('fill','#5a4d42')
+      .style('paint-order','stroke').style('stroke','rgba(253,249,244,.8)')
+      .style('stroke-width','1.5px').style('stroke-linejoin','round');
     t.text(c.n);
   });
 
@@ -629,13 +665,15 @@ function buildMap() {
     // Region label — hand-lettered
     const [lx, ly] = labelPosition(key);
     const t = svg.append('text')
+      .attr('class','rgn-name')
       .attr('x', lx).attr('y', ly)
       .attr('text-anchor','middle').attr('dominant-baseline','central')
       .attr('font-family',"'Caveat',cursive").attr('font-size','17')
       .attr('font-weight','700')
-      .attr('fill','#fff').attr('pointer-events','none')
-      .style('paint-order','stroke').style('stroke','rgba(0,0,0,.32)')
+      .attr('fill', d3.color(REGION_COLORS[key]).darker(.5))
+      .style('paint-order','stroke').style('stroke','rgba(253,249,244,.9)')
       .style('stroke-width','3px').style('stroke-linejoin','round');
+    makeRegionTappable(t, key);
 
     if (label.l2) {
       t.append('tspan').attr('x',lx).attr('dy','-0.5em').text(label.l1);
@@ -644,7 +682,7 @@ function buildMap() {
       t.text(label.l1);
     }
 
-    // Grape cluster mark beside the label
+    // Grape cluster mark below the label
     const markerDy = label.l2 ? 25 : 11;
     appendGrapeMark(svg, lx, ly + markerDy, REGION_COLORS[key], REGION_STYLE_HINT[key] !== 'white');
   });
@@ -654,6 +692,18 @@ function buildMap() {
     .attr('font-family',"'Lato',sans-serif").attr('font-size','10')
     .attr('font-weight','700').attr('fill','#7a6d62').attr('text-anchor','middle').text('N');
   svg.append('polygon').attr('points','22,31 18.5,40 22,38 25.5,40').attr('fill','#7a6d62');
+
+  // Legend — vineyards and appellation area
+  const lg = svg.append('g').attr('pointer-events','none');
+  [[514,'Vineyards',false],[526,'Appellation area',true]].forEach(([y,text,pale]) => {
+    const swatch = lg.append('rect').attr('x',16).attr('y',y-3).attr('width',10).attr('height',6)
+      .attr('fill','#8a7d72');
+    if (pale) swatch.attr('fill-opacity','.3').attr('stroke','#8a7d72').attr('stroke-width','.5');
+    lg.append('text').attr('x',30).attr('y',y)
+      .attr('dominant-baseline','central')
+      .attr('font-family',"'Lato',sans-serif").attr('font-size','9')
+      .attr('fill','#7a6d62').text(text);
+  });
 
   // Scale bar — four segments of 50 km, length taken from the projection (Earth radius 6371 km)
   const kmPerUnit = d3.geoDistance(projection.invert([0,295]), projection.invert([100,295])) * 6371 / 100;
@@ -667,12 +717,21 @@ function buildMap() {
     .attr('font-family',"'Lato',sans-serif").attr('font-size','7')
     .attr('fill','#8a7d72').attr('text-anchor','middle').text('200 km');
 
+  // Source credit, required by the open data licence
+  svg.append('text').attr('x',118).attr('y',555.5)
+    .attr('font-family',"'Lato',sans-serif").attr('font-size','8')
+    .attr('fill','#7a6d62').attr('pointer-events','none')
+    .text('Vineyards: INAO, IGN (Nov 2026)');
+
   mapLoading.classList.add('hidden');
 }
 
 function pulseRegion(key) {
-  if (!REGION_LABELS[key]) return;
-  const [cx, cy] = labelPosition(key);
+  const shapes = document.getElementById('rgn-' + key);
+  if (!shapes) return;
+  // Middle of the shapes, because the name sits beside them
+  const {x, y, width, height} = shapes.getBBox();
+  const cx = x + width / 2, cy = y + height / 2;
   const color = REGION_COLORS[key] || '#888';
   const c = d3.select(mapSvg).append('circle')
     .attr('cx', cx).attr('cy', cy).attr('r', 0)
@@ -684,10 +743,10 @@ function pulseRegion(key) {
 }
 
 function setMapActive(key) {
-  d3.selectAll('.wine-rgn path')
-    .attr('fill-opacity','0.72').attr('stroke-width','1.5');
-  d3.select('#rgn-'+key+' path')
-    .attr('fill-opacity','1').attr('stroke-width','3');
+  d3.selectAll('.rgn-vines')
+    .attr('fill-opacity','0.72').attr('stroke-width','0.8');
+  d3.select('#rgn-'+key+' .rgn-vines')
+    .attr('fill-opacity','1').attr('stroke-width','1.6');
   pulseRegion(key);
 }
 
