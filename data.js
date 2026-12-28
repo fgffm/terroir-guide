@@ -979,6 +979,285 @@ const TERROIR = {
         { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/producteurs/2095/scea-dom-cauhape/" },
         { name: "Toulouvin", url: "https://toulouvin.com/en/domaines/domaine-cauhape-43" }
       ]
+    },
+
+    clos_rougeard: {
+      id: "clos_rougeard",
+      name: "Clos Rougeard",
+      region: "loire",
+      village: "Chacé, Saumur-Champigny",
+      type: "Domaine",
+      farming: "No certificate, by choice",
+      founded: "17th century",
+      winemaker: "No current winemaker named in our sources, owned by the Bouygues family",
+      bio: "Clos Rougeard became the reference for Cabernet Franc in the Loire under the brothers Jean-Louis, known as Charly, and Bernard Foucault, the eighth generation of their family. They avoided chemicals long before this was common and never asked for a certificate. Charly died in 2015, and the Bouygues family bought the estate in 2017. The reds spend 18 to 24 months in barrel. The estate makes only about 20,000 bottles a year, and the prices below come from auctions.",
+      hectares: 10,
+      price_tier: "€€€€",
+      wines: [
+        { name: "Saumur-Champigny Le Clos", grapes: ["Cabernet Franc 100%"], notes: "The blend of the estate's plots. Small red berries, ripe pepper and light smoke, silky and long.", drinking: "Now–2030", price: "€137 bid at auction (2017 vintage)" },
+        { name: "Saumur-Champigny Les Poyeux", grapes: ["Cabernet Franc 100%"], notes: "From a single plot on sandy soil. Red fruit, full body, refined and well balanced.", drinking: "Now–2030", price: "€189 auction estimate (2017 vintage)" }
+      ],
+      sources: [
+        { name: "Hameau Albert 1er", url: "https://www.hameaualbert.fr/sites/default/files/2019-09/Clos%20Rougeard.pdf" },
+        { name: "iDealwine, estate", url: "https://www.idealwine.com/it/tenuta/3023-Clos-Rougeard.jsp" },
+        { name: "iDealwine, Les Poyeux", url: "https://www.idealwine.com/en/wine-prices/104868-2017-Bottle-Loire-Valley-Saumur-Champigny-Les-Poyeux-Clos-Rougeard-red" },
+        { name: "Vintage and Vine", url: "https://www.vintageandvine.com/producers/loire-valley/clos-rougeard" }
+      ],
+      unverified: "the drinking windows, which we based on those given for the 2018 and 2019 vintages"
+    },
+
+    baumard: {
+      id: "baumard",
+      name: "Domaine des Baumard",
+      region: "loire",
+      village: "Rochefort-sur-Loire, Anjou",
+      type: "Domaine",
+      farming: "No herbicides, no farming label found",
+      founded: 1955,
+      winemaker: "Florent Baumard",
+      bio: "The Baumard family has lived in Rochefort-sur-Loire since 1634, and the estate took its present form in the 1950s. Florent Baumard runs it today. It is known for two very different wines from Chenin Blanc, dry Savennières and sweet Quarts de Chaume. Both ferment at low temperature in steel tanks and rest on their lees without any oak. Since the 2005 vintage all still wines have been closed with screw caps, which was unusual in France at the time.",
+      hectares: 40,
+      price_tier: "€€",
+      wines: [
+        { name: "Savennières Clos du Papillon", grapes: ["Chenin Blanc 100%"], notes: "Dry, from schist and sand. Orchard fruit, flowers and earthy minerality, rich but with lively acidity.", drinking: "Now–2035", price: "€32.90 (2019 vintage)" },
+        { name: "Quarts de Chaume", grapes: ["Chenin Blanc 100%"], notes: "Sweet, picked by hand in several passes. Ripe fruit and honey, full and silky.", drinking: "Now–2032", price: "€57 (2017 vintage)" }
+      ],
+      sources: [
+        { name: "Vintus, estate", url: "https://vintus.com/?p=495" },
+        { name: "Vintus, Quarts de Chaume", url: "https://vintus.com/wines/quarts-de-chaume/domaine-des-baumard-quarts-de-chaume-2018/" },
+        { name: "Vintus, Clos du Papillon", url: "https://vintus.com/wines/clos-du-papillon/domaine-des-baumard-savennieres-clos-du-papillon-2019/" },
+        { name: "Divine Loire", url: "https://divineloire.fr/en/vigneron/domaine-des-baumard/" },
+        { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/producteurs/2213/domaine-des-baumard/" },
+        { name: "Vintage and Vine", url: "https://www.vintageandvine.com/producers/loire-valley/baumard" },
+        { name: "Clos des Spiritueux", url: "https://www.closdesspiritueux.com/domaine-des-baumard-clos-du-papillon-2019.html" },
+        { name: "Cavissima", url: "https://www.cavissima.com/en/products/domaine-des-baumard-2017-quarts-de-chaume" }
+      ],
+      unverified: "the drinking window of the Clos du Papillon"
+    },
+
+    marionnet: {
+      id: "marionnet",
+      name: "Domaine Henry Marionnet",
+      region: "loire",
+      village: "Soings-en-Sologne, Touraine",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1967,
+      winemaker: "Jean-Sébastien Marionnet",
+      bio: "Henry Marionnet settled in the east of Touraine, at the edge of the Sologne, in the 1960s. In 1990 he began to make wine without added sulphur, long before the idea became popular. His son Jean-Sébastien took over in 2000. About 6 hectares are planted with ungrafted vines, which is rare in France. The estate also looks after a plot of Romorantin that it dates to before phylloxera, the insect that destroyed most French vineyards in the 19th century.",
+      hectares: "60 to 63",
+      price_tier: "€",
+      wines: [
+        { name: "Touraine Première Vendange", grapes: ["Gamay 100%"], notes: "Made without added sulphur. Blackberry, black cherry and strawberry, with more colour and body than most Gamay.", drinking: "Now–2027", price: "€13.20 (2023 vintage)" },
+        { name: "Provignage", grapes: ["Romorantin 100%"], notes: "Dry white from the oldest vines of the estate, still on their own roots.", drinking: "Now–2032", price: "€77.50 (2020 vintage)" }
+      ],
+      sources: [
+        { name: "Domaine Henry Marionnet", url: "https://henry-marionnet.com/en/products/premiere-vendange/" },
+        { name: "Rue des Vignerons", url: "https://www.ruedesvignerons.com/en/domaine/1976/domaine-henry-marionnet" },
+        { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/producteurs/3239/henry-marionnet" },
+        { name: "Divine Loire", url: "https://divineloire.fr/en/vigneron/domaine-de-la-charmoise/" }
+      ],
+      unverified: "the drinking window of the Provignage"
+    },
+
+    luneau_papin: {
+      id: "luneau_papin",
+      name: "Domaine Luneau-Papin",
+      region: "loire",
+      village: "Le Landreau, Muscadet",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1976,
+      winemaker: "Pierre-Marie and Marie Luneau",
+      bio: "Luneau-Papin shows how serious Muscadet can be. The estate has bottled its plots separately for more than 40 years, so that each wine reflects its own soil. Pierre-Marie Luneau and his wife Marie took over from his parents, Pierre and Monique. The grapes are picked by hand and the wines rest on their lees for 6 to 42 months. The vineyard is certified organic, and biodynamic since the 2019 vintage. Sources give its size as 27 or about 40 hectares.",
+      hectares: "27 to 40",
+      price_tier: "€€",
+      wines: [
+        { name: "Muscadet Sèvre et Maine L d'Or", grapes: ["Melon de Bourgogne 100%"], notes: "The best known wine of the estate, made since 1976. Fresh, fine and able to age.", drinking: "Now–2033", price: "€22 (2023 vintage)" },
+        { name: "Muscadet Goulaine Gula Ana", grapes: ["Melon de Bourgogne 100%"], notes: "Aged 22 months on its lees. Candied lemon, baked apple, hazelnut and wet chalk, full and salty.", drinking: "Now–2039", price: "€31.90 (2024 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine, estate", url: "https://www.idealwine.net/?p=52133" },
+        { name: "iDealwine, prices", url: "https://www.idealwine.com/en/buy-wine/domain-Luneau%20Papin" },
+        { name: "Becky Wasserman", url: "https://beckywasserman.com/domaine-luneau-papin" },
+        { name: "Vintage and Vine", url: "https://www.vintageandvine.com/producers/loire-valley/pierre-de-la-grange" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/luneau-papin-gula-ana-2021-cru-communal-goulaine-muscadet-sevre-et-maine.html" }
+      ],
+      unverified: "the drinking window of the L d'Or"
+    },
+
+    fourrier: {
+      id: "fourrier",
+      name: "Domaine Fourrier",
+      region: "burgundy",
+      village: "Gevrey-Chambertin",
+      type: "Domaine",
+      farming: "No herbicides, no farming label found",
+      founded: 1930,
+      winemaker: "Jean-Marie Fourrier",
+      bio: "Fernand Pernot began to buy vineyards in Gevrey-Chambertin around 1930. Jean-Marie Fourrier, the third generation, took over from his father Jean-Claude in 1994, aged 23. He had trained with Henri Jayer and at Domaine Drouhin. He keeps old vines, stopped using herbicides in the 1990s and uses no more than 20% new oak, so the wines taste of fruit more than of oak. Fruit from vines under 30 years old does not go into the main wines.",
+      hectares: 10,
+      price_tier: "€€€€",
+      wines: [
+        { name: "Gevrey-Chambertin Vieille Vigne", grapes: ["Pinot Noir 100%"], notes: "From old vines, aged mostly in used oak. Intense stone fruit with fine tannins.", drinking: "2027–2039", price: "€115 (2023 vintage)" },
+        { name: "Gevrey-Chambertin 1er Cru La Perrière", grapes: ["Pinot Noir 100%"], notes: "Delicate and floral, with fine tannins. Aged about 18 months in barrel.", drinking: "2028–2042", price: "€210 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Grand Cru Selections", url: "https://grandcruselections.com/domaine-fourrier" },
+        { name: "Sotheby's Wine", url: "https://wine.sothebys.com/blogs/producer/the-magnificence-of-domaine-fourrier" },
+        { name: "Chais d'œuvre", url: "https://www.chaisdoeuvre.fr/products/gevrey-chambertin-vieille-vigne-2023-domaine-fourrier" },
+        { name: "Tandem Fine Wines", url: "https://tandemfinewines.fr/produit/domaine-fourrier-gevrey-chambertin-1er-cru-la-perriere-2022/" }
+      ],
+      unverified: "the drinking window of La Perrière"
+    },
+
+    simon_bize: {
+      id: "simon_bize",
+      name: "Domaine Simon Bize et Fils",
+      region: "burgundy",
+      village: "Savigny-lès-Beaune",
+      type: "Domaine",
+      farming: "No certificate",
+      founded: 1890,
+      winemaker: "Chisa Bize, with Marielle Grivot-Bize and Hugo Bize",
+      bio: "The first Simon Bize planted vines in Savigny-lès-Beaune in 1890. Patrick Bize built the estate's reputation from the 1970s until his sudden death in 2013. His widow Chisa and his sister Marielle continued the work, and his son Hugo has joined them. Chisa has farmed part of the vineyard with biodynamic methods since 2008, without asking for a certificate. Most reds ferment as whole bunches, with little or no new oak. About a third of the wine is white.",
+      hectares: 22,
+      price_tier: "€€€",
+      wines: [
+        { name: "Savigny-lès-Beaune Aux Grands Liards", grapes: ["Pinot Noir 100%"], notes: "Juicy black fruit, flowers and a hint of liquorice, fresh with velvety tannins.", drinking: "Now–2034", price: "€61 (2022 vintage)" },
+        { name: "Savigny-lès-Beaune 1er Cru Les Vergelesses", grapes: ["Pinot Noir 100%"], notes: "From a steep slope with old vines. Black cherry, raspberry and violet, precise and silky.", drinking: "2028–2042", price: "€88 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Grand Cru Selections", url: "https://grandcruselections.com/domaine-simone-bize-new" },
+        { name: "La Cave du Château", url: "https://www.lacaveduchateau.com/domaines/domaine-simon-bize-et-fils-0.html" },
+        { name: "Marée Haute", url: "https://www.mareehaute.vin/en/products/savigny-les-beaune-aux-grands-liards-2022-simon-bize" },
+        { name: "Vin Malin", url: "https://www.vin-malin.fr/17839-simon-bize-savigny-les-beaune-1er-cru-les-vergelesses-rouge-2022.html" }
+      ],
+      unverified: "the drinking window of Aux Grands Liards and the opening year of Les Vergelesses"
+    },
+
+    rijckaert: {
+      id: "rijckaert",
+      name: "Domaine Rijckaert",
+      region: "burgundy",
+      village: "Leynes, Mâconnais",
+      type: "Domaine and négociant",
+      farming: "No farming label found",
+      founded: 1998,
+      winemaker: "Florent Rouve",
+      bio: "Jean Rijckaert, a Belgian who had co-founded the merchant house Verget, started this estate in 1998 with vines in the southern Mâconnais and in the Jura. Florent Rouve took over in 2013, and Rémi Treuvey has looked after the Jura vines since 2018. The estate also buys grapes from other growers in Burgundy. Most of the wines are white. The wines ferment with native yeasts and rest on their lees in barrel, with hardly any new oak.",
+      hectares: 9,
+      price_tier: "€€",
+      wines: [
+        { name: "Pouilly-Fuissé Vieilles Vignes", grapes: ["Chardonnay 100%"], notes: "From old vines in the Mâconnais. Aged on the lees with hardly any new oak.", drinking: "Now–2031", price: "€30 (2023 vintage)" },
+        { name: "Arbois En Paradis Vieilles Vignes", grapes: ["Chardonnay 100%"], notes: "The Jura side of the estate. White flowers, hazelnut, walnut and a touch of curry, taut and fruity.", drinking: "Now–2036", price: "€24 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine, estate", url: "https://www.idealwine.net/le-domaine-rijckaert-du-maconnais-au-jura-lamour-du-chardonnay" },
+        { name: "iDealwine, prices", url: "https://www.idealwine.com/uk/domain/4011-Rijckaert.jsp" },
+        { name: "iDealwine, En Paradis", url: "https://www.idealwine.com/en/buy-a-wine/B2110128-23777-1-bottle-Arbois-En-Paradis-Chardonnay-Vieilles-Vignes-Rijckaert-2022-White" }
+      ],
+      unverified: "the drinking window of the Pouilly-Fuissé"
+    },
+
+    foillard: {
+      id: "foillard",
+      name: "Domaine Jean Foillard",
+      region: "beaujolais",
+      village: "Villié-Morgon",
+      type: "Domaine",
+      farming: "Estate not certified as a whole",
+      founded: 1985,
+      winemaker: "Jean Foillard",
+      bio: "Jean Foillard made his first vintage with his father in 1981 and set up on his own in 1985. Alongside his neighbour Marcel Lapierre he learned to make Beaujolais with very little sulphur. About 80% of the plots are farmed organically, although the estate as a whole has no certificate. Whole bunches ferment for 10 days to 3 weeks, then the wine spends 6 to 9 months mostly in used barrels. The Côte du Py, a hill in Morgon, gives his best known wine.",
+      hectares: 20,
+      price_tier: "€€",
+      wines: [
+        { name: "Morgon Côte du Py", grapes: ["Gamay 100%"], notes: "Cherry, blackcurrant, violet and black pepper, with fine tannins and a long finish.", drinking: "Now–2033", price: "€30–34 (2023 vintage)" },
+        { name: "Morgon Corcelette", grapes: ["Gamay 100%"], notes: "Aged in large oak vats. Red fruit and sour cherry with light smoke, fresh with crisp tannins.", drinking: "Now–2033", price: "€32 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/domaine-jean-foillard-des-morgons-nature-au-sommet-du-beaujolais" },
+        { name: "Les Vins de Carole", url: "https://www.lesvinsdecarole.com/en/products/domaine-jean-foillard-cote-du-py-aoc-morgon-rouge-2023" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/domaine-jean-foillard-morgon-cote-du-py-2023.html" },
+        { name: "Cave du Pic Vert", url: "https://cavedupicvert.fr/beaujolais/590-morgon-corcelette-2023.html" }
+      ],
+      unverified: "the end of the drinking window of the Corcelette, which we set a little earlier than the shop does"
+    },
+
+    yvon_metras: {
+      id: "yvon_metras",
+      name: "Domaine Yvon Métras",
+      region: "beaujolais",
+      village: "Fleurie",
+      type: "Domaine",
+      farming: "No farming label",
+      founded: 1988,
+      winemaker: "Jules Métras, son of Yvon",
+      bio: "Yvon Métras took over the family vines in 1988 and became one of the pioneers of natural wine in Beaujolais, inspired by Marcel Lapierre and Jules Chauvet. The heart of the estate is the Grille Midi slope in Fleurie. The vines are farmed on organic and biodynamic principles, without a label. Whole bunches ferment slowly with native yeasts, and sulphur is used mainly in difficult years. His son Jules started his own wines in 2014 and now runs the family estate, with vines in Fleurie, Moulin-à-Vent and Chiroubles. Quantities are small.",
+      hectares: "just under 8",
+      price_tier: "€€€",
+      wines: [
+        { name: "Fleurie Le Printemps", grapes: ["Gamay 100%"], notes: "Crunchy red fruit and flowers with a silky texture.", drinking: "Now–2033", price: "€44 auction estimate (2023 vintage)" },
+        { name: "Fleurie Vieilles Vignes", grapes: ["Gamay 100%"], notes: "From vines around 40 years old.", drinking: "Now–2035", price: "€67 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine, estate", url: "https://www.idealwine.net/yvon-et-jules-metras-des-gamays-dexceptions/" },
+        { name: "iDealwine, Le Printemps", url: "https://www.idealwine.com/en/buy-a-wine/2388911-1-bottle-Fleurie-Le-Printemps-Yvon-Metras-2023-Red" },
+        { name: "Troppo Giovane", url: "https://troppogiovane.nl/product/yvon-metras-fleurie-vieilles-vignes-2023-750ml/" }
+      ],
+      unverified: "the drinking windows, which are more cautious than the one from iDealwine (until 2043 for Le Printemps)"
+    },
+
+    chateau_thivin: {
+      id: "chateau_thivin",
+      name: "Château Thivin",
+      region: "beaujolais",
+      village: "Odenas, Côte de Brouilly",
+      type: "Château",
+      farming: "Some wines certified, the rest in conversion",
+      founded: 1877,
+      winemaker: "Claude-Édouard Geoffray",
+      bio: "Zaccharie Geoffray bought the property on Mont Brouilly at auction in 1877, with about 2 hectares of vines. His family has stayed ever since and helped to create the Côte de Brouilly appellation in 1938. Claude-Édouard Geoffray, the sixth generation, trained in New Zealand and with Domaine Chave in the Rhône. More than 16 of the 29 hectares lie on the slopes of the old volcano. Most wines age for 7 to 9 months in large old oak vats. The estate is converting to organic farming.",
+      hectares: 29,
+      price_tier: "€€",
+      wines: [
+        { name: "Côte de Brouilly Les Sept Vignes", grapes: ["Gamay 100%"], notes: "A blend of seven plots. Peony, hawthorn and cherry, round with dark fruit and a spicy finish.", drinking: "Now–2030", price: "€20–22 (2024 vintage)" },
+        { name: "Côte de Brouilly Cuvée Zaccharie", grapes: ["Gamay 100%"], notes: "The top wine, from the oldest vines and aged in small barrels. Blackcurrant, blackberry, violet and spice.", drinking: "Now–2036", price: "€45 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Château Thivin", url: "https://www.chateau-thivin.com/en/wine/cote-brouilly-cuvee-zaccharie-4.php" },
+        { name: "iDealwine, estate", url: "https://www.idealwine.net/chateau-thivin-au-sommet-du-beaujolais/" },
+        { name: "iDealwine, prices", url: "https://www.idealwine.com/en/buy-wine/domain-Ch%C3%A2teau%20Thivin" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/chateau-thivin-les-sept-vignes-cote-de-brouilly-2024.html" },
+        { name: "Special Wine", url: "https://www.special-wine.com/fr/grands-crus-du-beaujolais-moulin-a-vent-fleurie-saint-amour/256-cote-de-brouilly-zaccharie-chateau-thivin-2023.html" },
+        { name: "Vente à la Propriété", url: "https://www.ventealapropriete.com/en/vins-Beaujolais/Chateau-Thivin/THV0032-Chateau-Thivin-Cote-de-Brouilly-Cuvee-Zaccharie-Rouge-2023" }
+      ],
+      unverified: "the drinking window of Les Sept Vignes"
+    },
+
+    dupeuble: {
+      id: "dupeuble",
+      name: "Domaine Dupeuble Père et Fils",
+      region: "beaujolais",
+      village: "Le Breuil, southern Beaujolais",
+      type: "Domaine",
+      farming: "HVE environmental label",
+      founded: 1512,
+      winemaker: "The Dupeuble family",
+      bio: "The Dupeuble family traces its estate in the south of Beaujolais back to 1512. Its basic Beaujolais costs very little. The grapes are picked by hand and ferment as whole bunches with native yeasts, without added sulphur at that stage. Many of the Gamay vines are 50 to 100 years old. They grow mostly on granite, although clay and limestone are more common in this part of the region. HVE is a French label for environmental standards on farms. The American importer Kermit Lynch has sold the wines since the late 1980s.",
+      hectares: "40 to 45",
+      price_tier: "€",
+      wines: [
+        { name: "Beaujolais Côteau Belle-Vue", grapes: ["Gamay 100%"], notes: "Redcurrant, raspberry and light pepper, with soft tannins and a very fruity finish.", drinking: "Now–2032", price: "€8.50 at the estate (2025 vintage)" },
+        { name: "Beaujolais Cuvée 1512", grapes: ["Gamay 100%"], notes: "Made only in certain years and aged in tank for more than a year. Red fruit and light spice, full and round.", drinking: "Now–2033", price: "€24.50 at the estate (2018 vintage)" }
+      ],
+      sources: [
+        { name: "Domaine Dupeuble, Belle-Vue", url: "https://beaujolaisdupeuble.fr/portfolio-item/beaujolais-rouge-coteau-belle-vue-2010/" },
+        { name: "Domaine Dupeuble, Cuvée 1512", url: "https://beaujolaisdupeuble.fr/portfolio-item/beaujolais-cuvee-1512-2/" },
+        { name: "Kermit Lynch", url: "https://kermitlynch.com/files/dupeuble.pdf" },
+        { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/producteurs/5890/earl-dupeuble-pa-re-et-fils" }
+      ]
     }
   },
 
