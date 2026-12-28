@@ -2416,7 +2416,7 @@ const QUIZ_BRANCH_STEPS = {
 
   sparkling: [
     { axis: "dosage", prompt_en: "Bone dry, or classic dosage?", prompt_fr: "Brut nature, ou dosage classique ?", options: [
-      { tag: "bone_dry", en: "Brut nature, no dosage",     fr: "Brut nature, sans dosage",  example: "Zero dosage grower Champagne, such as Egly-Ouriet" },
+      { tag: "bone_dry", en: "Brut nature, no dosage",     fr: "Brut nature, sans dosage",  example: "Zero dosage grower Champagne, such as the Blanc de Blancs Nature from Laherte Frères" },
       { tag: "classic",  en: "Classic brut dosage",        fr: "Dosage brut classique",     example: "Most standard Champagne house blends" }
     ]},
     { axis: "autolysis", prompt_en: "Toasty and vinous, or fresh and fruity?", prompt_fr: "Toasté et vineux, ou frais et fruité ?", options: [
