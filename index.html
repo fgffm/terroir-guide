@@ -402,7 +402,7 @@ body.mobile-zoomed.detail-visible #mobile-back-btn{display:flex;opacity:1;transf
 
     <div class="view" id="view-calendar">
       <p class="sec-lbl">Cross-region vintage guide</p>
-      <p class="cal-intro">Comparative vintage ratings across France's major regions, 2015–2023. Hover any score for tasting notes. Click a region name to explore it.</p>
+      <p class="cal-intro">Comparative vintage ratings across France's major regions, 2015–2023. Hover any score for tasting notes. Click a region name to explore it. Corsica has no scores, so its <span style="cursor:pointer;text-decoration:underline" onclick="selectRegion('corsica')">vintages are described in words</span> on its own page.</p>
       <div class="cal-legend" id="cal-legend"></div>
       <div class="cal-scroll" style="margin-top:1rem"><table class="cal-table" id="cal-table"></table></div>
     </div>
@@ -1147,6 +1147,19 @@ function selectRegion(key) {
   revealPanel();
 }
 
+// Vintage guide in words, for regions whose years have a verdict but no rating (Corsica)
+function verdictGuideHtml(r) {
+  const top='vertical-align:top';
+  let h=`<p class="sec-lbl">Vintage guide</p><table class="vtable"><thead><tr><th>Year</th><th style="width:96px">Verdict</th><th>Notes</th></tr></thead><tbody>`;
+  Object.entries(r.vintages).sort((a,b)=>b[0]-a[0]).forEach(([yr,v])=>{
+    h+=`<tr><td style="${top}"><span class="v-yr">${yr}</span></td><td style="${top}"><span class="v-sc" style="font-size:12px;color:${r.color}">${v.verdict}</span></td><td style="${top};font-size:11.5px">${v.notes}</td></tr>`;
+  });
+  h+=`</tbody></table>`;
+  const s=r.vintage_source;
+  if (s) h+=`<p class="sub-foot">Source: <a href="${s.url}" target="_blank" rel="noopener" style="color:inherit">${s.name}</a>, the regional wine research centre, rewritten in our own words. These are early verdicts, mostly written within a few months of the harvest. No reliable scores exist for ${r.name}.</p>`;
+  return h;
+}
+
 function renderRegion(r) {
   const tagBg=r.color+'1a';
   let h=`<div class="rg-head">
@@ -1187,7 +1200,10 @@ function renderRegion(r) {
     h+=`</div>`;
   }
 
-  if (r.vintages && Object.keys(r.vintages).length) {
+  const vints=Object.values(r.vintages||{});
+  if (vints.some(v=>v.verdict) && !vints.some(v=>v.rating)) {
+    h+=verdictGuideHtml(r);
+  } else if (vints.length) {
     h+=`<p class="sec-lbl">Vintage guide</p><table class="vtable"><thead><tr><th>Year</th><th>Score</th><th style="width:90px"></th><th>Notes</th></tr></thead><tbody>`;
     Object.entries(r.vintages).sort((a,b)=>b[0]-a[0]).forEach(([yr,v])=>{
       const pct=((v.rating-85)/15*100).toFixed(0);
@@ -1602,8 +1618,8 @@ function renderGrape(g) {
   thHtml+='</tr></thead>';
   tbl.innerHTML=thHtml;
   const tbody=document.createElement('tbody');
-  // Regions without vintage ratings (Corsica) are left out
-  Object.values(TERROIR.regions).filter(r=>Object.keys(r.vintages||{}).length).forEach(r=>{
+  // The calendar compares scores, so regions with no rated years (Corsica, described in words) are left out
+  Object.values(TERROIR.regions).filter(r=>Object.values(r.vintages||{}).some(v=>v.rating)).forEach(r=>{
     const tr=document.createElement('tr');
     let cells=`<td onclick="selectRegion('${r.id}')">${r.name}</td>`;
     years.forEach(y=>{

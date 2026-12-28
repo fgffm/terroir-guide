@@ -268,7 +268,19 @@ const TERROIR = {
       grapes: [],
       appellations: ["patrimonio", "corse_cap_corse", "muscat_cap_corse", "corse_calvi", "ajaccio", "corse_sartene", "corse_figari", "corse_porto_vecchio", "vin_de_corse"],
       pairings: ["Corsican charcuterie", "roast lamb", "wild boar stew", "sheep cheese", "brocciu cheese", "grilled fish", "bouillabaisse"],
-      vintages: {},
+      // No scores exist for Corsica, so each year has a verdict in words instead of a rating
+      vintages: {
+        "2026": { verdict: "Very good", notes: "The wettest winter since 1959, then the hottest summer since at least 1947. Early and very large harvest. Fruity, concentrated reds with ripe, silky tannins, and rich, aromatic whites that are low in acidity." },
+        "2025": { verdict: "Very successful", notes: "Results differed from area to area, but the year went very well for the island as a whole." },
+        "2024": { verdict: "Good, easy to drink", notes: "Drought in the east, then rain from mid August. About 15% less wine than in 2023. Pleasant, round and fresh in all three colours." },
+        "2023": { verdict: "Rather good", notes: "A very large crop that ripened unevenly, above all in the south and on the east coast. Fresh whites and rosés, and good potential in the reds." },
+        "2022": { verdict: "More than satisfactory", notes: "Drought until August, then rain. Supple reds with good colour and harmonious whites and rosés, though quality varied between estates." },
+        "2021": { verdict: "Superb", notes: "April frost in the south and months of drought cut the crop by 10 to 15%. Elegant, concentrated wines in all colours, with ripe tannins in the reds." },
+        "2020": { verdict: "Balanced, very promising", notes: "Mildew, leafhoppers and slow ripening made it a hard season. Aromatic whites and rosés, and clean, attractive reds." },
+        "2019": { verdict: "Fine, small crop", notes: "A cool May and summer drought cut the crop by 20 to 25%, most of all in the south. Fresh, balanced whites and rosés, and concentrated reds." },
+        "2018": { verdict: "Remarkably balanced", notes: "A wet spring with heavy mildew was hard on growers. Silky reds from Niellucciu, supple ones from Sciaccarellu, and clean, aromatic whites." }
+      },
+      vintage_source: { name: "CRVI de Corse", url: "https://www.crvi.corsica/category/caracterisation-du-millesime/" },
       producers: ["antoine_marie_arena", "alzipratu", "vaccelli", "abbatucci", "canarelli", "clos_venturi"]
     }
   },
