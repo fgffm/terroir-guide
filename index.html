@@ -1447,7 +1447,7 @@ function selectAppellation(id, pushStack=true) {
 function renderAppellation(a, id) {
   const r=TERROIR.regions[a.region];
   const rc=r?.color||'#888';
-  const prods=Object.values(TERROIR.producers).filter(p=>p.region===a.region).slice(0,4);
+  const prods=Object.values(TERROIR.producers).filter(p=>p.appellations?.includes(id));
   const sub=subregionOf(id);
   const subLink=sub?` · <span class="sub-link" style="color:${rc}" onclick="selectSubregion('${sub.id}')">${sub.name}</span>`:'';
   let h=`<div class="app-head"><div class="app-name">${a.name}</div><div class="app-region-lbl">${r?.name||a.region}${subLink} · ${a.type}</div>
@@ -1457,7 +1457,7 @@ function renderAppellation(a, id) {
   if (a.stats?.ageing)   h+=`<span class="app-stat">⌛ ${a.stats.ageing}</span>`;
   h+=`</div><p class="app-desc">${a.desc}</p></div>`;
   if (prods.length) {
-    h+=`<p class="sec-lbl">Producers in this region</p><div class="prod-cards">`;
+    h+=`<p class="sec-lbl">Producers of this wine</p><div class="prod-cards">`;
     prods.forEach(p=>{
       const fb=p.farming?.toLowerCase();
       const fb2=fb?.includes('biodynamic')?'<span class="badge bio">Biodynamic</span>':fb?.includes('organic')?'<span class="badge organic">Organic</span>':fb?.includes('natural')?'<span class="badge natural">Natural</span>':'';
@@ -1508,7 +1508,7 @@ function renderProducer(p) {
   if (p.wines?.length) {
     h+=`<p class="sec-lbl">Wines</p><div class="wine-cards">`;
     p.wines.forEach(w=>{
-      h+=`<div class="wine-card"><div class="wc-name">${w.name}</div><div class="wc-grapes">${w.grapes.join(' · ')}</div><div class="wc-notes">${w.notes}</div><div class="wc-meta"><span>⌛ ${w.drinking}</span><span>€ ${w.price}</span></div></div>`;
+      h+=`<div class="wine-card"><div class="wc-name">${w.name}</div><div class="wc-grapes">${w.grapes.join(' · ')}</div><div class="wc-notes">${w.notes}</div><div class="wc-meta"><span>⌛ ${w.drinking}</span><span>${w.price}</span></div></div>`;
     });
     h+=`</div>`;
   }
