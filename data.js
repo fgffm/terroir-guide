@@ -269,7 +269,7 @@ const TERROIR = {
       appellations: ["patrimonio", "corse_cap_corse", "muscat_cap_corse", "corse_calvi", "ajaccio", "corse_sartene", "corse_figari", "corse_porto_vecchio", "vin_de_corse"],
       pairings: ["Corsican charcuterie", "roast lamb", "wild boar stew", "sheep cheese", "brocciu cheese", "grilled fish", "bouillabaisse"],
       vintages: {},
-      producers: []
+      producers: ["antoine_marie_arena", "alzipratu", "vaccelli", "abbatucci", "canarelli", "clos_venturi"]
     }
   },
 
@@ -1699,6 +1699,164 @@ const TERROIR = {
         { name: "Wineck", url: "https://wineck.fr/brands/domaine-dupasquier/" }
       ],
       unverified: "the drinking windows"
+    },
+
+    antoine_marie_arena: {
+      id: "antoine_marie_arena",
+      name: "Domaine Antoine-Marie Arena",
+      region: "corsica",
+      village: "Patrimonio",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 2014,
+      winemaker: "Antoine-Marie Arena",
+      appellations: ["patrimonio"],
+      bio: "The Arena family has farmed in Patrimonio since the 18th century, and Antoine Arena made its name one of the best known in Corsica. In 2014 the vineyard was divided. The sons Antoine-Marie and Jean-Baptiste now each bottle their own wines, and their parents kept about 4 hectares. Antoine-Marie had run the family cellar since 2004. He farms the limestone slopes of Carco and Hauts de Carco without chemical treatments and extracts his reds gently.",
+      hectares: "6 to 7",
+      price_tier: "€€",
+      wines: [
+        { name: "Patrimonio Carco Rouge", grapes: ["Niellucciu 100%"], notes: "Dark fruit and aromatic herbs. Fresh and fine, with clear tannins that soften with some age.", drinking: "2027–2036", price: "€33 (2023 vintage)" },
+        { name: "Patrimonio Hauts de Carco Blanc", grapes: ["Vermentinu 100%"], notes: "Ripe white fruit and a light chalky note. Taut and round at once, with a salty finish. Keeps longer than most whites of the area.", drinking: "Now–2034", price: "€35–37 (2024 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/antoine-marie-arena-la-releve-de-patrimonio" },
+        { name: "iDealwine shop", url: "https://www.idealwine.com/en/buy-a-wine/2682613-1-bottle-Patrimonio-Carco-Antoine-Marie-Arena-2023-Red" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/antoine-marie-arena-patrimonio-hauts-de-carco-blanc-2024.html" },
+        { name: "La Compagnie des Bonnes Bouteilles", url: "https://lacompagniedesbonnesbouteilles.fr/produit/vin-blanc-antoine-marie-arena-patrimonio-haut-de-carco-blanc-2024-75cl/" },
+        { name: "Le Vin dans les Voiles", url: "https://levindanslesvoiles.com/products/hauts-de-carco-domaine-antoine-marie-arena" }
+      ],
+      unverified: "the opening year of the red"
+    },
+
+    alzipratu: {
+      id: "alzipratu",
+      name: "Domaine d'Alzipratu",
+      region: "corsica",
+      village: "Zilia, Balagne",
+      type: "Domaine",
+      farming: "Organic",
+      founded: "1960s",
+      winemaker: "Pierre Acquaviva",
+      appellations: ["corse_calvi"],
+      bio: "Baron Henry Louis de La Grange created this estate in the hills behind Calvi in the 1960s. Maurice Acquaviva ran it from 1992, his family took it over in 1996, and Pierre Acquaviva leads it today with his wife Cecilia. The vines grow on granite sand between the sea and mountains of almost 2,000 metres. Fiumeseccu is the fresh, simple range and Pumonte the more serious one. Both come in red, white and rosé.",
+      hectares: 40,
+      price_tier: "€€",
+      wines: [
+        { name: "Corse Calvi Fiumeseccu Rouge", grapes: ["Niellucciu", "Sciaccarellu", "Grenache", "Syrah"], notes: "Red fruit, crisp and juicy, with a light peppery finish.", drinking: "Now–2030", price: "€17–20 (2025 vintage)" },
+        { name: "Corse Calvi Pumonte Rouge", grapes: ["Mainly Sciaccarellu and Niellucciu"], notes: "Blackberry, blueberry, liquorice, leather and dried herbs. Dense, with velvety tannins.", drinking: "Now–2030", price: "€28 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Infinivin", url: "https://www.infinivin.com/en/domaines/domaine-d-alzipratu-228" },
+        { name: "Infinivin, Fiumeseccu", url: "https://www.infinivin.com/en/alzipratu-fiumeseccu-corse-calvi-red-wine-3772.html" },
+        { name: "Comptoir des Millésimes", url: "https://www.comptoirdesmillesimes.com/domaine-alzipratu/pumonte-rouge-2023-domaine-alzipratu.html" },
+        { name: "Visit Corsica", url: "https://www.visit-corsica.com/fr/Mon-sejour/Producteurs-et-degustation/Toutes-les-productions/DOMAINE-ALZIPRATU" }
+      ],
+      unverified: "the drinking window of the Pumonte"
+    },
+
+    vaccelli: {
+      id: "vaccelli",
+      name: "Domaine de Vaccelli",
+      region: "corsica",
+      village: "Cognocoli-Monticchi, Ajaccio",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1962,
+      winemaker: "Gérard Courrèges",
+      appellations: ["ajaccio"],
+      bio: "Roger Courrèges, a winegrower from Algeria, bought this land in the Taravo valley in 1962. His grandchildren Gérard and Nathalie have run it since 2000. It has been farmed organically since 2008 and certified since 2019. The vines stand on sandy granite a few kilometres from the sea, and Sciaccarellu gives about 80% of the reds. The oldest vines of the Granit plot were planted in 1973. The single plot wines are made in small amounts and have become expensive.",
+      hectares: 20.5,
+      price_tier: "€€€",
+      wines: [
+        { name: "Ajaccio Unu Rouge", grapes: ["Sciaccarellu 100%"], notes: "Light and airy: fresh red berries, sour cherry, mild spice and a hint of wild herbs. Soft tannins.", drinking: "Now–2031", price: "€22–24 (2024 vintage)" },
+        { name: "Ajaccio Granit Rouge", grapes: ["Sciaccarellu"], notes: "Blood orange and black fruit, with a slight touch of vanilla from the oak. Dense and complex.", drinking: "Now–2033", price: "€80–90 estimate at auction (2022 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/domaine-vaccelli-licone-corse/" },
+        { name: "iDealwine auctions", url: "https://www.idealwine.com/en/buy-a-wine/2675146-1-bottle-Ajaccio-Granit-Vaccelli-2022-Red" },
+        { name: "Vins et Millésimes", url: "https://www.vinsetmillesimes.com/en/9630-vaccelli" },
+        { name: "Clos des Millésimes", url: "https://www.closdesmillesimes.com/corse-domaine-de-vaccelli-unu-rouge-2024.html" },
+        { name: "Mon Caviste", url: "https://www.moncaviste.fr/produit/domaine-vaccelli-ajaccio-rouge-unu-2024/" }
+      ]
+    },
+
+    abbatucci: {
+      id: "abbatucci",
+      name: "Domaine Comte Abbatucci",
+      region: "corsica",
+      village: "Casalabriva, Taravo valley",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1950,
+      winemaker: "Jean-Charles Abbatucci",
+      appellations: [],
+      bio: "In the 1960s Antoine Abbatucci collected cuttings of old Corsican grapes from abandoned village vineyards and planted them on a single plot, which saved many of them. His son Jean-Charles grafted these varieties onto the estate's vines and has farmed biodynamically since 2000. Sheep graze between the rows in winter. The estate lies within the Ajaccio area, but he disagrees with the rules of the appellation and sells all his wines as Vin de France.",
+      hectares: "18 to 21",
+      price_tier: "€€€",
+      wines: [
+        { name: "Faustine Rouge", grapes: ["Sciaccarellu 70%", "Niellucciu 30%"], notes: "Black fruit, wild berries, spice and pepper, with the scent of the maquis. Round and long.", drinking: "Now–2034", price: "€28–29 (2024 vintage)" },
+        { name: "Ministre Impérial", grapes: ["Sciaccarellu", "Niellucciu", "Morescola", "Morescono", "Montanaccia", "Carcaghjolu Neru", "Aleatico"], notes: "Redcurrant, blackcurrant, myrtle and a subtle hint of oak. Fine tannins and a long finish.", drinking: "2028–2033", price: "€70 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Vintage and Vine", url: "https://vintageandvine.com/domaine-comte-abbatucci" },
+        { name: "Vinatis", url: "https://www.vinatis.com/maisons/domaine-comte-abbatucci" },
+        { name: "Clos des Millésimes", url: "https://closdesmillesimes.com/35267-clos-des-millesimes-domaine-abbatucci---faustine-rouge-2024.html" },
+        { name: "Les Grappes, Faustine", url: "https://www.lesgrappes.com/en/collections/nos-vins/products/corse-domaineconteabbatucci-faustine-rouge-2024" },
+        { name: "Les Grappes, Ministre Impérial", url: "https://www.lesgrappes.com/en/products/corse-domaineconteabbatucci-ministreimperial-rouge-2023" }
+      ]
+    },
+
+    canarelli: {
+      id: "canarelli",
+      name: "Clos Canarelli",
+      region: "corsica",
+      village: "Figari",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1993,
+      winemaker: "Yves Canarelli",
+      appellations: ["corse_figari"],
+      bio: "Yves Canarelli took over the family vines in 1993 and brought attention to Figari, at the southern tip of the island. The estate has been certified organic since 2002 and has worked biodynamically since 2006. He replanted local grapes such as Biancu Gentile, Carcaghjolu Neru and Minustellu, and also farms limestone soil near Bonifacio and an old plot of ungrafted vines. The wines ferment with native yeasts, and some of them do so in clay amphorae.",
+      hectares: "32 to 40",
+      price_tier: "€€€",
+      wines: [
+        { name: "Corse Figari Rouge", grapes: ["Niellucciu 80%", "Sciaccarellu, Carcaghjolu Neru and Syrah 20%"], notes: "Black fruit with smoky, wild notes. Fine tannins and a long finish.", drinking: "Now–2034", price: "€29–35 (2023 vintage)" },
+        { name: "Amphora Blanc", grapes: ["Vermentinu 100%"], notes: "Lime, wild herbs and the scent of the maquis. Powerful but balanced, with a salty finish.", drinking: "Now–2030", price: "€54 (2024 vintage)" }
+      ],
+      sources: [
+        { name: "Vins et Millésimes", url: "https://www.vinsetmillesimes.com/en/7581-clos-canarelli" },
+        { name: "Comptoir des Millésimes", url: "https://www.comptoirdesmillesimes.com/clos-canarelli/corse-figari-rouge-2023-clos-canarelli.html" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-a-wine/2670139-1-bottle-Figari-Clos-Canarelli-2023-Red" },
+        { name: "Les Passionnés du Vin", url: "https://en.lespassionnesduvin.com/clos-canarelli-amphora-blanc-2024.html" },
+        { name: "Cavissima", url: "https://www.cavissima.com/en/collections/corse-clos-canarelli" }
+      ],
+      unverified: "the drinking window of the white, on which shops differ"
+    },
+
+    clos_venturi: {
+      id: "clos_venturi",
+      name: "Clos Venturi",
+      region: "corsica",
+      village: "Piedigriggio, central Corsica",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 2005,
+      winemaker: "Jean-Marc and Manu Venturi",
+      appellations: ["vin_de_corse"],
+      bio: "Most Corsican vineyards lie near the coast. Clos Venturi and its sister estate Domaine Vico are in the mountainous centre of the island, with vines between 300 and 500 metres. Jean-Marc Venturi and his son Manu created Clos Venturi in 2005 from the best plots of Vico, which dates from 1901. Horses and sheep help in the vineyard, everything is picked by hand, and the estate has been certified biodynamic since 2020.",
+      hectares: 28,
+      price_tier: "€€",
+      wines: [
+        { name: "Corse 1769 Blanc", grapes: ["Mainly Vermentinu"], notes: "The entry white. Fresh, fruity and crisp.", drinking: "Now–2028", price: "€22 (2023 vintage)" },
+        { name: "Corse Clos Venturi Rouge", grapes: ["Sciaccarellu", "Niellucciu", "Syrah"], notes: "Black fruit and fine spice, with the structure to age.", drinking: "Now–2034", price: "€32 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/le-clos-venturi-cap-sur-les-hauteurs-corsessi-ce-domaine-est-le-plus-eleve-en-altitude-il-est-aussi-le-plus-recent-de-toute-lile-de-beaute-cap-sur-la-corse/" },
+        { name: "iDealwine shop", url: "https://www.idealwine.com/en/buy-a-wine/2742378-1-bottle-Vin-de-Corse-Clos-Venturi-2023-Red" },
+        { name: "Vins et Millésimes", url: "https://www.vinsetmillesimes.com/en/9628-clos-venturi" },
+        { name: "Vente à la Propriété", url: "https://www.ventealapropriete.com/en/vente/ficheproduit/CLV0010" }
+      ],
+      unverified: "the drinking window of the white"
     }
   },
 
