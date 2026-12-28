@@ -1258,6 +1258,303 @@ const TERROIR = {
         { name: "Kermit Lynch", url: "https://kermitlynch.com/files/dupeuble.pdf" },
         { name: "Guide Hachette", url: "https://www.hachette-vins.com/guide-vins/producteurs/5890/earl-dupeuble-pa-re-et-fils" }
       ]
+    },
+
+    chateau_simone: {
+      id: "chateau_simone",
+      name: "Château Simone",
+      region: "provence",
+      village: "Meyreuil, Palette",
+      type: "Château",
+      farming: "Organic",
+      founded: 1830,
+      winemaker: "The Rougier family",
+      bio: "Château Simone is by far the best known name in Palette, a tiny appellation just outside Aix-en-Provence. The Rougier family has owned it since 1830. The vines, some of them around 100 years old, face north on limestone above 200 metres, which protects them from the summer heat. White, red and rosé are all made to age, and the red spends about three years in wood. The vineyard has been certified organic since the 2021 vintage. Sources give its size as 20 to 30 hectares.",
+      hectares: "20 to 30",
+      price_tier: "€€€",
+      wines: [
+        { name: "Palette Blanc", grapes: ["Clairette 80%", "Grenache Blanc 10%", "Ugni Blanc 6%", "Bourboulenc 2%", "Muscat 2%"], notes: "White flowers, herbs and flint. Full but fresh, with a precise, salty finish.", drinking: "Now–2034", price: "€50 (2022 vintage)" },
+        { name: "Palette Rouge", grapes: ["Grenache 45%", "Mourvèdre 30%", "Cinsault 5%", "Other varieties 20%"], notes: "Black fruit, dense and powerful. The firm tannins need patience.", drinking: "2028–2037", price: "€49–50 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Cavissima", url: "https://www.cavissima.com/en/products/chateau-simone-chateau-simone-blanc-2022-palette" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/chateau-simone-palette-rouge-2022.html" },
+        { name: "La Cave Éclairée", url: "https://lacave-eclairee.fr/en/collections/purchase-wines-chateau-simone" },
+        { name: "Philippe Martinet", url: "https://www.martinet-finewines.com/product/2019-chateau-simone-rouge-palette/" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-wine/domain-Ch%C3%A2teau%20Simone" }
+      ],
+      unverified: "the opening year of the red, which the shop gives as 2025"
+    },
+
+    clos_cibonne: {
+      id: "clos_cibonne",
+      name: "Clos Cibonne",
+      region: "provence",
+      village: "Le Pradet, Côtes de Provence",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1797,
+      winemaker: "Brigitte and Claude Deforges",
+      bio: "The Roux family bought this estate near Toulon at the end of the 18th century, and it is still in family hands. André Roux replanted it with Tibouren, a rare local red grape, from about 1935. The estate is one of the 18 that carry the title Cru Classé in Côtes de Provence, granted in 1955. Its best known wine is a rosé that ages for a year in old oak vats under a thin layer of yeast, which gives it more depth than most rosés.",
+      hectares: 15,
+      price_tier: "€€",
+      wines: [
+        { name: "Tibouren Cuvée Tradition Rosé", grapes: ["Tibouren 90%", "Grenache 10%"], notes: "Strawberry, blood orange, thyme and a little smoke. Full, with firm acidity and a salty finish.", drinking: "2027–2034", price: "€26 (2024 vintage)" },
+        { name: "Tibouren Cuvée Spéciale Rouge", grapes: ["Tibouren 90%", "Grenache 10%"], notes: "Fresh red fruit, spices and dried herbs, silky with fine tannins.", drinking: "Now–2030", price: "€27.90 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Mundovin", url: "https://mundovin.com/en/clos-cibonne/47424-cuv%C3%A9e-tradition-ros%C3%A9-2024-clos-cibonne" },
+        { name: "Clos des Millésimes", url: "https://www.closdesmillesimes.com/31771-cotes-de-provence-clos-cibonne---tibouren---cuve-spciale-rouge-2023.html" },
+        { name: "Temple Wines", url: "https://templewines.eu/en/products/clos-cibonne-cuvee-speciale-tibouren-rouge-2022" }
+      ],
+      unverified: "the drinking window of the red"
+    },
+
+    begude: {
+      id: "begude",
+      name: "Domaine de la Bégude",
+      region: "provence",
+      village: "Le Castellet, Bandol",
+      type: "Domaine",
+      farming: "Biodynamic since the 2023 vintage",
+      founded: 1996,
+      winemaker: "Laurent Fortin, with cellar master Nicolas Labat",
+      bio: "La Bégude lies at more than 400 metres, the highest point of Bandol. The estate covers 517 hectares, but only 38 are planted with vines. Guillaume and Soledad Tari revived the forgotten property from 1996, and the Roulleau family bought it in 2022. Mourvèdre leads the reds, and the estate keeps a collection of 150 types of this grape. The nights are cooler up here than near the sea, which helps the wines to stay fresh.",
+      hectares: 38,
+      price_tier: "€€€",
+      wines: [
+        { name: "Bandol Rouge", grapes: ["Mourvèdre 90%", "Grenache 10%"], notes: "Aged about 18 months in oak. A wine for the cellar.", drinking: "2027–2036", price: "€41.50 (2021 vintage)" },
+        { name: "Bandol La Brûlade", grapes: ["Mourvèdre"], notes: "The top red. Pepper, wild herbs, liquorice and black fruit.", drinking: "2027–2040", price: "€75 at the estate (2019 vintage)" }
+      ],
+      sources: [
+        { name: "Domaine de la Bégude", url: "https://domainedelabegude.fr/vin-de-bandol/" },
+        { name: "La Cave des Sommeliers", url: "https://la-cave-des-sommeliers.com/acheter-vin/8827-bandol-rouge-2021-domaine-begude-bio" },
+        { name: "Vinatis", url: "https://www.vinatis.com/blog-domaine-de-la-begude-bandol-interview-guillaume-tari" },
+        { name: "1jour1vin", url: "https://www.1jour1vin.com/fr/guide-achat-vin/provence/vins-bandol/begude/21809-vin-rouge-domaine-de-la-begude-2020" }
+      ],
+      unverified: "the effect of the cool nights and both drinking windows"
+    },
+
+    richeaume: {
+      id: "richeaume",
+      name: "Domaine Richeaume",
+      region: "provence",
+      village: "Puyloubier, near Aix-en-Provence",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1972,
+      winemaker: "Sylvain Hoesch",
+      bio: "Henning Hoesch and his wife Julia founded Richeaume in 1972 at the foot of the Sainte-Victoire mountain. It was one of the first organic estates in Provence, and their son Sylvain runs it today. The wines are sold as IGP Méditerranée, which leaves more freedom in the choice of grapes. Red wines lead the range, unlike at most estates in this rosé region. Sources give between 20 and 35 hectares of vines.",
+      hectares: "20 to 35",
+      price_tier: "€€",
+      wines: [
+        { name: "Cuvée Tradition Rouge", grapes: ["Grenache", "Syrah", "Merlot"], notes: "Blackcurrant, wild berries and wild herbs, with silky tannins.", drinking: "Now–2031", price: "€22 (2023 vintage)" },
+        { name: "Cuvée Columelle Rouge", grapes: ["Cabernet Sauvignon", "Syrah", "Merlot"], notes: "Blackberry, violet and spice from ageing in oak. Full and precise, with chalky tannins.", drinking: "Now–2033", price: "€40 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "Vinalia", url: "https://www.vinalia.fr/domaine-richeaume.html" },
+        { name: "Le Petit Ballon", url: "https://www.lepetitballon.com/products/domaine-richeaume-columelle-2021-igp-mediterranee-rouge-2021" },
+        { name: "Ardoneo", url: "https://www.vin-bio-ardoneo.com/700-domaine-richeaume" }
+      ],
+      unverified: "the leading role of red wine and the drinking window of the Tradition"
+    },
+
+    mas_jullien: {
+      id: "mas_jullien",
+      name: "Mas Jullien",
+      region: "languedoc",
+      village: "Jonquières, Terrasses du Larzac",
+      type: "Domaine",
+      farming: "Certificate unclear, sources differ",
+      founded: 1985,
+      winemaker: "Olivier Jullien",
+      bio: "Olivier Jullien founded his estate in 1985 and became one of the leading names of the Terrasses du Larzac, northwest of Montpellier. He works with local grapes and has studied his soils plot by plot. His main red blends about ten sites around the village of Jonquières and ages for two years in large barrels and vats. All sources describe the farming as organic, but they do not agree on whether the estate still has the certificate.",
+      hectares: 18,
+      price_tier: "€€€",
+      wines: [
+        { name: "Terrasses du Larzac Autour de Jonquières", grapes: ["Mourvèdre 40%", "Carignan 30%", "Syrah 30%"], notes: "Black fruit, wild herbs, pepper and a little lavender. Powerful, with firm but silky tannins.", drinking: "2028–2038", price: "€41.70 (2022 vintage)" },
+        { name: "Terrasses du Larzac Carlan", grapes: ["Grenache 50%", "Carignan 30%", "Cinsault 10%", "Syrah 10%"], notes: "Smoky, bright and long, with a clear structure.", drinking: "Now–2033", price: "€54 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.com/en/wine-prices/125613-2021-Bottle-Languedoc-Terrasses-du-Larzac-Autour-de-Jonquieres-Mas-Jullien-red" },
+        { name: "Chais d'œuvre", url: "https://www.chaisdoeuvre.fr/products/terrasses-du-larzac-autour-de-jonquieres-vi02252" },
+        { name: "Ardoneo", url: "https://www.vin-bio-ardoneo.com/mas-jullien/3036-mas-jullien-terrasses-du-larzac-autour-de-joncquieres-2022.html" },
+        { name: "Walter Wine", url: "https://walter-wine.com/mas-jullien/1333-mas-jullien-terrasses-du-larzac-carlan-2021.html" }
+      ],
+      unverified: "the drinking window of Autour de Jonquières, which we based on the 2020 vintage"
+    },
+
+    leon_barral: {
+      id: "leon_barral",
+      name: "Domaine Léon Barral",
+      region: "languedoc",
+      village: "Lenthéric, Faugères",
+      type: "Domaine",
+      farming: "Organic",
+      founded: "early 1990s",
+      winemaker: "Didier Barral",
+      bio: "Didier Barral started to bottle wine from his family's vines in the early 1990s. He runs the estate as a mixed farm where biodiversity matters as much as the vines, and he has used biodynamic methods since 1995. The vines grow on steep schist. The wines contain very little sulphur and age for about two years without being filtered. Sources give 25 to 30 hectares.",
+      hectares: "25 to 30",
+      price_tier: "€€",
+      wines: [
+        { name: "Faugères", grapes: ["Carignan", "Cinsault", "Grenache"], notes: "Ripe fruit and spice, with good body and a long, fresh finish.", drinking: "Now–2031", price: "€23.50 (2021 vintage)" },
+        { name: "Faugères Jadis", grapes: ["Carignan 50%", "Syrah 30%", "Grenache 20%"], notes: "Blackberry, blackcurrant, wild herbs and a slightly gamey note, with plenty of acidity.", drinking: "Now–2034", price: "€37.80 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-wine/domain-Leon%20Barral" },
+        { name: "Millésima", url: "https://www.millesima.com/domaine-leon-barral-jadis-2021.html" },
+        { name: "Cave du Pic Vert, Faugères", url: "https://cavedupicvert.fr/languedoc/68-faugeres-tradition-2021.html" },
+        { name: "Cave du Pic Vert, Valinière", url: "https://cavedupicvert.fr/languedoc/70-valiniere-2021.html" }
+      ],
+      unverified: "the drinking window of Jadis"
+    },
+
+    clos_marie: {
+      id: "clos_marie",
+      name: "Clos Marie",
+      region: "languedoc",
+      village: "Lauret, Pic Saint-Loup",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1995,
+      winemaker: "Christophe Peyrus and Françoise Julien",
+      bio: "Christophe Peyrus and Françoise Julien founded Clos Marie in 1995 and helped to make Pic Saint-Loup known for reds with freshness as well as sun. They farm a little over 19 hectares organically. The range starts with L'Olivette and rises to Les Glorieuses, and there is also a white called Manon.",
+      hectares: 19,
+      price_tier: "€€",
+      wines: [
+        { name: "Pic Saint-Loup L'Olivette", grapes: ["Grenache", "Syrah", "Cinsault"], notes: "Black fruit, spices, wild herbs and black olive. It needs some air when young.", drinking: "Now–2035", price: "€23.90 (2023 vintage)" },
+        { name: "Pic Saint-Loup Simon", grapes: ["Grenache 45%", "Syrah 45%", "Mourvèdre 10%"], notes: "Ripe, almost candied fruit, smoke and cocoa. Powerful and balanced, with a long finish.", drinking: "Now–2035", price: "€36.90 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Mundovin, estate", url: "https://mundovin.com/fr/409_clos-marie" },
+        { name: "Mundovin, L'Olivette", url: "https://mundovin.com/fr/clos-marie/46462-l-olivette-2023-pic-saint-loup-clos-marie" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/domaine-clos-marie-languedoc-pic-saint-loup-cuvee-simon-2022.html" }
+      ],
+      unverified: "the estate's role in the reputation of Pic Saint-Loup and the drinking window of Simon"
+    },
+
+    cal_demoura: {
+      id: "cal_demoura",
+      name: "Mas Cal Demoura",
+      region: "languedoc",
+      village: "Jonquières, Terrasses du Larzac",
+      type: "Domaine",
+      farming: "Organic",
+      founded: "1970 or the early 1990s, sources differ",
+      winemaker: "Isabelle and Vincent Goumard",
+      bio: "Jean-Pierre Jullien, the father of Olivier Jullien of Mas Jullien, created this estate in the same village. Isabelle and Vincent Goumard took it over in 2004, and Olivier helped them to get started. The 16 hectares have been certified organic since 2010 and are now farmed biodynamically. Most reds blend the classic grapes of the Languedoc, and they are best kept for two to four years before opening.",
+      hectares: 16,
+      price_tier: "€€",
+      wines: [
+        { name: "Terrasses du Larzac Terre de Jonquières", grapes: ["Blend of Languedoc varieties"], notes: "Pure black fruit with a light scent of rose.", drinking: "2027–2033", price: "€26.90 (2023 vintage)" },
+        { name: "Terrasses du Larzac Les Combariolles", grapes: ["Syrah", "Grenache", "Mourvèdre", "Carignan"], notes: "Red fruit, thyme, pepper and dried flowers, with silky tannins and fresh acidity.", drinking: "Now–2034", price: "€37.50–39.70 (2021 vintage)" }
+      ],
+      sources: [
+        { name: "Mundovin", url: "https://mundovin.com/fr/422_mas-cal-demoura" },
+        { name: "Millésima", url: "https://www.millesima.com/mas-cal-demoura-les-combariolles-2021.html" },
+        { name: "Oenovinia", url: "https://www.oenovinia.com/389_domaine-mas-cal-demoura" }
+      ],
+      unverified: "the last year of both drinking windows"
+    },
+
+    tissot: {
+      id: "tissot",
+      name: "Domaine André et Mireille Tissot",
+      region: "jura",
+      village: "Montigny-lès-Arsures, Arbois",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1962,
+      winemaker: "Stéphane and Bénédicte Tissot",
+      bio: "André and Mireille Tissot founded the estate in 1962. Their son Stéphane joined in the 1990s after working in Australia, South Africa and Burgundy, and most people now know the wines under his name. He converted the vineyard to organic farming in 1999 and to biodynamics in 2004. He makes more than 30 different wines, many of them from a single plot, from crisp Chardonnay and light reds to Vin Jaune, the nutty speciality of the Jura that ages for years under a layer of yeast.",
+      hectares: "46 to 50",
+      price_tier: "€€€",
+      wines: [
+        { name: "Arbois Chardonnay Les Bruyères", grapes: ["Chardonnay 100%"], notes: "Yellow plum, peach, candied lemon and hazelnut with a smoky, chalky note. Full, tense and long.", drinking: "Now–2035", price: "€51–54 (2022 vintage)" },
+        { name: "Arbois Trousseau Singulier", grapes: ["Trousseau 100%"], notes: "Sour cherry, cherries in brandy and spice, generous with fine, ripe tannins.", drinking: "Now–2033", price: "€36 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Mundovin", url: "https://mundovin.com/en/597-domaine-andre-et-mireille-tissot" },
+        { name: "Nasti", url: "https://www.nasti.vin/domaines/andre-et-mireille-tissot/" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/domaine-stephane-tissot-arbois-chardonnay-les-bruyeres-2022.html" },
+        { name: "Walter Wine", url: "https://walter-wine.com/tissot-stephane/1490-stephane-tissot-les-bruyeres-2022.html" },
+        { name: "Cave du Moros", url: "https://www.cavedumoros.com/produit/arbois-stephane-tissot-trousseau-singulier-2023" }
+      ],
+      unverified: "the last year for Les Bruyères, where two shops give 2032 and 2043"
+    },
+
+    renardiere: {
+      id: "renardiere",
+      name: "Domaine de la Renardière",
+      region: "jura",
+      village: "Pupillin, Arbois",
+      type: "Domaine",
+      farming: "Organic",
+      founded: 1990,
+      winemaker: "Jean-Michel Petit and his son Léo",
+      bio: "Jean-Michel Petit started in 1990 with 2 hectares from his family and now works with his son Léo. Their vines grow around Pupillin on slopes of clay and limestone that face south and southeast. The estate is certified organic and also uses some biodynamic preparations. It grows all five grapes of the Jura. The wines ferment with native yeasts, with little or no added sulphur.",
+      hectares: "6.5 to 7",
+      price_tier: "€€",
+      wines: [
+        { name: "Arbois Pupillin Ploussard", grapes: ["Ploussard (Poulsard) 100%"], notes: "Light red with wild red berries and spice, well balanced.", drinking: "Now–2028", price: "€23.90 (2021 vintage)" },
+        { name: "Arbois Pupillin Jurassique", grapes: ["Chardonnay 100%"], notes: "Dried fruit and orange peel with a salty, chalky side. Very lively.", drinking: "Now–2031", price: "€34 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Par Amour du Vin", url: "https://www.paramourduvin.com/vignerons/domaine-de-la-renardiere-114" },
+        { name: "Gallienoteca", url: "https://www.gallienoteca.com/en/6114-arbois-pupillin-jurassique-domaine-de-la-renardiere-2023.html" }
+      ],
+      unverified: "the drinking windows"
+    },
+
+    ardoisieres: {
+      id: "ardoisieres",
+      name: "Domaine des Ardoisières",
+      region: "jura",
+      village: "Fréterive and Cevins, Savoie",
+      type: "Domaine",
+      farming: "Biodynamic",
+      founded: 1998,
+      winemaker: "Brice Omont",
+      bio: "In 1998 Michel Grisard replanted the abandoned steep hillside of Cevins in Savoie. Brice Omont now runs the estate. The name comes from the French word for slate quarries, and the terraces of schist are so steep that much of the work is done by hand or with horses. The wines do not carry the Savoie appellation and are sold as IGP Vin des Allobroges. The names come from soils and minerals, such as Argile (clay) and Améthyste. Sources give 15 to 24 hectares.",
+      hectares: "15 to 24",
+      price_tier: "€€€",
+      wines: [
+        { name: "Argile Blanc", grapes: ["Jacquère 40%", "Chardonnay 40%", "Mondeuse Blanche 20%"], notes: "Pear, white peach, green almond and wet stone. Dry and salty.", drinking: "Now–2029", price: "€23–24 (2024 vintage)" },
+        { name: "Améthyste", grapes: ["Persan 60%", "Mondeuse 40%"], notes: "The top red. Dark fruit and spice with a firm structure.", drinking: "Now–2032", price: "€65 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Grands Bourgognes", url: "https://grandsbourgognes.com/en/wine-estates/savoie-et-bugey/domaine-des-ardoisieres-217" },
+        { name: "1jour1vin", url: "https://www.1jour1vin.com/fr/guide-achat-vin/savoie/vins-igp-vin-des-allobroges/ardoisieres/26204-vin-rouge-amethyste-domaine-des-ardoisieres-2022" },
+        { name: "Uncorked", url: "https://uncorked.fr/2026/06/06/domaine-des-ardoisieres-argile-blanc-2024/" }
+      ],
+      unverified: "the drinking window of the Argile"
+    },
+
+    dupasquier: {
+      id: "dupasquier",
+      name: "Domaine Dupasquier",
+      region: "jura",
+      village: "Jongieux, Savoie",
+      type: "Domaine",
+      farming: "HVE environmental label",
+      founded: "five generations ago",
+      winemaker: "David and Véronique Dupasquier",
+      bio: "David Dupasquier and his sister Véronique are the fifth generation on this family estate near the Rhône in western Savoie. Their father Noël still helps. The wines age for about a year on their lees, often in large oak vats, and then rest in the cellar for at least another year before they are sold. The best known one comes from Marestel, a very steep slope that has to be worked by hand. HVE is a French label for environmental standards on farms.",
+      hectares: 15,
+      price_tier: "€",
+      wines: [
+        { name: "Roussette de Savoie Marestel", grapes: ["Altesse 100%"], notes: "Pear, yellow fruit and honey, round and well balanced. Known for ageing very well.", drinking: "Now–2033", price: "€19–21.50 (2021 vintage)" },
+        { name: "Savoie Mondeuse", grapes: ["Mondeuse 100%"], notes: "Red berries, pepper and flowers. Mulberry and cherry come with age.", drinking: "Now–2029", price: "€13–15.40 (2019 vintage)" }
+      ],
+      sources: [
+        { name: "Sélection Massale", url: "https://www.selectionmassale.com/domaine-dupasquier.html" },
+        { name: "Alpvins", url: "https://alpvins.fr/collections/vins-domaine-dupasquier" },
+        { name: "Maison Lemaitre", url: "https://www.maisonlemaitre.fr/vins/blancs/secs/savoie-roussette-de-marestel-2020-2/" },
+        { name: "Special Wine", url: "https://www.special-wine.com/fr/savoie/417-roussette-de-savoie-marestel-altesse-domaine-dupasquier-2021.html" },
+        { name: "Vinothèque de Bordeaux", url: "https://vinotheque-bordeaux.com/nos-regions/9361-81849-domaine-dupasquier-mondeuse.html" },
+        { name: "Wineck", url: "https://wineck.fr/brands/domaine-dupasquier/" }
+      ],
+      unverified: "the drinking windows"
     }
   },
 
