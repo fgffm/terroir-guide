@@ -280,20 +280,26 @@ const TERROIR = {
       id: "egly_ouriet",
       name: "Egly-Ouriet",
       region: "champagne",
-      village: "Ambonnay, Verzy",
+      village: "Ambonnay",
       appellations: ["champagne_aoc", "coteaux_champenois"],
       type: "Grower (RM)",
-      farming: "Lutte raisonnée",
-      founded: 1985,
+      farming: "Low intervention, no certification found",
+      founded: "after 1945",
       winemaker: "Francis Egly",
-      bio: "Francis Egly is one of Champagne's most celebrated grower-producers. Based in Ambonnay — a grand cru village on the Montagne de Reims known for exceptional Pinot Noir — he farms 9 hectares and produces wines of extraordinary depth. His philosophy: long ageing on lees (5+ years for the vintage wines), zero dosage or très brut, and no fining. The result is Champagne that ages like great Burgundy.",
-      hectares: 9,
-      price_tier: "€€€",
+      bio: "Francis Egly took over from his father Michel in 1982 and now works with his daughter Clémence. The heart of the estate is about 10 hectares of grand cru vines in Ambonnay, Bouzy and Verzenay, mostly Pinot Noir with some Chardonnay. Further vines lie in Vrigny, Bisseuil and Trigny. The wines ferment in barrel without the malolactic step that softens acidity, and most then rest on their yeast for about three to seven years. They are full, dry Champagnes that suit food.",
+      hectares: "15 to 20",
+      price_tier: "€€€€",
       wines: [
-        { name: "Brut Tradition", grapes: ["Pinot Noir 80%", "Chardonnay 20%"], notes: "Brioche, red fruit, chalk. Dense and textured for a non-vintage.", drinking: "Now–2030", price: "€55–70" },
-        { name: "Blanc de Noirs V.P.", grapes: ["Pinot Noir 100%"], notes: "Pure Ambonnay Pinot: wild strawberry, mushroom, extraordinary tension.", drinking: "2025–2038", price: "€100–130" },
-        { name: "Millésimé 2016", grapes: ["Pinot Noir 80%", "Chardonnay 20%"], notes: "One of the finest Champagnes of the decade. Mushroom, hawthorn, crushed chalk. Needs time.", drinking: "2026–2050", price: "€160–200" }
-      ]
+        { name: "Les Prémices Brut", grapes: ["Pinot Noir", "Chardonnay", "Pinot Meunier"], notes: "Apple, pear, lemon and white flowers, then brioche and hazelnut. Creamy but very dry, with a long, salty finish.", drinking: "Now–2031", price: "€59 (disgorged July 2026)" },
+        { name: "Grand Cru Extra Brut V.P.", grapes: ["Pinot Noir (mainly)", "Chardonnay"], notes: "V.P. stands for vieillissement prolongé, extended ageing on the yeast. Ripe apple, quince and candied citrus with toasted hazelnut and spice. Dense, creamy and long.", drinking: "Now–2035", price: "€149 (disgorged July 2026)" }
+      ],
+      sources: [
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/domaine/egly-ouriet.html" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/wine-prices/112062------Bottle-Champagne-Champagne-Grand-Cru-Brut-Egly-Ouriet-sparkling-white" },
+        { name: "Skurnik", url: "https://www.skurnik.com/producer/egly-ouriet/" },
+        { name: "Wine Anorak", url: "https://wineanorak.com/2025/01/13/egly-ouriet-stunning-grower-champagnes-from-ambonnay/" }
+      ],
+      unverified: "the match with food. Sources differ on the vineyard area"
     },
 
     pierre_peters: {
@@ -303,16 +309,24 @@ const TERROIR = {
       village: "Le Mesnil-sur-Oger",
       appellations: ["champagne_aoc"],
       type: "Grower (RM)",
-      farming: "Lutte raisonnée",
-      founded: 1944,
+      farming: "HVE environmental label",
+      founded: 1919,
       winemaker: "Rodolphe Péters",
-      bio: "Based in Le Mesnil-sur-Oger — arguably the world's greatest Chardonnay terroir — Pierre Péters crafts blanc de blancs of crystalline purity. The Péters family has farmed here since 1919; Rodolphe now leads. The house style is mineral, saline, austere in youth but revelatory with age. Their single-vineyard Les Chétillons, from parcels in Le Mesnil, is among Champagne's most coveted.",
-      hectares: 19,
+      bio: "The Péters family has grown vines in Le Mesnil-sur-Oger since the 19th century and sold the first bottles under its own name in 1919. Pierre took over in 1944, and Rodolphe has been in charge since 2007 or 2008. The vines, almost all Chardonnay, are in the grand cru villages of Le Mesnil, Oger, Avize and Cramant. A perpetual reserve, a blend topped up with each new harvest, goes back to 1988 and gives depth to the wines without a vintage date.",
+      hectares: "19 to 20",
       price_tier: "€€€",
       wines: [
-        { name: "Cuvée de Réserve Blanc de Blancs", grapes: ["Chardonnay 100%"], notes: "Lemon curd, oyster shell, white peach. The benchmark NV blanc de blancs.", drinking: "Now–2032", price: "€60–80" },
-        { name: "Les Chétillons", grapes: ["Chardonnay 100%"], notes: "Single-vineyard marvel. Flint, iodine, preserved lemon. Ages 20+ years.", drinking: "2026–2045", price: "€120–160" }
-      ]
+        { name: "Cuvée de Réserve Blanc de Blancs", grapes: ["Chardonnay 100%"], notes: "Lemon, pear and green apple. A lively start, then a balance of finesse and roundness, with a salty finish.", drinking: "Now–2030", price: "€49 (no vintage)" },
+        { name: "Les Chétillons", grapes: ["Chardonnay 100%"], notes: "From old vines in a single site in Le Mesnil, bottled on its own since 1971. Lemon zest, chalk, dried flowers and mint, full and finely built, with a precise, salty finish.", drinking: "2028–2045", price: "€249 (2018 vintage)" }
+      ],
+      sources: [
+        { name: "Wine with Seth", url: "https://www.winewithseth.com/winewiki/pierre-peters/" },
+        { name: "Gault&Millau", url: "https://fr.gaultmillau.com/en/wineries/pierre-peters" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/wine-prices/135649------Bottle-Champagne-Champagne-Grand-Cru-Blanc-de-Blancs-Cuvee-de-Reserve-Grand-Cru-Brut-Pierre-Peters-sparkling-white" },
+        { name: "Legros Caviste", url: "https://legroscaviste.com/champagne-brut/6288-cuvee-de-reserve-grand-cru-pierre-peters.html" },
+        { name: "Optimus Wine", url: "https://optimuswine.com/champagne-blanc-de-blancs/champagne-pierre-peters-les-chetillons-blanc-de-blancs-grand-cru-2018-75cl.html" }
+      ],
+      unverified: "the drinking windows"
     },
 
     bereche: {
@@ -322,16 +336,26 @@ const TERROIR = {
       village: "Ludes, Montagne de Reims",
       appellations: ["champagne_aoc"],
       type: "Grower (RM)",
-      farming: "Organic conversion",
+      farming: "No herbicides, no certification found",
       founded: 1847,
-      winemaker: "Raphaël & Vincent Bérêche",
-      bio: "Brothers Raphaël and Vincent Bérêche have transformed this estate into one of Champagne's most exciting addresses. Their focus on single-lieu-dit wines, low dosage, and extended lees ageing has attracted a devoted following. The 'Reflet d'Antan' — based on perpetual reserve — is a masterclass in complexity without vintage variation.",
-      hectares: 9,
+      winemaker: "Raphaël Bérêche (cellar) and Vincent Bérêche (vineyard)",
+      bio: "The Bérêche family has made Champagne in Ludes since 1847. Brothers Raphaël and Vincent are the fifth generation: Raphaël makes the wine, Vincent looks after the vines. Herbicides were given up in 2004. Each plot is vinified on its own, often in oak, and the wines are mostly dry. Under the label Raphaël et Vincent Bérêche the brothers also sell a separate range from premier and grand cru villages.",
+      hectares: "9 to 11",
       price_tier: "€€€",
       wines: [
-        { name: "Brut Réserve", grapes: ["Pinot Meunier 45%", "Chardonnay 35%", "Pinot Noir 20%"], notes: "Nervy, mineral, toasted brioche. Exceptional NV benchmark.", drinking: "Now–2028", price: "€50–65" },
-        { name: "Reflet d'Antan", grapes: ["Pinot Meunier 45%", "Chardonnay 35%", "Pinot Noir 20%"], notes: "Perpetual reserve; extraordinary complexity. Walnut, dried fruit, honey.", drinking: "Now–2035", price: "€90–120" }
-      ]
+        { name: "Brut Réserve", grapes: ["Pinot Noir", "Pinot Meunier", "Chardonnay (about a third each)"], notes: "Lemon, pink grapefruit and mimosa with apple, ginger and hazelnut. Ripe peach and apricot on the palate, precise and rich.", drinking: "Now–2030", price: "€39 (shop) to €75 (auction estimate), no vintage" },
+        { name: "Reflet d'Antan", grapes: ["Pinot Noir 40%", "Chardonnay 30%", "Pinot Meunier 30% (2019 base)"], notes: "Built on a perpetual reserve started in 1985. Dried and candied fruit, nougat, beeswax, baked apple and warm brioche, velvety with a salty finish.", drinking: "Now–2037", price: "€327 (no vintage, auction estimate)" }
+      ],
+      sources: [
+        { name: "Wine with Seth", url: "https://www.winewithseth.com/winewiki/bereche-et-fils/" },
+        { name: "Lay & Wheeler", url: "https://www.laywheeler.com/our-producers/bereche-et-fils?view=list" },
+        { name: "Gault&Millau", url: "https://fr.gaultmillau.com/en/wineries/bereche---fils" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-wine/domain-B%C3%A9r%C3%AAche%20et%20Fils?nxtPslug=domain-B%C3%A9r%C3%AAche+et+Fils" },
+        { name: "Mundovin", url: "https://mundovin.com/fr/bereche-fils/46957-reflet-d-antan-champagne-bereche-fils" },
+        { name: "Vins & Millésimes", url: "https://www.vinsetmillesimes.com/en/bereche/49748-bereche-et-fils-brut-reserve.html" },
+        { name: "Pinto Wines", url: "https://www.pintowines.ie/product/bereche-et-fils-brut-reserve/" }
+      ],
+      unverified: "the drinking windows"
     },
 
     chartogne_taillet: {
@@ -341,35 +365,55 @@ const TERROIR = {
       village: "Merfy",
       appellations: ["champagne_aoc"],
       type: "Grower (RM)",
-      farming: "Biodynamic",
-      founded: 1683,
+      farming: "No herbicides, not certified",
+      founded: "1683 (first family records)",
       winemaker: "Alexandre Chartogne",
-      bio: "Alexandre Chartogne, trained under Anselme Selosse, returned to Merfy to farm this ancient estate biodynamically. Merfy sits on the western slopes of the Montagne de Reims on chalky-clay soils. His single-parcel series — 'Les Alliées', 'Orizeaux', 'Heurtebise' — are among the most terroir-expressive Champagnes made. Yields are tiny, wines are profound.",
+      bio: "The Taillet family is recorded as growing vines in Merfy in 1683, and the double name comes from a marriage in 1920. Alexandre Chartogne worked with Anselme Selosse and took over from his parents in 2006, at the age of 22. Merfy lies north of Reims on the southern slopes of the Saint-Thierry hills, on sand, sandstone and chalk. He ploughs about half the plots with a horse, uses no herbicides and bottles many plots separately.",
       hectares: 11,
       price_tier: "€€€",
       wines: [
-        { name: "Cuvée Sainte Anne", grapes: ["Pinot Noir 60%", "Chardonnay 30%", "Pinot Meunier 10%"], notes: "Benchmark entry: crisp red fruit, chalk, excellent poise.", drinking: "Now–2030", price: "€50–65" },
-        { name: "Les Alliées", grapes: ["Pinot Noir 100%"], notes: "Single lieu-dit. Earth, raspberry, iron — haunting.", drinking: "2025–2038", price: "€90–120" }
-      ]
+        { name: "Sainte Anne Brut", grapes: ["Chardonnay", "Pinot Noir", "Pinot Meunier"], notes: "A blend of plots around Merfy, with about a fifth of older wine in the 2021 base. Light, very dry and fruity. Its proportions change from year to year.", drinking: "Now–2030", price: "€48–56 (2023 base)" },
+        { name: "Les Couarres Extra Brut", grapes: ["Chardonnay 60%", "Pinot Noir 40%"], notes: "From a gentle south facing plot with rich, damp soil. Nutty, broad and textured, with fresh acidity behind it.", drinking: "Now–2037", price: "€95–99 (2022 vintage)" }
+      ],
+      sources: [
+        { name: "Vins & Millésimes", url: "https://www.vinsetmillesimes.com/en/6359-chartogne-taillet" },
+        { name: "Wine with Seth", url: "https://www.winewithseth.com/winewiki/chartogne-taillet/" },
+        { name: "Oenopole", url: "https://oenopole.ca/les-vins-disponibles/fiche/champagne-chartogne-taillet-sainte-anne/" },
+        { name: "Jancis Robinson", url: "https://www.jancisrobinson.com/articles/chartogne-taillet-ste-anne-nv-champagne" },
+        { name: "La Cave du Château", url: "https://www.lacaveduchateau.com/domaines/champagne-chartogne-taillet-0.html" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-a-wine/2692004-1-bottle-Les-Couarres-Extra-Brut-Chartogne-Taillet-2022-Sparkling-white" },
+        { name: "Les Passionnés du Vin", url: "https://en.lespassionnesduvin.com/champagne-chartogne-taillet-les-couarres-2022.html" },
+        { name: "Leon & Son", url: "https://leonandsonwine.com/products/2022-chartogne-taillet-les-couarres-extra-brut-champagne-france" }
+      ],
+      unverified: "the drinking window of Sainte Anne"
     },
 
     laherte: {
       id: "laherte",
       name: "Laherte Frères",
       region: "champagne",
-      village: "Chavot-Courcourt, Côte des Blancs",
+      village: "Chavot-Courcourt, south of Épernay",
       appellations: ["champagne_aoc"],
       type: "Grower (RM)",
-      farming: "Organic",
+      farming: "Only some plots certified",
       founded: 1889,
       winemaker: "Aurélien Laherte",
-      bio: "Aurélien Laherte represents the new wave of Champagne — seven of the nine permitted varieties used (including the rare Arbane, Petit Meslier, Pinot Blanc and Pinot Gris), organic farming, and zero-sulphur experiments. Based in Chavot, he produces some of Champagne's most distinctive wines, particularly the 'Les 7' which showcases all seven together.",
-      hectares: 14,
-      price_tier: "€€",
+      bio: "Jean-Baptiste Laherte founded the estate in 1889. Aurélien, the seventh generation of growers, runs it today. The vines are spread over about 75 small plots, most of them close to Chavot, with others in the Côte des Blancs and the Marne valley. The estate was certified organic from 2010, but gave the label up after treating against mildew in 2016. One importer says seven plots are certified. Most wines ferment in wood.",
+      hectares: "10 to 11",
+      price_tier: "€€€",
       wines: [
-        { name: "Ultradition", grapes: ["Multiple varieties"], notes: "Off-dry, approachable, herbal and fruity. Gateway Laherte.", drinking: "Now–2028", price: "€40–55" },
-        { name: "Les 7", grapes: ["Chardonnay", "Pinot Meunier", "Pinot Blanc", "Petit Meslier", "Pinot Noir", "Pinot Gris", "Arbane"], notes: "Unique. Complex herbs, flowers, orchard fruit. Deeply intellectual.", drinking: "Now–2035", price: "€80–100" }
-      ]
+        { name: "Ultradition Extra Brut", grapes: ["Pinot Meunier 60%", "Chardonnay 30%", "Pinot Noir 10%"], notes: "Dried fruit, lime and yellow plum, generous and salty. About 40% of the blend is older wine from barrel. Very dry.", drinking: "Now–2029", price: "€39 (no vintage)" },
+        { name: "Les 7", grapes: ["Pinot Meunier", "Chardonnay", "Pinot Noir", "Pinot Blanc", "Petit Meslier", "Fromenteau (Pinot Gris)", "Arbane"], notes: "Seven grape varieties from one plot planted in 2003, blended with a reserve started in 2005. Orchard fruit, citrus blossom, white pepper and almond, with a long, savoury finish.", drinking: "Now–2033", price: "€97 (no vintage)" }
+      ],
+      sources: [
+        { name: "Vine Trail", url: "https://www.vinetrail.co.uk/growers/laherte-freres" },
+        { name: "Polaner Selections", url: "https://www.polanerselections.com/?p=24972" },
+        { name: "Gault&Millau", url: "https://fr.gaultmillau.com/en/wineries/laherte-freres" },
+        { name: "Plus de Bulles", url: "https://www.plus-de-bulles.com/fr/93-champagne-laherte-freres" },
+        { name: "Mundovin", url: "https://mundovin.com/fr/laherte-freres/44627-extra-brut-ultradition--champagne-laherte-fr%C3%A8res" },
+        { name: "Flatiron Wines", url: "https://sf.flatiron-wines.com/products/laherte-freres-champagne-extra-brut-les-7-nv-750ml" }
+      ],
+      unverified: "the drinking windows"
     },
 
     huet: {
@@ -381,13 +425,19 @@ const TERROIR = {
       type: "Estate",
       farming: "Biodynamic",
       founded: 1928,
-      winemaker: "Benjamin Joliveau (estate run by Sarah Hwang)",
-      bio: "The definitive Vouvray estate, producing Chenin Blanc in all styles — sec, demi-sec, moelleux, pétillant, pétillant naturel — across three legendary single-vineyard sites: Le Haut-Lieu, Le Mont, and Clos du Bourg. Gaston Huet converted to biodynamics in 1988. These are among the longest-lived white wines on earth; the 1947 is still drinking magnificently.",
-      hectares: 35,
+      winemaker: "Benjamin Joliveau (estate run by Sarah and Hugo Hwang)",
+      bio: "Victor Huet bought the Le Haut-Lieu vineyard in 1928. His son Gaston added Le Mont and Clos du Bourg, and these three sites still make up the estate. Noël Pinguet tried biodynamic farming with the 1988 vintage and converted all the vines around 1990. The Hwang family bought the estate in 2003 or 2004. Every wine is Chenin Blanc, from dry to very sweet depending on the year.",
+      hectares: "30 to 35",
       price_tier: "€€",
       wines: [
-        { name: "Le Mont Sec", grapes: ["Chenin Blanc 100%"], notes: "Taut, mineral, quince and saline. Needs 10+ years to fully open.", drinking: "2026–2050", price: "€35–50" },
-        { name: "Clos du Bourg Moelleux", grapes: ["Chenin Blanc 100%"], notes: "Candied ginger, beeswax, apricot. Profound sweetness with electric acidity.", drinking: "2030–2070", price: "€60–90" }
+        { name: "Vouvray Le Mont Sec", grapes: ["Chenin Blanc 100%"], notes: "Dry. Green apple, lemon and white flowers, with lively acidity, a chalky and almost salty texture and a long finish.", drinking: "2029–2043", price: "€30 (2023 vintage, auction estimate)" },
+        { name: "Vouvray Le Mont Moelleux", grapes: ["Chenin Blanc 100%"], notes: "Sweet. Peach in syrup, dried apricot, candied tangerine and honey, satin in texture with a mineral finish. Made for long ageing.", drinking: "2038–2055", price: "€37 (2023 vintage)" }
+      ],
+      sources: [
+        { name: "Lebendige Weine", url: "https://www.lebendigeweine.de/en/huet/" },
+        { name: "iDealwine", url: "https://www.idealwine.com/fr/prix-vin/110983-2023-Bouteille-Vallee-de-la-Loire-Vouvray-Le-Mont-Sec-Huet-blanc" },
+        { name: "Les Passionnés du Vin", url: "https://en.lespassionnesduvin.com/domaine-huet-vouvray-le-mont-sec-2020.html" },
+        { name: "Mundovin", url: "https://mundovin.com/en/domaine-huet/46711-vouvray-le-mont-moelleux-2023-domaine-huet" }
       ]
     },
 
@@ -398,35 +448,50 @@ const TERROIR = {
       village: "Chambolle-Musigny",
       appellations: ["chambolle_musigny"],
       type: "Domaine",
-      farming: "Lutte raisonnée",
-      founded: 1990,
-      winemaker: "Ghislaine Barthod",
-      bio: "Ghislaine Barthod produces some of Chambolle-Musigny's most sought-after wines from a collection of premier cru lieu-dits including Les Charmes, Les Beaux Bruns, Les Cras, and Les Véroilles. Her wines represent the quintessence of Chambolle: perfume, finesse, silky texture. Often more affordable than neighbours, and consistently outstanding.",
-      hectares: 7,
-      price_tier: "€€€",
+      farming: "No farming label found",
+      founded: "late 1920s",
+      winemaker: "Clément Boillot-Barthod (son of Ghislaine Barthod)",
+      bio: "The Noëllat and Barthod families started the estate in the late 1920s. Ghislaine Barthod learned from her father Gaston in the 1980s and made its name, and her son Clément has now taken over. Nearly everything comes from Chambolle-Musigny, with around nine premiers crus bottled separately, among them Les Charmes, Les Cras, Les Véroilles and Aux Beaux Bruns. The wines spend about 20 months in barrel, 20 to 25% of them new.",
+      hectares: "about 6",
+      price_tier: "€€€€",
       wines: [
-        { name: "Chambolle-Musigny Village", grapes: ["Pinot Noir 100%"], notes: "Raspberry, violet, a whisper of forest floor. Pure and elegant.", drinking: "2025–2038", price: "€80–110" },
-        { name: "Les Charmes 1er Cru", grapes: ["Pinot Noir 100%"], notes: "Silk and roses. The archetypal Chambolle premier cru.", drinking: "2026–2045", price: "€160–220" }
-      ]
+        { name: "Chambolle-Musigny", grapes: ["Pinot Noir 100%"], notes: "Floral and silky with soft red summer fruit, ripe and plump, with just enough freshness.", drinking: "Now–2031", price: "€116 (2023 vintage)" },
+        { name: "Chambolle-Musigny 1er Cru Les Charmes", grapes: ["Pinot Noir 100%"], notes: "Very floral and perfumed, round and generous on the palate, typical of the village.", drinking: "Now–2032", price: "€198 (vintage not confirmed, sold out at this shop)" }
+      ],
+      sources: [
+        { name: "Skurnik", url: "https://www.skurnik.com/producer/ghislaine-barthod/" },
+        { name: "Winehog", url: "https://winehog.org/?p=57574" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-wine/domain-Ghislaine%20Barthod" },
+        { name: "Oenovinia", url: "https://www.oenovinia.com/287_domaine-barthod-ghislaine" },
+        { name: "The World of Fine Wine", url: "https://worldoffinewine.com/tasting-notes/chambolle-musigny-2023-burgundy" }
+      ],
+      unverified: "that Ghislaine Barthod made the name of the estate"
     },
 
     roulot: {
       id: "roulot",
-      name: "Domaine Jean-Marc Roulot",
+      name: "Domaine Roulot",
       region: "burgundy",
       village: "Meursault",
       appellations: ["meursault"],
       type: "Domaine",
-      farming: "Lutte raisonnée",
-      founded: 1977,
+      farming: "Biodynamic",
+      founded: 1830,
       winemaker: "Jean-Marc Roulot",
-      bio: "Jean-Marc Roulot (also known as an actor in French cinema) is widely regarded as producing the finest Meursault. His village-level wines outperform many domains' premier crus. The Roulot style: no new oak, indigenous yeasts, minimal sulphur, long ageing on fine lees. The Charmes, Perrières, and Bouchères premier crus are world-class.",
-      hectares: 9,
+      bio: "The family estate goes back to around 1830, and one source says to the late 18th century. Guy Roulot began bottling single plots of Meursault separately. He died in 1982, and his son Jean-Marc has run the estate since 1989. The vines have been farmed organically since the 1990s at the latest, then biodynamically, with a Demeter certificate since 2013. The whites age about a year in barrel, 10 to 30% of it new, and then about six months in tank.",
+      hectares: "11 to 15.5",
       price_tier: "€€€€",
       wines: [
-        { name: "Meursault Village", grapes: ["Chardonnay 100%"], notes: "Brioche, toasted almond, white flower. Benchmark village wine.", drinking: "2026–2040", price: "€90–130" },
-        { name: "Meursault Perrières 1er Cru", grapes: ["Chardonnay 100%"], notes: "Mineral, tense, electric. Among Burgundy's greatest whites.", drinking: "2028–2055", price: "€300–450" }
-      ]
+        { name: "Meursault", grapes: ["Chardonnay 100%"], notes: "Yellow fruit, rich but fine in texture, with a mineral, slightly salty side and a hint of spice.", drinking: "Now–2034", price: "€214 (2022 vintage, auction estimate)" },
+        { name: "Meursault 1er Cru Les Perrières", grapes: ["Chardonnay 100%"], notes: "The 2022, tasted by a critic, is floral, with ripe, lime like citrus, large in scale and mouth watering. One Burgundy critic reports that the vintages from 2018 on were held back at the estate.", drinking: "Now–2037", price: "€1,002 (2017 vintage, auction estimate)" }
+      ],
+      sources: [
+        { name: "Wikipedia", url: "https://en.wikipedia.org/wiki/Domaine_Roulot" },
+        { name: "Vins & Millésimes", url: "https://www.vinsetmillesimes.com/en/4335-jean-marc-roulot" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-wine/domain-Roulot" },
+        { name: "Burgundy Report", url: "https://www.burgundy-report.com/?p=108282" }
+      ],
+      unverified: "the drinking windows. Sources differ on the vineyard area"
     },
 
     lapierre: {
@@ -436,16 +501,25 @@ const TERROIR = {
       village: "Villié-Morgon",
       appellations: ["morgon"],
       type: "Domaine",
-      farming: "Organic / natural",
-      founded: 1973,
-      winemaker: "Mathieu Lapierre (son)",
-      bio: "Marcel Lapierre, who died in 2010, was a founding father of the natural wine movement alongside Jules Chauvet. His Morgon — unfiltered, low sulphur, carbonic maceration — changed how the world understood Gamay. Son Mathieu continues the work with the same rigour. The wine is one of France's great undervalued bottles.",
-      hectares: 14,
-      price_tier: "€",
+      farming: "Organic",
+      founded: 1909,
+      winemaker: "Mathieu and Camille Lapierre",
+      bio: "Marcel Lapierre took over seven hectares from his family in 1973. From 1981 he farmed organically and, inspired by the chemist Jules Chauvet, made wine without added yeast and with little or no sulphur. That made him one of the pioneers of natural wine in France. The organic certificate dates from 2006. He died in 2010, and his children Mathieu and Camille run the estate. The Morgon is sold in two versions, one without added sulphur and one with a small dose at bottling.",
+      hectares: "13 to 18",
+      price_tier: "€€",
       wines: [
-        { name: "Morgon", grapes: ["Gamay 100%"], notes: "Kirsch, earth, wild herbs. The gateway to serious Beaujolais.", drinking: "2024–2035", price: "€22–30" },
-        { name: "Morgon Cuvée Marcel", grapes: ["Gamay 100%"], notes: "Old vines, more extraction. Dark fruit, truffle, profound.", drinking: "2026–2040", price: "€50–70" }
-      ]
+        { name: "Morgon Vieilles Vignes", grapes: ["Gamay 100%"], notes: "Black cherry, violet and liquorice, silky with round tannins and a juicy finish.", drinking: "Now–2031", price: "€24 (2023 vintage)" },
+        { name: "Morgon Cuvée Marcel Lapierre", grapes: ["Gamay 100%"], notes: "From vines about 100 years old on the Côte du Py and at Le Douby, described as made only in exceptional years. More concentrated than the Morgon.", drinking: "2027–2035", price: "€46–47 (2024 vintage)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.net/domaine-marcel-lapierre-la-reference-des-grands-vins-nature-du-beaujolais" },
+        { name: "Wine with Seth", url: "https://www.winewithseth.com/winewiki/marcel-lapierre/" },
+        { name: "Mundovin", url: "https://mundovin.com/fr/551_marcel-lapierre" },
+        { name: "Vins & Millésimes", url: "https://www.vinsetmillesimes.com/en/marcel-lapierre/96890-marcel-lapierre-morgon-vieilles-vignes-2023.html" },
+        { name: "Biovino", url: "https://www.biovino.fr/produit/cuvee-marcel-lapierre-mmxxiv/" },
+        { name: "Les Bons Plans du Vin", url: "https://www.lesbonsplansduvin.com/beaujolais/morgon-cuvee-marcel-lapierre-rouge-domaine-mathieu-et-camille-lapierre.html" }
+      ],
+      unverified: "the drinking windows and the comparison between the two wines. Sources differ on the vineyard area"
     },
 
     tempier: {
@@ -455,16 +529,23 @@ const TERROIR = {
       village: "Le Plan du Castellet, Bandol",
       appellations: ["bandol"],
       type: "Domaine",
-      farming: "Lutte raisonnée",
+      farming: "No synthetic chemicals, certification under way",
       founded: 1834,
-      winemaker: "Daniel Ravier",
-      bio: "The defining estate of Bandol, Domaine Tempier was restored by Lucien Peyraud after WWII and championed by the food writer Richard Olney. Their Mourvèdre-dominant reds — Classique, Migoua, Tourtine, Cabassaou — are among France's greatest. Alice Waters, the legendary Berkeley restaurateur, famously based her culinary philosophy around Tempier's wines and the Peyraud family's table.",
-      hectares: 30,
+      winemaker: "Daniel Ravier (for the Peyraud family)",
+      bio: "The farmhouse dates from 1834. Lucien Peyraud and his wife Lucie, born Tempier, settled there in 1940 and built their wines around Mourvèdre, the late ripening grape of Bandol. The first rosé was bottled in 1943 and the first red Bandol followed in 1951. Daniel Ravier has managed the estate for the family since 2000. The reds age for about 18 months in large oak casks, and La Migoua, La Tourtine and Cabassaou are bottled by site. The estate has grown, most recently by buying La Laidière in 2016. Sources give its size as 38 or 60 hectares.",
+      hectares: "38 to 60",
       price_tier: "€€€",
       wines: [
-        { name: "Bandol Rouge Classique", grapes: ["Mourvèdre 70%", "Grenache 20%", "Cinsault 10%"], notes: "Garrigue, leather, dark olive, cassis. Needs 8+ years. Classic.", drinking: "2028–2050", price: "€40–55" },
-        { name: "Bandol Rouge La Migoua", grapes: ["Mourvèdre 80%", "Grenache 20%"], notes: "Single parcel, more structured. Animal, truffle, violets.", drinking: "2030–2055", price: "€75–100" },
-        { name: "Bandol Rosé", grapes: ["Mourvèdre 40%", "Cinsault 30%", "Grenache 30%"], notes: "The benchmark Provençal rosé. Structured, dry, complex.", drinking: "Now–2028", price: "€30–40" }
+        { name: "Bandol Rouge Lulu et Lucien", grapes: ["Mourvèdre 75%", "Grenache", "Cinsault", "Carignan", "Syrah"], notes: "The main red, called Cuvée Classique until the 2019 vintage. Fruit with undergrowth, tobacco and old leather as it ages.", drinking: "2027–2038", price: "€39 (2023 vintage)" },
+        { name: "Bandol Rouge La Migoua", grapes: ["Mourvèdre 55%", "Cinsault", "Grenache", "Syrah"], notes: "From a single hillside. Wild, with leather, black berries and fine oak. Velvety with ripe, firm tannins. Needs time.", drinking: "2032–2042", price: "€72 (2023 vintage)" },
+        { name: "Bandol Rosé", grapes: ["Mourvèdre 50%", "Grenache 28%", "Cinsault 20%", "Carignan 2%"], notes: "Grapefruit, passion fruit and flowers. Concentrated for a rosé, with a pleasant bitter edge.", drinking: "Now–2030", price: "€31–32 (2025 vintage)" }
+      ],
+      sources: [
+        { name: "Wine with Seth", url: "https://www.winewithseth.com/winewiki/domaine-tempier/" },
+        { name: "Grape Collective", url: "https://www.grapecollective.com/?p=64143" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/bandol-cuvee-la-migoua-2023-domaine-tempier.html" },
+        { name: "Comptoir des Millésimes", url: "https://www.comptoirdesmillesimes.com/en/domaine-tempier/bandol-2023-lulu-et-lucien-domaine-tempier.html" },
+        { name: "Cave Pur Jus", url: "https://www.cavepurjus.com/fr/provence/bandol-rose-daniel-ravier-1.html" }
       ]
     },
 
@@ -474,16 +555,24 @@ const TERROIR = {
       region: "languedoc",
       village: "Aniane, Hérault",
       type: "Domaine",
-      farming: "Organic",
+      farming: "No synthetic chemicals, not certified",
       founded: 1992,
-      winemaker: "Bernard Vaillé manages the estate (founder Laurent Vaillé died in 2021)",
-      bio: "One of France's most mythologised estates. Founder Laurent Vaillé, a former student of Gérard Chave (Hermitage) and René Engel (Burgundy), chose to classify his wine as IGP Pays d'Hérault, not AOC, to avoid restrictions on varieties. The result is a Syrah and Mourvèdre blend (with a little Cabernet Sauvignon and Counoise in 2021) of northern-Rhône quality at Languedoc prices. Allocation only; long waiting list. Laurent died in 2021 and his brother Bernard now manages the estate.",
-      hectares: 15,
-      price_tier: "€€€",
+      winemaker: "Bernard Vaillé (brother of the founder Laurent Vaillé)",
+      bio: "Laurent Vaillé cleared abandoned land in the hills above Aniane, after working with Trévallon in Provence, Gérard Chave in the northern Rhône and Coche-Dury in Burgundy. His first vintage was 1992. The grape mix did not fit the local appellation rules, so the wines are sold as IGP Pays d'Hérault. Laurent died in April 2021, and his brother Bernard now runs the estate. Quantities are small.",
+      hectares: "11 to 15",
+      price_tier: "€€€€",
       wines: [
-        { name: "Rouge", grapes: ["Syrah 40%", "Mourvèdre 40%", "Cabernet Sauvignon 10%", "Counoise 10% (2021 vintage)"], notes: "Violet, olive, graphite, wild herbs. One of France's most complete reds.", drinking: "2028–2055", price: "€80–120" },
-        { name: "Blanc", grapes: ["Roussanne 60%", "Marsanne 25%", "Chardonnay 15%"], notes: "Beeswax, yellow flowers, extraordinary density. Ages magnificently.", drinking: "2026–2045", price: "€80–110" }
-      ]
+        { name: "Rouge", grapes: ["Syrah", "Mourvèdre", "Cabernet Sauvignon", "Counoise"], notes: "Cherry, cassis and blackberry with spice, liquorice and wild herbs. Fine, smooth tannins. Aged for about two years in barrel.", drinking: "Now–2042", price: "€214 (auction estimate) to €299 (shop), 2022 vintage" },
+        { name: "Blanc", grapes: ["Roussanne (80 to 85%)", "Marsanne", "other white grapes"], notes: "A rare, full bodied white, made in much smaller amounts than the red. Sources name different grapes for the small remainder.", drinking: "Now–2036", price: "€234 (2022 vintage, auction estimate)" }
+      ],
+      sources: [
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-wine/domain-Grange%20des%20P%C3%A8res" },
+        { name: "iDealwine blog", url: "https://www.idealwine.net/grange-des-peres-disparition-de-laurent-vaille-createur-du-domaine/" },
+        { name: "Vie d'Oc", url: "https://www.vie-d-oc.fr/domaine/128/La-Grange-des-Peres/" },
+        { name: "Les Passionnés du Vin", url: "https://www.lespassionnesduvin.com/vin-de-pays-de-lherault-la-grange-des-peres-rouge-2022.html" },
+        { name: "Clos des Spiritueux", url: "https://closdesspiritueux.com/30243-pays-de-l-herault-domaine-la-grange-des-peres---blanc-2019.html" }
+      ],
+      unverified: "the description and drinking window of the white. Sources differ on the vineyard area"
     },
 
     ganevat: {
@@ -491,18 +580,27 @@ const TERROIR = {
       name: "Domaine Ganevat",
       region: "jura",
       village: "Rotalier, Côtes du Jura",
-      appellations: ["cotes_du_jura"],
+      appellations: ["cotes_du_jura", "chateau_chalon"],
       type: "Domaine",
-      farming: "Biodynamic",
-      founded: 1998,
+      farming: "Certificate unclear, sources differ",
+      founded: "1650 (family vines)",
       winemaker: "Jean-François Ganevat",
-      bio: "Jean-François 'Fanfan' Ganevat is the genius of the Jura — a perfectionist who trained at Domaine Comtes Lafon in Meursault before returning to his family estate. He produces an extraordinary range of single-parcel wines from every Jura variety: ouillé and oxidative Chardonnay, Savagnin, Poulsard, Trousseau. His wines are scarce, deeply individual, and often revelatory.",
-      hectares: 12,
-      price_tier: "€€€",
+      bio: "The Ganevat family has grown vines at La Combe, a hamlet of Rotalier, since 1650. Jean-François Ganevat was cellar master at Jean-Marc Morey in Chassagne-Montrachet before he took over at home in 1998. He makes dozens of wines from Jura grapes, many from a single plot and with little or no sulphur, and farms by biodynamic methods. He sold the estate in 2021 and it changed hands again in 2023, when he was still making the wines.",
+      hectares: 13,
+      price_tier: "€€€€",
       wines: [
-        { name: "Cuvée de l'Enfant Terrible", grapes: ["Chardonnay 100%"], notes: "Ouillé style. Hazelnut, white flowers, profound mineral depth.", drinking: "2026–2042", price: "€40–60" },
-        { name: "Julien en Billat (Poulsard)", grapes: ["Poulsard 100%"], notes: "Raspberry, earth, crushed stone. The definitive Poulsard.", drinking: "2024–2035", price: "€35–50" }
-      ]
+        { name: "Cuvée de l'Enfant Terrible", grapes: ["Poulsard 100%"], notes: "A light red from old vines. Red fruit, gentle and easy to drink, best served slightly cool.", drinking: "Now–2030", price: "€94 (2023 vintage)" },
+        { name: "Julien en Billat, l'Enfant Terrible du Sud", grapes: ["Pinot Noir", "Poulsard", "Trousseau"], notes: "Strawberry, raspberry and redcurrant with flowers and light spice. Supple and fresh, with very fine tannins. The 2024 is a blend of all the red grapes, because frost cut the harvest.", drinking: "Now–2034", price: "€65–90 (2024 vintage)" }
+      ],
+      sources: [
+        { name: "Wine with Seth", url: "https://www.winewithseth.com/winewiki/domaine-jean-francois-ganevat/" },
+        { name: "iDealwine", url: "https://www.idealwine.com/en/buy-wine/domain-Ganevat%20(domaine)" },
+        { name: "Mundovin", url: "https://mundovin.com/fr/538_ganevat" },
+        { name: "Wine Searcher", url: "https://www.wine-searcher.com/m/2023/11/jura-winerys-assets-seized" },
+        { name: "Clos des Spiritueux", url: "https://www.closdesspiritueux.com/domaine-ganevat-julien-en-billat-enfant-terrible-du-sud-2024.html" },
+        { name: "Les Grappes", url: "https://www.lesgrappes.com/en/products/julien-en-billat-lenfant-terrible-du-sud-2024" }
+      ],
+      unverified: "the drinking window of the Enfant Terrible. Sources differ on whether the biodynamic farming is certified"
     },
 
     // sources = what the facts were checked against; unverified = what rests on reputation or our judgement (both optional)
