@@ -112,7 +112,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .wine-rgn:hover{opacity:.88}
 .rgn-label{font-family:'Lato',sans-serif;font-size:9px;font-weight:700;fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:central;letter-spacing:.08em;text-transform:uppercase;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:3px;stroke-linejoin:round}
 .rgn-label-sm{font-size:7.5px}
-.river-line{fill:none;stroke:#7aafc0;stroke-width:.9;stroke-linecap:round;opacity:.6}
+.river-line{fill:none;stroke:#3f86a8;stroke-width:1.2;stroke-linecap:round;opacity:.85;vector-effect:non-scaling-stroke}
 .fr-outline{fill:none;stroke:#6a5d52;stroke-width:1.4}
 .city-dot{fill:#fff;stroke:#8a7d72;stroke-width:.8}
 .city-lbl{font-family:'Lato',sans-serif;font-size:7px;fill:#5a4d42;dominant-baseline:central}
@@ -121,7 +121,9 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .compass-n{font-family:'Lato',sans-serif;font-size:10px;font-weight:700;fill:#7a6d62;text-anchor:middle}
 
 /* ── Right panel ── */
-#right-panel{overflow-y:auto;background:var(--paper);display:flex;flex-direction:column;min-height:0}
+#right-panel{overflow-y:auto;background:var(--paper);display:flex;flex-direction:column;min-height:0;outline:none}
+[role="button"]:focus-visible{outline:2px solid var(--ink3);outline-offset:2px}
+.sr-item:focus-visible,.cal-region:focus-visible{outline-offset:-2px}
 
 /* Breadcrumb */
 #breadcrumb{display:none;align-items:center;padding:.55rem 1.8rem;border-bottom:1px solid var(--line);background:var(--white);flex-shrink:0;font-size:12px;flex-wrap:wrap;gap:2px;min-height:38px}
@@ -171,6 +173,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .grape-chips{display:flex;flex-wrap:wrap;gap:5px}
 .grape-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 10px;border-radius:20px;background:var(--paper2);border:1px solid var(--line2);color:var(--ink2);cursor:pointer;transition:background .12s}
 .grape-chip:hover{background:var(--paper3)}
+.grape-chip.no-page,.grape-chip.no-page:hover{background:var(--paper2);cursor:default}
 .prod-cards{display:flex;flex-direction:column;gap:7px}
 .prod-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;cursor:pointer;transition:border-color .14s,background .14s;display:flex;align-items:flex-start;gap:10px}
 .prod-card:hover{border-color:var(--line2);background:var(--paper)}
@@ -249,8 +252,9 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
 .cal-table th:not(:first-child){text-align:center;min-width:46px}
 .cal-table td{padding:4px 8px;border-bottom:1px solid var(--paper3);vertical-align:middle}
 .cal-table tr:hover td{background:var(--paper)}
-.cal-table td:first-child{font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;padding-left:0;cursor:pointer}
-.cal-table td:first-child:hover{color:var(--ink);text-decoration:underline}
+.cal-table td:first-child{font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap;padding-left:0}
+.cal-region{display:block;cursor:pointer}
+.cal-region:hover{color:var(--ink);text-decoration:underline}
 .cal-score{display:flex;align-items:center;justify-content:center;width:32px;height:20px;border-radius:3px;margin:0 auto;font-family:var(--serif);font-size:11px;font-weight:700}
 .cal-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:1rem}
 .cal-leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3)}
@@ -278,6 +282,8 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
   .pair-hero,.pair-results{padding:1.2rem}
   .find-chip{min-height:36px;padding:3px 8px}
   #region-nav{padding:.5rem 1rem}
+  .map-legend,.map-credit{font-size:13px}
+  .map-scale{font-size:11px}
   .rg-name{font-size:1.5rem}
   .welcome-heading{font-size:2rem}
   .prod-bio{font-size:12px}
@@ -290,7 +296,7 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
     z-index:1;border-bottom:none;
   }
   body.mobile-zoomed #right-panel{
-    position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;
+    position:fixed;top:var(--header-h,56px);left:0;right:0;bottom:0;z-index:10;
     background:var(--paper);opacity:0;transform:translateY(28px);
     transition:opacity .38s ease, transform .38s ease;
     pointer-events:none;overflow-y:auto;min-height:0;
@@ -299,6 +305,8 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:fl
     opacity:1;transform:translateY(0);pointer-events:auto;
   }
   body.mobile-zoomed #site-header{position:relative;z-index:20}
+  /* Room for the round back button */
+  body.mobile-zoomed.detail-visible #site-header .logo{margin-left:44px}
 }
 #mobile-back-btn{
   display:none;position:fixed;top:14px;left:14px;z-index:30;
@@ -376,7 +384,7 @@ body.mobile-zoomed .rgn-name { opacity: 0; pointer-events: none; }
     <div id="map-tooltip"></div>
   </div>
 
-  <div id="right-panel">
+  <div id="right-panel" tabindex="-1">
     <nav id="breadcrumb"></nav>
 
     <div class="view active" id="view-welcome">
@@ -474,12 +482,13 @@ const REGION_LABELS = {
   corsica:    {lon:9.06,  lat:42.12, l1:'Corsica',     l2:''},
 };
 
+// s = side of the name: 'r' right, 'l' left, 't' centred above the dot (Strasbourg, too close to the right edge)
 const CITIES_LL = [
   {n:'Paris',    lon:2.35,  lat:48.85, s:'r'},
   {n:'Lyon',     lon:4.83,  lat:45.75, s:'r'},
   {n:'Bordeaux', lon:-0.58, lat:44.84, s:'l'},
   {n:'Marseille',lon:5.37,  lat:43.30, s:'r'},
-  {n:'Strasbourg',lon:7.75, lat:48.58, s:'r'},
+  {n:'Strasbourg',lon:7.75, lat:48.58, s:'t'},
   {n:'Reims',    lon:4.03,  lat:49.25, s:'r'},
   {n:'Dijon',    lon:5.04,  lat:47.32, s:'r'},
   {n:'Nantes',   lon:-1.55, lat:47.22, s:'l'},
@@ -582,15 +591,6 @@ function buildMap() {
   svg.append('rect').attr('x',0).attr('y',0).attr('width',420).attr('height',580)
     .attr('fill','#3a3226').attr('filter','url(#paper-grain)').attr('pointer-events','none');
 
-  // Rivers
-  RIVERS_GEOJSON.features.forEach(feature => {
-    svg.append('path')
-      .datum(feature)
-      .attr('d', geoPath)
-      .attr('fill','none').attr('stroke','#7aafc0')
-      .attr('stroke-width','1').attr('stroke-linecap','round').attr('opacity','.65');
-  });
-
   // Department borders
   const mainlandBorders = {type:'FeatureCollection', features:FRANCE_GEOJSON.features.filter(f => !isCorsica(f))};
   const corsicaBorders  = {type:'FeatureCollection', features:FRANCE_GEOJSON.features.filter(isCorsica)};
@@ -643,6 +643,15 @@ function buildMap() {
     makeRegionTappable(g, key);
   });
 
+  // Rivers — above the regions, but they ignore the pointer, so a tap opens the region below
+  const riverLayer = svg.append('g').attr('pointer-events','none');
+  RIVERS_GEOJSON.features.forEach(feature => {
+    riverLayer.append('path')
+      .datum(feature)
+      .attr('class','river-line')
+      .attr('d', geoPath);
+  });
+
   // Cities — they ignore the pointer, so a tap on a city opens the region below it
   const cityLayer = svg.append('g').attr('pointer-events','none');
   CITIES_LL.forEach(c => {
@@ -650,13 +659,13 @@ function buildMap() {
     cityLayer.append('circle').attr('cx',cx).attr('cy',cy).attr('r',2.2)
       .attr('fill','#fff').attr('stroke','#8a7d72').attr('stroke-width','.8');
     const t = cityLayer.append('text')
-      .attr('x', cx + (c.s==='r' ? 4 : -4)).attr('y', cy+1)
-      .attr('text-anchor', c.s==='r' ? 'start' : 'end')
+      .attr('x', cx + {r:4, l:-4, t:0}[c.s]).attr('y', c.s==='t' ? cy-7 : cy+1)
+      .attr('text-anchor', {r:'start', l:'end', t:'middle'}[c.s])
       .attr('dominant-baseline','central')
       .attr('font-family',"'Lato',sans-serif").attr('font-size','7')
-      .attr('fill','#5a4d42')
-      .style('paint-order','stroke').style('stroke','rgba(253,249,244,.8)')
-      .style('stroke-width','1.5px').style('stroke-linejoin','round');
+      .attr('fill','#3a3028')
+      .style('paint-order','stroke').style('stroke','rgba(253,249,244,.95)')
+      .style('stroke-width','2.6px').style('stroke-linejoin','round');
     t.text(c.n);
   });
 
@@ -695,11 +704,11 @@ function buildMap() {
 
   // Legend — vineyards and appellation area
   const lg = svg.append('g').attr('pointer-events','none');
-  [[514,'Vineyards',false],[526,'Appellation area',true]].forEach(([y,text,pale]) => {
+  [[505,'Vineyards',false],[522,'Appellation area',true]].forEach(([y,text,pale]) => {
     const swatch = lg.append('rect').attr('x',16).attr('y',y-3).attr('width',10).attr('height',6)
       .attr('fill','#8a7d72');
     if (pale) swatch.attr('fill-opacity','.3').attr('stroke','#8a7d72').attr('stroke-width','.5');
-    lg.append('text').attr('x',30).attr('y',y)
+    lg.append('text').attr('class','map-legend').attr('x',30).attr('y',y)
       .attr('dominant-baseline','central')
       .attr('font-family',"'Lato',sans-serif").attr('font-size','9')
       .attr('fill','#7a6d62').text(text);
@@ -713,12 +722,12 @@ function buildMap() {
     sg.append('rect').attr('x',ox).attr('y',0).attr('width',seg).attr('height',3.5)
       .attr('fill',fill).attr('stroke','#8a7d72').attr('stroke-width','.4');
   });
-  sg.append('text').attr('x',2*seg).attr('y',-3)
+  sg.append('text').attr('class','map-scale').attr('x',2*seg).attr('y',-3)
     .attr('font-family',"'Lato',sans-serif").attr('font-size','7')
     .attr('fill','#8a7d72').attr('text-anchor','middle').text('200 km');
 
   // Source credit, required by the open data licence
-  svg.append('text').attr('x',118).attr('y',555.5)
+  svg.append('text').attr('class','map-credit').attr('x',118).attr('y',555.5)
     .attr('font-family',"'Lato',sans-serif").attr('font-size','8')
     .attr('fill','#7a6d62').attr('pointer-events','none')
     .text('Vineyards: INAO, IGN (Nov 2026)');
@@ -761,6 +770,8 @@ function isMobile() { return window.innerWidth <= MOBILE_BP; }
 
 function handleRegionTap(key) {
   if (!isMobile()) { selectRegion(key); return; }
+  // The panel starts below the header, whose height differs between phones
+  document.body.style.setProperty('--header-h', document.getElementById('site-header').offsetHeight + 'px');
   zoomMapToRegion(key, () => {
     selectRegion(key);
     document.body.classList.add('mobile-zoomed');
@@ -796,7 +807,7 @@ function closeMobileDetail(onDone) {
 }
 
 const APPELLATIONS = {
-  champagne_aoc:    {name:'Champagne AOC',region:'champagne',type:'Sparkling',desc:'The overarching appellation for all Champagne. Any wine carrying the name must be produced within the delimited zone using méthode champenoise, with secondary fermentation in bottle. Non-vintage blends can draw on reserve wines across multiple years to maintain house style.',stats:{hectares:'34,300 ha',grapes:'Pinot Noir, Chardonnay, Pinot Meunier',ageing:'Min 15 months (NV), 36 months (vintage)'}},
+  champagne_aoc:    {name:'Champagne AOC',region:'champagne',type:'Sparkling',desc:'The overarching appellation for all Champagne. Any wine carrying the name must be produced within the delimited zone using méthode champenoise, with secondary fermentation in bottle. Non-vintage blends can draw on reserve wines across multiple years to maintain house style.',stats:{hectares:'34,300 ha',grapes:'Pinot Noir, Chardonnay and Pinot Meunier, about 99% of the vines. Also permitted: Arbane, Petit Meslier, Pinot Blanc, Pinot Gris and a few others',ageing:'Min 15 months (NV), 36 months (vintage)'}},
   coteaux_champenois:{name:'Coteaux Champenois',region:'champagne',type:'Still',desc:'The rare still AOC of Champagne — light red, white and rosé from the same vineyards. Bouzy Rouge from Pinot Noir is the most celebrated expression, and in warm years can be genuinely fine.',stats:{hectares:'~80 ha harvested',grapes:'Pinot Noir (reds), Chardonnay (whites)',ageing:'Variable'}},
   alsace_aoc:       {name:'Alsace AOC',region:'alsace',type:'White / Red',desc:'The base appellation covering the whole region, uniquely labeling wines by variety rather than appellation. Seven varieties permitted: Riesling, Gewurztraminer, Pinot Gris, Muscat, Sylvaner, Pinot Blanc, Pinot Noir.',stats:{hectares:'15,600 ha',grapes:'7 permitted varieties',ageing:'Variable'}},
   alsace_grand_cru: {name:'Alsace Grand Cru',region:'alsace',type:'White / Red',desc:'51 named vineyard sites with individual geological identities. Riesling, Gewurztraminer, Pinot Gris and Muscat are the usual grapes, Sylvaner is allowed on the Zotzenberg, and Pinot Noir reds on Hengst, Vorbourg and Kirchberg de Barr. Schlossberg (granite), Rangen (volcanic), Altenberg (limestone) — each site expresses a distinct mineral signature.',stats:{hectares:'868 ha across 51 sites',grapes:'Riesling, Gewurztraminer, Pinot Gris, Muscat, in a few sites Sylvaner or Pinot Noir',ageing:'Variable'}},
@@ -1090,6 +1101,29 @@ function revealPanel() {
   if (isMobile() && !document.body.classList.contains('mobile-zoomed')) document.getElementById('right-panel').scrollIntoView();
 }
 
+// Makes typed text safe to place in HTML
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+// Lets the keyboard reach clickable cards and text links. Native buttons and links already work
+function makeKeyboardReachable(root) {
+  root.querySelectorAll('[onclick]:not(button):not(a):not(#search-overlay):not([onclick=""])').forEach(el => {
+    el.setAttribute('tabindex','0');
+    el.setAttribute('role','button');
+  });
+}
+
+document.addEventListener('keydown', event => {
+  if ((event.key !== 'Enter' && event.key !== ' ') || event.repeat) return;
+  const el = event.target;
+  if (!el.matches('[role="button"][onclick]')) return;
+  event.preventDefault();
+  el.click();
+  // The click often replaces or hides the element, so keep the focus in the page
+  if (!el.isConnected || el.offsetParent === null) document.getElementById('right-panel').focus({preventScroll:true});
+});
+
 function switchTab(tab) {
   // The visitor may tap Map while the zoom is closing, so check the tab again before revealing
   if (mobileZoomed && tab !== 'map') closeMobileDetail(() => { if (currentTab !== 'map') revealPanel(); });
@@ -1112,7 +1146,7 @@ function goHome() {
   document.getElementById('tab-map')?.classList.add('active');
   if (mobileZoomed) closeMobileDetail();
   navStack=[]; currentRegion=null;
-  d3.selectAll('.wine-region').classed('active',false);
+  d3.selectAll('.rgn-vines').attr('fill-opacity','0.9').attr('stroke-width','0.8'); // as in buildMap
   document.querySelectorAll('.rn-pill').forEach(p=>{p.classList.remove('active');p.style.background='';p.style.borderColor='';p.style.color='';});
   document.getElementById('breadcrumb').classList.remove('visible');
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -1219,6 +1253,28 @@ function verdictGuideHtml(r) {
   return h;
 }
 
+// Name and colour of grapes that have no page of their own in TERROIR.grapes
+const GRAPES_WITHOUT_PAGE = {
+  gewurztraminer:{name:'Gewurztraminer',color:'white'}, pinot_gris:{name:'Pinot Gris',color:'white'},
+  muscat:{name:'Muscat',color:'white'},                 sylvaner:{name:'Sylvaner',color:'white'},
+  pinot_blanc:{name:'Pinot Blanc',color:'white'},       melon_de_bourgogne:{name:'Melon de Bourgogne',color:'white'},
+  aligote:{name:'Aligoté',color:'white'},               semillon:{name:'Sémillon',color:'white'},
+  viognier:{name:'Viognier',color:'white'},             roussanne:{name:'Roussanne',color:'white'},
+  marsanne:{name:'Marsanne',color:'white'},             vermentino:{name:'Vermentino',color:'white'},
+  ugni_blanc:{name:'Ugni Blanc',color:'white'},         clairette:{name:'Clairette',color:'white'},
+  picpoul:{name:'Picpoul',color:'white'},               petit_manseng:{name:'Petit Manseng',color:'white'},
+  gros_manseng:{name:'Gros Manseng',color:'white'},     savagnin:{name:'Savagnin',color:'white'},
+  jacquere:{name:'Jacquère',color:'white'},             altesse:{name:'Altesse',color:'white'},
+  cabernet_franc:{name:'Cabernet Franc',color:'red'},   petit_verdot:{name:'Petit Verdot',color:'red'},
+  malbec:{name:'Malbec',color:'red'},                   mourvedre:{name:'Mourvèdre',color:'red'},
+  cinsault:{name:'Cinsault',color:'red'},               counoise:{name:'Counoise',color:'red'},
+  tibouren:{name:'Tibouren',color:'red'},               carignan:{name:'Carignan',color:'red'},
+  tannat:{name:'Tannat',color:'red'},                   negrette:{name:'Négrette',color:'red'},
+  fer_servadou:{name:'Fer Servadou',color:'red'},       duras:{name:'Duras',color:'red'},
+  poulsard:{name:'Poulsard',color:'red'},               trousseau:{name:'Trousseau',color:'red'},
+  mondeuse:{name:'Mondeuse',color:'red'}
+};
+
 function renderRegion(r) {
   const tagBg=r.color+'1a';
   let h=`<div class="rg-head">
@@ -1237,10 +1293,12 @@ function renderRegion(r) {
   if (r.grapes?.length) {
     h+=`<p class="sec-lbl">Grape varieties</p><div class="grape-chips">`;
     r.grapes.forEach(gid=>{
-      const g=TERROIR.grapes[gid];
+      const hasPage=!!TERROIR.grapes[gid];
+      const g=TERROIR.grapes[gid]||GRAPES_WITHOUT_PAGE[gid];
       const nm=g?.name||gid.replace(/_/g,' ');
       const ic=g?.color==='white'?'○':'●';
-      h+=`<span class="grape-chip" onclick="selectGrape('${gid}')"><span>${ic}</span>${nm}</span>`;
+      const oc=hasPage?` onclick="selectGrape('${gid}')"`:'';
+      h+=`<span class="grape-chip${hasPage?'':' no-page'}"${oc}><span>${ic}</span>${nm}</span>`;
     });
     h+=`</div>`;
   }
@@ -1680,7 +1738,7 @@ function renderGrape(g) {
   // The calendar compares scores, so regions with no rated years (Corsica, described in words) are left out
   Object.values(TERROIR.regions).filter(r=>Object.values(r.vintages||{}).some(v=>v.rating)).forEach(r=>{
     const tr=document.createElement('tr');
-    let cells=`<td onclick="selectRegion('${r.id}')">${r.name}</td>`;
+    let cells=`<td><span class="cal-region" onclick="selectRegion('${r.id}')">${r.name}</span></td>`;
     years.forEach(y=>{
       const v=r.vintages?.[y];
       if (v){const c=scoreStyle(v.rating);cells+=`<td title="${v.notes}"><div class="cal-score" style="background:${c.bg};color:${c.tx}">${v.rating}</div></td>`;}
@@ -1706,7 +1764,7 @@ function runPairing(){
   if (!query) return;
   const results=document.getElementById('pair-results');
   const match=TERROIR.pairings.find(p=>p.tags.some(t=>query.includes(t)||t.includes(query))||p.dish.includes(query)||query.includes(p.dish));
-  if (!match){results.innerHTML=`<p style="font-size:13px;color:var(--ink3);font-style:italic">No pairing found for "${query}". Try one of the suggestions above.</p>`;return;}
+  if (!match){results.innerHTML=`<p style="font-size:13px;color:var(--ink3);font-style:italic">No pairing found for "${escapeHtml(query)}". Try one of the suggestions above.</p>`;return;}
   let h=`<p style="font-family:var(--serif);font-size:1.05rem;font-style:italic;color:var(--ink2);margin-bottom:.9rem">Wines to match <em>${match.dish}</em></p><div class="pair-res-cards">`;
   match.wines.forEach(w=>{
     const rd=TERROIR.regions[w.region];const rc=rd?.color||'#888';const rn=rd?.name||w.region;
@@ -1751,7 +1809,7 @@ function cellarNoteBoxHtml(type, id, accentColor) {
   const safeId = (type+'_'+id).replace(/[^a-zA-Z0-9_]/g,'_');
   return `<div class="cellar-note-box">
     <p class="sec-lbl">My cellar note</p>
-    <textarea class="cellar-textarea" id="cn-${safeId}" placeholder="Tasting notes, vintages you own, when to open…">${existing}</textarea>
+    <textarea class="cellar-textarea" id="cn-${safeId}" placeholder="Tasting notes, vintages you own, when to open…">${escapeHtml(existing)}</textarea>
     <div class="cellar-row">
       <button class="cellar-save-btn" style="border-color:${accentColor}66;color:${accentColor}" onclick="handleSaveCellarNote('${type}','${id}','cn-${safeId}','tag-${safeId}')">Save note</button>
       <span class="cellar-saved-tag" id="tag-${safeId}">Saved</span>
@@ -1798,7 +1856,7 @@ function renderCellarView() {
       <span class="cellar-card-del" onclick="event.stopPropagation();deleteCellarNote('${e.type}','${e.id}')">Remove</span>
       <div class="cellar-card-top"><span class="cellar-card-name">${name}</span></div>
       <div class="cellar-card-type">${typeLabel}</div>
-      <div class="cellar-card-note">${e.note.replace(/</g,'&lt;')}</div>
+      <div class="cellar-card-note">${escapeHtml(e.note)}</div>
     </div>`;
   });
   el.innerHTML = h;
@@ -2053,7 +2111,7 @@ function runSearch(qRaw) {
   const grapes = Object.values(TERROIR.grapes).filter(g => searchKey(g.name).includes(q)).slice(0,6);
 
   const total = regions.length + subregions.length + appellations.length + producers.length + grapes.length;
-  if (!total) { results.innerHTML = `<div class="sr-empty">No matches for "${qRaw}".<br><br>${SEARCH_FIND_LINE}</div>`; return; }
+  if (!total) { results.innerHTML = `<div class="sr-empty">No matches for "${escapeHtml(qRaw)}".<br><br>${SEARCH_FIND_LINE}</div>`; return; }
 
   let h = '';
   if (regions.length) {
@@ -2097,6 +2155,11 @@ Object.values(TERROIR.regions).forEach(r=>{
   btn.onclick=()=>selectRegion(r.id);
   navBar.appendChild(btn);
 });
+
+// ── Keyboard access ───────────────────────────────────────────────────────────
+makeKeyboardReachable(document);
+const keyboardObserver=new MutationObserver(changes=>changes.forEach(c=>makeKeyboardReachable(c.target)));
+['right-panel','search-results'].forEach(id=>keyboardObserver.observe(document.getElementById(id),{childList:true,subtree:true}));
 </script>
 </body>
 </html>

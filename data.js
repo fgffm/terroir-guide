@@ -68,7 +68,7 @@ const TERROIR = {
       summary: "France's longest river (1,006 km) spans maritime to continental climates. Chenin Blanc dominates the centre, Sauvignon Blanc in the east, Cabernet Franc for reds, and Melon de Bourgogne at the Atlantic mouth.",
       climate: "Varies dramatically west to east. Muscadet sees Atlantic influence (cool, wet). Touraine/Anjou is temperate. Sancerre/Pouilly-Fumé is semi-continental with cold winters.",
       soils: "Muscadet: gneiss and granite (Sèvre et Maine). Anjou: schist, spilite. Touraine: tufa limestone (tuffeau). Sancerre: Kimmeridgian limestone and clay (silex).",
-      grapes: ["chenin_blanc", "sauvignon_blanc", "cabernet_franc", "melon_de_bourgogne", "muscadet", "gamay", "pinot_noir"],
+      grapes: ["chenin_blanc", "sauvignon_blanc", "cabernet_franc", "melon_de_bourgogne", "gamay", "pinot_noir"],
       appellations: ["sancerre", "pouilly_fume", "vouvray", "muscadet", "chinon", "bourgueil", "anjou", "savennieres", "quarts_de_chaume", "bonnezeaux", "cremant_de_loire"],
       pairings: ["goat cheese", "mussels", "asparagus", "rillettes", "pike", "salmon", "chicken", "charcuterie"],
       vintages: {
@@ -2585,8 +2585,8 @@ const QUIZ_BRANCH_STEPS = {
   ],
 
   sparkling: [
-    { axis: "dosage", prompt_en: "Bone dry, or classic dosage?", prompt_fr: "Brut nature, ou dosage classique ?", options: [
-      { tag: "bone_dry", en: "Brut nature, no dosage",     fr: "Brut nature, sans dosage",  example: "Zero dosage grower Champagne, such as the Blanc de Blancs Nature from Laherte Frères" },
+    { axis: "dosage", prompt_en: "Very dry, or classic dosage?", prompt_fr: "Très sec, ou dosage classique ?", options: [
+      { tag: "bone_dry", en: "Extra brut or brut nature, very dry", fr: "Extra brut ou brut nature, très sec", example: "Zero dosage grower Champagne, such as the Blanc de Blancs Nature from Laherte Frères" },
       { tag: "classic",  en: "Classic brut dosage",        fr: "Dosage brut classique",     example: "Most standard Champagne house blends" }
     ]},
     { axis: "autolysis", prompt_en: "Toasty and vinous, or fresh and fruity?", prompt_fr: "Toasté et vineux, ou frais et fruité ?", options: [
